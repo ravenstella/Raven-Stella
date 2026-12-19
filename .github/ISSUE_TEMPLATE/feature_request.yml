@@ -1,0 +1,23 @@
+name: Proponer una mejora
+description: Sugiere una nueva función o una mejora de Raven Stella.
+title: "[Sugerencia]: "
+body:
+  - type: textarea
+    id: mejora
+    attributes:
+      label: ¿Qué te gustaría mejorar?
+    validations:
+      required: true
+  - type: textarea
+    id: utilidad
+    attributes:
+      label: ¿Qué problema resolvería o cómo ayudaría a los usuarios?
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacidad
+    attributes:
+      label: Privacidad
+      options:
+        - label: No he incluido datos personales ni información privada.
+          required: true
