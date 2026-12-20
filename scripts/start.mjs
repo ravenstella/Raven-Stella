@@ -8,6 +8,7 @@ try{configuracion=await prepararConfig()}
 catch(e){console.error('Configuración:',e.message);process.exit(1)}
 if(configuracion.creado)console.log('Configuración guardada en .env. No compartas este archivo ni el QR.');
 console.log('OWNER de esta instalación: termina en '+configuracion.env.OWNER_NUMBER.trim().slice(-4)+' ('+configuracion.fuenteOwner+').');
+if(process.stdin.isTTY)console.log('Para cambiar OWNER, detén Raven y ejecuta npm run owner. No borres la sesión.');
 let hijo=null, parar=false;
 let codigoParada=0;
 function detener(signal){

@@ -21,3 +21,33 @@ test('solo se acepta identidad de OWNER y chat privado',()=>{
   assert.ok(identidadOwner({...ctx,fromMe:true,propio:pn}));
 });
 
+
+import {identidadOwnerMensaje} from '../raven-core/owner-identidad.mjs';
+const propioLid='123456789@lid';
+const otroLid='15550100002@lid';
+const socket=(mapping={})=>({user:{id:numero+':5@s.whatsapp.net',lid:propioLid},signalRepository:{lidMapping:{getPNForLID:async lid=>mapping[lid]}}});
+const self=(chat=propioLid,alt,extra={})=>({key:{remoteJid:chat,remoteJidAlt:alt,fromMe:true,id:'prueba',...extra}});
+const evalua=(msg,sock=socket(),usuarioJid='')=>identidadOwnerMensaje({numero,sock,msg,jid:msg.key.remoteJid,usuarioJid});
+test('OWNER igual a cuenta vinculada: chat consigo mismo por PN y por LID autenticado sin mapeo',async()=>{
+  assert.deepEqual(await evalua(self(pn)),{chat:pn,usuario:pn});
+  assert.deepEqual(await evalua(self(),socket(),propioLid),{chat:propioLid,usuario:pn});
+  assert.ok(await evalua(self(propioLid,pn)));
+});
+test('fromMe dirigido a un contacto ajeno no hereda el OWNER del remitente alterno',async()=>{
+  assert.equal(await evalua(self(otro,pn)),null);
+  assert.equal(await evalua(self(otroLid,pn)),null);
+  assert.equal(await evalua(self(otroLid,pn),socket({[otroLid]:otro})),null);
+  assert.equal(await evalua(self(propioLid,pn),socket({[propioLid]:otro})),null);
+  assert.equal(await evalua(self(propioLid,pn),{user:{id:otro,lid:propioLid}}),null);
+});
+test('OWNER externo se admite por PN o LID resuelto, sin confiar en grupos ni identidades contradictorias',async()=>{
+ const entrada=(chat,alt)=>({key:{remoteJid:chat,remoteJidAlt:alt,id:'prueba',fromMe:false}});
+ const s=socket({[propioLid]:pn});
+ assert.ok(await evalua(entrada(pn)));
+ assert.ok(await evalua(entrada(propioLid),s,pn));
+ assert.equal(await evalua(entrada(propioLid,otro),s),null);
+ assert.equal(await evalua(entrada(otro)),null);
+ assert.equal(await evalua(self('123@g.us',pn)),null);
+ assert.equal(await evalua(self(propioLid,pn,{participant:pn})),null);
+ assert.equal(await evalua({...self(),__eveIAInterno:true}),null);
+});

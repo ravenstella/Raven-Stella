@@ -30,3 +30,14 @@ La vinculación usa una integración no oficial de WhatsApp: no se garantiza la 
 - [Consulta los comandos](COMANDOS.md) o [reporta un error sin datos privados](https://github.com/ravenstella/Raven-Stella/issues).
 
 [Portal oficial](https://ravenstella.pages.dev/) · [Preguntas frecuentes](PREGUNTAS-FRECUENTES.md)
+
+## Cambiar el número OWNER
+
+Detén Raven con Ctrl+C y ejecuta:
+
+```bash
+npm run owner
+npm start
+```
+
+El primer comando pregunta el nuevo número OWNER. No elimina la sesión ni exige vincular nuevamente si ya estaba registrada. Si OWNER y cuenta del bot coinciden, utiliza el chat de WhatsApp contigo mismo; si son distintos, escribe al bot desde la cuenta OWNER.

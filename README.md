@@ -4,7 +4,7 @@
 
 Bot independiente de WhatsApp con inteligencia artificial, herramientas multimedia, administración de comunidades y un sistema de entretenimiento.
 
-**Versión:** 1.0.0-beta.4 · Beta en desarrollo (rama main)
+**Versión:** 1.0.0-beta.5 · Beta en desarrollo (rama main)
 
 [Portal oficial](https://ravenstella.pages.dev) · [Instalación](#instalación) · [Comandos](docs/COMANDOS.md) · [Soporte](https://github.com/ravenstella/Raven-Stella/issues)
 
@@ -68,7 +68,7 @@ npm start
 
 Si configuraste las herramientas Python en `.venv`, utiliza `INICIAR.cmd` o `bash iniciar.sh` para que Python encuentre sus paquetes. Para descargar la versión anterior publicada como Release, consulta [v1.0.0-beta.1](https://github.com/ravenstella/Raven-Stella/releases/tag/v1.0.0-beta.1). Los instaladores nuevos están en la rama main de desarrollo.
 
-En una instalación local nueva, Raven te pedirá el número OWNER y guardará una configuración privada propia, incluso si otro proyecto tiene un OWNER en las variables del sistema. Después elige **1 — QR** o **2 — código de vinculación** (experimental). El código se solicita para el número de tu propia cuenta de WhatsApp, que puede ser diferente del OWNER. Abre **WhatsApp → Dispositivos vinculados → Vincular dispositivo**; escanea el QR o elige vincular con número de teléfono e introduce el código de la terminal. No compartas códigos ni QR. Las sesiones registradas no vuelven a preguntar. Ambos métodos de vinculación fueron probados por el creador en Windows con la Beta 3; la configuración OWNER de la Beta 4 requiere repetir la prueba en Windows. Termux sigue siendo experimental. [Guía paso a paso](docs/INICIO.md#vincular-whatsapp).
+En una instalación local nueva, Raven te pedirá el número OWNER y guardará una configuración privada propia, incluso si otro proyecto tiene un OWNER en las variables del sistema. Después elige **1 — QR** o **2 — código de vinculación** (experimental). El código se solicita para el número de tu propia cuenta de WhatsApp, que puede ser diferente del OWNER. Abre **WhatsApp → Dispositivos vinculados → Vincular dispositivo**; escanea el QR o elige vincular con número de teléfono e introduce el código de la terminal. No compartas códigos ni QR. Las sesiones registradas no vuelven a preguntar. Ambos métodos de vinculación fueron probados por el creador en Windows con la Beta 3; los últimos cambios de OWNER de la Beta 5 requieren repetir la prueba en Windows. Termux sigue siendo experimental. [Guía paso a paso](docs/INICIO.md#vincular-whatsapp).
 
 [Guía para principiantes y requisitos](docs/INICIO.md) · [Herramientas por plataforma](docs/PLATAFORMAS.md) · [Configurar IA](docs/CONFIGURACION.md)
 
@@ -85,6 +85,8 @@ Envía `.menu` al bot por WhatsApp.
 | `.owner` | Abrir administración desde el número OWNER en privado |
 | `.ownertodo` | Consultar todos los controles administrativos |
 | `.owner off` | Cerrar el acceso administrativo |
+
+Si el OWNER es distinto del bot, envía `.owner` desde el número configurado al bot. Si ambos son la misma cuenta, envía `.owner` en el chat de WhatsApp **contigo mismo**; no en el chat de otro contacto ni en un grupo. Para cambiar OWNER, detén Raven (Ctrl+C), ejecuta `npm run owner` e introduce el nuevo número. Después inicia con `npm start`. No necesitas borrar `session/`: la vinculación y el OWNER se guardan por separado.
 
 En OWNER no hay contraseña ni aprobación en la computadora. Las operaciones de restaurar, borrar y reparar datos requieren confirmación explícita en el chat. La instalación de dependencias y la restauración de la base de economía se realizan localmente. Tras un reinicio o una desconexión, vuelve a usar `.owner`.
 

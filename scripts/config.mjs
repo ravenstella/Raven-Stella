@@ -1,4 +1,5 @@
-import {readFile,writeFile} from 'node:fs/promises';
+import {readFile,writeFile,rename,unlink} from 'node:fs/promises';
+import {randomUUID} from 'node:crypto';
 import {parseEnv} from 'node:util';
 import {createInterface} from 'node:readline/promises';
 
@@ -64,5 +65,43 @@ export async function prepararConfig({archivo='.env',ambiente=process.env,intera
     await writeFile(archivo,plantilla(numero),{flag:'wx',mode:0o600});
     ({env,fuenteOwner}=await cargarConfig({archivo,ambiente}));
     return {env,creado:true,fuenteOwner};
+  }finally{rl?.close()}
+}
+
+// Change only the owner from the local terminal, retaining the existing
+// session, configuration, comments and all other settings. No secrets printed.
+export async function cambiarOwner({archivo='.env',ambiente=process.env,interactivo=Boolean(process.stdin.isTTY),preguntar}={}){
+  if(!interactivo)throw Error('Cambia el OWNER desde una terminal interactiva o edita .env localmente.');
+  let anterior;
+  try{anterior=await readFile(archivo,'utf8')}
+  catch(e){if(e.code!=='ENOENT')throw e;return prepararConfig({archivo,ambiente,interactivo,preguntar})}
+  const previo=parseEnv(anterior);
+  let rl;
+  try{
+    if(!preguntar){rl=createInterface({input:process.stdin,output:process.stdout});preguntar=t=>rl.question(t)}
+    console.log('\nRAVEN STELLA MD — CAMBIAR OWNER\nDetén el bot antes de cambiar el administrador. No se modifica la sesión de WhatsApp.');
+    if(numeroValido(previo.OWNER_NUMBER))console.log('OWNER actual: termina en '+previo.OWNER_NUMBER.trim().slice(-4)+'.');
+    const respuesta=String(await preguntar('Nuevo número OWNER con código de país (Enter para cancelar): ')).trim();
+    if(!respuesta)throw Error('Cambio cancelado. La configuración no se modificó.');
+    const numero=normalizarNumero(respuesta);
+    if(!numero)throw Error('Número inválido. No se modificó la configuración.');
+    const patron=/^[ \t]*(?:export[ \t]+)?OWNER_NUMBER[ \t]*=[^\r\n]*/gm;
+    const ocurrencias=[...anterior.matchAll(patron)];
+    if(ocurrencias.length>1)throw Error('Hay más de una definición OWNER_NUMBER. Corrígela en .env localmente.');
+    const salto=anterior.includes('\r\n')?'\r\n':'\n';
+    const nuevo=ocurrencias.length?anterior.replace(patron,'OWNER_NUMBER='+numero):anterior+(anterior&&!anterior.endsWith('\n')?salto:'')+'OWNER_NUMBER='+numero+salto;
+    const parsed=parseEnv(nuevo);
+    const otros=o=>Object.entries(o).filter(([k])=>k!=='OWNER_NUMBER').sort(([a],[b])=>a.localeCompare(b));
+    if(parsed.OWNER_NUMBER!==numero||JSON.stringify(otros(parsed))!==JSON.stringify(otros(previo)))throw Error('No se pudo cambiar OWNER de forma segura. Edita .env localmente.');
+    const candidato={...ambiente,OWNER_NUMBER:numero};
+    for(const k of CAMPOS)if(k!=='OWNER_NUMBER'&&candidato[k]===undefined&&Object.hasOwn(parsed,k))candidato[k]=parsed[k];
+    const error=validarConfig(candidato);if(error)throw Error(error);
+    const temporal=archivo+'.owner-'+randomUUID()+'.tmp';
+    try{
+      await writeFile(temporal,nuevo,{flag:'wx',mode:0o600});
+      if(await readFile(archivo,'utf8')!==anterior)throw Error('La configuración cambió durante la edición. Vuelve a intentarlo.');
+      await rename(temporal,archivo);
+    }finally{await unlink(temporal).catch(e=>{if(e.code!=='ENOENT')throw e})}
+    return {...await cargarConfig({archivo,ambiente}),creado:false,cambiado:true};
   }finally{rl?.close()}
 }

@@ -14,7 +14,7 @@ Utiliza la opción 5 de `INSTALAR.cmd`, `bash install.sh --configurar` o `npm ru
 
 No se necesita OWNER_KEY. Si existe `.env`, su OWNER_NUMBER es la autoridad exclusiva para esa instalación; no se hereda otro OWNER de Windows ni del entorno. Si el archivo contiene un OWNER inválido o no lo contiene, corrígelo localmente; Raven no lo sobrescribe. Si no existe `.env`, el primer inicio interactivo siempre pregunta el número OWNER y guarda uno independiente. Para despliegues **sin terminal interactiva y sin .env**, se admite OWNER_NUMBER mediante variables de entorno. Las otras opciones (IA, grupo, etc.) conservan prioridad de las variables de entorno. No publiques `.env`. La plantilla `.env.example` no contiene credenciales.
 
-`npm run setup` y `npm start` muestran los últimos cuatro dígitos del OWNER efectivo y su origen. No se requieren datos de otros usuarios. Si cambias el OWNER en tu .env, detén primero esa instancia y vuelve a iniciarla.
+`npm run setup` y `npm start` muestran los últimos cuatro dígitos del OWNER efectivo y su origen. No se requieren datos de otros usuarios. Para cambiar OWNER, detén primero Raven con Ctrl+C, ejecuta `npm run owner`, escribe el nuevo número y ejecuta `npm start`. Se modifica únicamente OWNER_NUMBER en .env; no borres la sesión. Si el OWNER es la misma cuenta vinculada, usa el chat contigo mismo en WhatsApp para `.owner`. Si es otra cuenta, escribe al bot desde esa cuenta. Los grupos y los chats hacia otros contactos no conceden acceso.
 
 Cada instancia conserva su sesión en `session/` y su estado en `data/`. No mezcles archivos de dos instalaciones.
 

@@ -30,7 +30,7 @@ import {leerPlanEditor} from './raven-editor/plan.mjs'
 import {transferMs} from './raven-editor/limites.mjs'
 import {fuenteEditor,validarMedioEditor,errorTamanoEditor} from './raven-editor/fuente.mjs'
 import {crearCola,crearRecepcion,carril} from './raven-core/cola.mjs'
-import {identidadOwner} from './raven-core/owner-identidad.mjs'
+import {identidadOwnerMensaje as verificarIdentidadOwner} from './raven-core/owner-identidad.mjs'
 import {crearOwnerDirecto} from './raven-core/owner-directo.mjs'
 import {CODIGO_REINICIO} from './raven-core/supervisor.mjs'
 import {sesionRegistrada,elegirVinculacion,crearVinculacion,credencialVinculada,vinculoProvisional,limpiarVinculoProvisional} from './raven-core/vinculacion.mjs'
@@ -1467,22 +1467,7 @@ async function claveUsuario(
 }
 
 async function identidadOwnerMensaje(sock,msg,jid,usuarioJid=''){
-  if(!jid || esGrupo(jid) || msg?.key?.participant || !msg?.key?.id || normalizarJid(msg.key.remoteJid)!==normalizarJid(jid))return null
-  const chat=normalizarJid(jid)
-  // Do not accept phone numbers from quoted messages, text or participant aliases.
-  // For a LID chat, prefer the socket's LID-to-PN mapping over its alternate chat JID.
-  let usuario=chat
-  if(esLid(chat)){
-    const alterno=normalizarJid(msg.key.remoteJidAlt||'')
-    let mapeo=''
-    try{mapeo=normalizarJid(await sock.signalRepository?.lidMapping?.getPNForLID(chat))}catch{}
-    if(mapeo && alterno.endsWith('@s.whatsapp.net') && mapeo!==alterno)return null
-    usuario=mapeo||alterno
-  }
-  if(usuarioJid && normalizarJid(usuarioJid)!==usuario)return null
-  const fromMe=Boolean(msg.key.fromMe)
-  const propio=fromMe?normalizarJid(await resolverJidReal(sock,sock.user?.id||'')):''
-  return identidadOwner({numero:OWNER_NUMBER,chat,usuario,propio,fromMe})
+  return verificarIdentidadOwner({numero:OWNER_NUMBER,sock,msg,jid,usuarioJid})
 }
 
 async function esOwnerAutorizado(sock,msg,jid,usuarioJid=''){

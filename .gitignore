@@ -46,3 +46,5 @@ Thumbs.db
 *.part
 *.ytdl
 *.webm.part
+
+.env.owner-*.tmp

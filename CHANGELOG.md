@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 1.0.0-beta.5 — En desarrollo
+
+- Nuevo comando local `npm run owner` para cambiar el administrador sin borrar sesión ni otras opciones.
+- Se reconoce el chat consigo mismo por el PN o el LID autenticado de la cuenta vinculada cuando también es OWNER. Los mensajes salientes hacia otros contactos no heredan ese permiso.
+- Pruebas de identidad y cambio local con números sintéticos; falta validar el chat consigo mismo en WhatsApp real y repetir la prueba Windows.
+
 ## 1.0.0-beta.4 — En desarrollo
 
 - Una carpeta nueva sin .env pregunta siempre su OWNER en el primer inicio interactivo, aunque exista un OWNER_NUMBER en Windows.

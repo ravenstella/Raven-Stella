@@ -61,3 +61,36 @@ test('las otras opciones conservan prioridad del entorno sin alterar OWNER local
  const {env,fuenteOwner}=await cargarConfig({archivo,ambiente:{OWNER_NUMBER:ejemplo,LM_STUDIO_URL:'http://localhost:4321'}});
  assert.equal(env.OWNER_NUMBER,'15550100002');assert.equal(env.LM_STUDIO_URL,'http://localhost:4321');assert.equal(fuenteOwner,'archivo .env');
 }));
+
+import {cambiarOwner} from '../scripts/config.mjs';
+test('cambiar OWNER conserva toda la configuración, ignora el anterior heredado y no toca la sesión',()=>aislado(async archivo=>{
+ const sesion=path.join(path.dirname(archivo),'session.json');
+ await writeFile(sesion,'sesión de prueba');
+ const original='# comentario\r\nOWNER_NUMBER='+ejemplo+'\r\nLM_STUDIO_URL=http://localhost:1234\r\nGEMINI_API_KEY=prueba-sintetica\r\n';
+ await writeFile(archivo,original);
+ const nuevo='15550100002';
+ const r=await cambiarOwner({archivo,ambiente:{OWNER_NUMBER:ejemplo},interactivo:true,preguntar:async()=>nuevo});
+ assert.equal(r.cambiado,true);assert.equal(r.env.OWNER_NUMBER,nuevo);
+ assert.equal(await readFile(archivo,'utf8'),original.replace(ejemplo,nuevo));
+ assert.equal(await readFile(sesion,'utf8'),'sesión de prueba');
+}));
+test('cambiar OWNER cancelado, inválido, no interactivo o archivo ambiguo no modifica datos',()=>aislado(async archivo=>{
+ const original='OWNER_NUMBER='+ejemplo+'\nLM_STUDIO_URL=http://localhost:1234\n';
+ await writeFile(archivo,original);
+ for(const respuesta of ['','123','no es numero']){
+  await assert.rejects(cambiarOwner({archivo,ambiente:{},interactivo:true,preguntar:async()=>respuesta}));
+  assert.equal(await readFile(archivo,'utf8'),original);
+ }
+ await assert.rejects(cambiarOwner({archivo,ambiente:{},interactivo:false}));
+ assert.equal(await readFile(archivo,'utf8'),original);
+ const ambiguo=original+'OWNER_NUMBER=15550100002\n';
+ await writeFile(archivo,ambiguo);
+ await assert.rejects(cambiarOwner({archivo,ambiente:{},interactivo:true,preguntar:async()=>ejemplo}));
+ assert.equal(await readFile(archivo,'utf8'),ambiguo);
+}));
+test('cambiar OWNER permite reparar una configuración local sin OWNER',()=>aislado(async archivo=>{
+ await writeFile(archivo,'# anterior\nLM_STUDIO_URL=http://localhost:1234\n');
+ const r=await cambiarOwner({archivo,ambiente:{},interactivo:true,preguntar:async()=>ejemplo});
+ assert.equal(r.env.OWNER_NUMBER,ejemplo);
+ assert.match(await readFile(archivo,'utf8'),/# anterior\nLM_STUDIO_URL=http:\/\/localhost:1234\nOWNER_NUMBER=/);
+}));

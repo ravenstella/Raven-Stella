@@ -19,6 +19,13 @@
 - Se probaron las ramas del asistente destinadas a Termux mediante simulación de variables de entorno; no se ejecutó en un dispositivo Android. Los nuevos archivos CMD tampoco se han ejecutado en Windows todavía.
 - No se vinculó una cuenta real en este entorno. La versión anterior publicada como Release conserva sus archivos originales.
 
+## Cambiar OWNER y chat consigo mismo (1.0.0-beta.5)
+
+- Instalación limpia con npm ci en Linux: 34/34 pruebas automatizadas y 62/62 comprobaciones de sintaxis superadas.
+- Pruebas sintéticas de cambio de número, cancelación y conservación de configuración y sesión.
+- Prueba del chat consigo mismo por PN y LID autenticado; se rechazan mensajes a contactos ajenos, grupos e identidades contradictorias.
+- Pendiente repetir en Windows con WhatsApp real, incluido el chat consigo mismo y cambio de OWNER.
+
 ## OWNER independiente (1.0.0-beta.4, rama main)
 
 - 62/62 comprobaciones de sintaxis y 28/28 pruebas automatizadas superadas después de una instalación limpia con npm ci en Linux.
