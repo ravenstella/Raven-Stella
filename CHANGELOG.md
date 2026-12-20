@@ -1,5 +1,14 @@
 # Historial de cambios
 
+## 1.0.0-beta.2 — En desarrollo
+
+- Menú de instalación y acceso directo para Windows; guía de requisitos con WinGet.
+- Lanzador guiado para Linux/VPS, con modo de prueba experimental para Termux.
+- Instalación opcional de herramientas Python en .venv y Chromium por separado.
+- Diagnóstico con importación real de módulos, prueba de imagen Sharp y comprobación de SQLite y archivo de Chromium.
+- Guía paso a paso para principiantes y comandos de requisitos por plataforma.
+- Sin cambios en las funciones del bot ni en las sesiones existentes. El código de vinculación numérico aún está pendiente.
+
 ## 1.0.0-beta.1 — Beta pública
 
 - Motor independiente basado en la preview evaluada por el creador.

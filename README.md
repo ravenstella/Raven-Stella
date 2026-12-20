@@ -4,7 +4,7 @@
 
 Bot independiente de WhatsApp con inteligencia artificial, herramientas multimedia, administración de comunidades y un sistema de entretenimiento.
 
-**Versión:** 1.0.0-beta.1 · Beta pública
+**Versión:** 1.0.0-beta.2 · Beta en desarrollo (rama main)
 
 [Portal oficial](https://ravenstella.pages.dev) · [Instalación](#instalación) · [Comandos](docs/COMANDOS.md) · [Soporte](https://github.com/ravenstella/Raven-Stella/issues)
 
@@ -27,37 +27,52 @@ Cada instalación utiliza **su propia cuenta de WhatsApp**, archivos locales y a
 
 ## Instalación
 
-### Requisitos
+### Windows — fácil
 
-- Node.js 24 o superior y npm.
-- Git, si se instalará por clonación.
-- Python, yt-dlp, gallery-dl, FFmpeg y FFprobe para descargas y multimedia.
-- LM Studio con un modelo cargado o una API propia si se desea utilizar IA.
-- Una cuenta de prueba de WhatsApp. La integración no es oficial; no se garantiza su continuidad ni que la cuenta no tenga restricciones.
+1. [Descarga el ZIP de la rama main](https://github.com/ravenstella/Raven-Stella/archive/refs/heads/main.zip) y extrae **todos** los archivos.
+2. Abre `INSTALAR.cmd`. Elige **1** para ver o instalar los requisitos, **2** para instalar Raven y **3** para preparar las herramientas multimedia. Para funciones de navegador, usa **4**.
+3. Elige **5** para configurar tu número OWNER y revisar el diagnóstico. Elige **6** o abre `INICIAR.cmd` para vincular WhatsApp.
 
-### 1. Descargar e instalar
+Puedes instalar los requisitos a mano con WinGet. Consulta los [comandos de Windows](docs/PLATAFORMAS.md#windows).
 
-Abre PowerShell (Windows) o una terminal y ejecuta:
+### Linux / VPS — experimental
+
+Instala [Node.js 24 LTS](https://nodejs.org/en/download), Git, Python y FFmpeg. Para Ubuntu/Debian:
+
+```bash
+sudo apt update
+sudo apt install git curl less python3 python3-venv ffmpeg
+git clone https://github.com/ravenstella/Raven-Stella.git
+cd Raven-Stella
+bash install.sh
+```
+
+El menú permite instalar Raven, configurar OWNER, instalar herramientas y diagnosticar. Para iniciar posteriormente: `bash iniciar.sh`. Ejecuta el bot con un usuario normal, no root.
+
+### Android / Termux — experimental, no validado
+
+Consulta la [guía de Termux](docs/PLATAFORMAS.md#termux) antes de intentar instalar. Sharp, SQLite y las herramientas de navegador pueden limitar el funcionamiento.
+
+### Instalación manual
+
+Con Node.js 24+ y Git instalados:
 
 ```bash
 git clone https://github.com/ravenstella/Raven-Stella.git
 cd Raven-Stella
 npm ci
-```
-
-¿No tienes Git? Pulsa **Code → Download ZIP** en GitHub, extrae la carpeta y abre una terminal donde se encuentre `package.json`. Ejecuta `npm ci`.
-
-### 2. Configurar e iniciar
-
-```bash
+npm run setup
+npm run doctor
 npm start
 ```
 
-En el primer inicio, Raven te pedirá el número del administrador con código internacional si no existe una configuración válida. No solicita contraseñas ni códigos externos. Escanea el QR que aparezca en tu propia terminal desde WhatsApp > Dispositivos vinculados. Mantén el QR privado.
+Si configuraste las herramientas Python en `.venv`, utiliza `INICIAR.cmd` o `bash iniciar.sh` para que Python encuentre sus paquetes. Para descargar la versión anterior publicada como Release, consulta [v1.0.0-beta.1](https://github.com/ravenstella/Raven-Stella/releases/tag/v1.0.0-beta.1). Los instaladores nuevos están en la rama main de desarrollo.
 
-Para comprobar las herramientas instaladas, ejecuta `npm run doctor` antes de iniciar. Si quieres configurar IA o un grupo oficial, completa tu archivo local `.env`. Los detalles están en la [guía de configuración](docs/CONFIGURACION.md).
+En el primer inicio, Raven te pedirá el número del administrador con código internacional si no existe una configuración válida. Vincula tu cuenta de prueba desde **WhatsApp → Dispositivos vinculados → Vincular dispositivo**, escaneando el QR de tu propia terminal. No compartas el QR. No se necesita la cuenta ni la clave del creador. La vinculación por código numérico todavía no está implementada.
 
-### 3. Usar Raven
+[Guía para principiantes y requisitos](docs/INICIO.md) · [Herramientas por plataforma](docs/PLATAFORMAS.md) · [Configurar IA](docs/CONFIGURACION.md)
+
+### Usar Raven
 
 Envía `.menu` al bot por WhatsApp.
 

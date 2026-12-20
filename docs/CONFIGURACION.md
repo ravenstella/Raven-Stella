@@ -1,6 +1,6 @@
 # Configuración privada
 
-Ejecuta `npm run setup` para crear `.env` con tu propio número. Si ya existe, Raven no lo sobrescribe. Puedes editarlo con un editor de texto; en Windows, `notepad .env`.
+Utiliza la opción 5 de `INSTALAR.cmd`, `bash install.sh --configurar` o `npm run setup` para crear `.env` con tu propio número. Si ya existe, Raven no lo sobrescribe. Puedes editarlo con un editor de texto; en Windows, `notepad .env`.
 
 | Variable | Para qué sirve |
 |---|---|

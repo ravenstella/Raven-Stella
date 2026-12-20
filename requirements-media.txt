@@ -1,0 +1,4 @@
+# Optional: install in the project's Python environment.
+# The default yt-dlp extras include its matching EJS support.
+yt-dlp[default]
+gallery-dl

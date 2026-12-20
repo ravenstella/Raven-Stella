@@ -11,6 +11,14 @@
 - Escaneo preliminar de patrones de credenciales, enlaces privados, nombres de usuario conocidos y rutas; no se encontraron coincidencias personales fuera de ejemplos sintéticos.
 - Exclusiones .gitignore verificadas para configuración, sesiones, datos, registros, copias, entornos virtuales y dependencias.
 
+## Actualización de instalación (1.0.0-beta.2, rama main)
+
+- Instalación limpia del asistente Bash con Node.js 24: 135 paquetes instalados; 15/15 pruebas automatizadas y 60/60 comprobaciones de sintaxis aprobadas.
+- Creación de un entorno Python 3.12 aislado, instalación de yt-dlp con EJS y gallery-dl, y diagnóstico con un número de ejemplo: requisitos básicos OK; Sharp y SQLite comprobados en memoria.
+- El diagnóstico reconoce FFmpeg, FFprobe y Tesseract cuando están disponibles. Las dependencias avanzadas y Chromium son opcionales; su funcionamiento integral no se ha probado.
+- Se probaron las ramas del asistente destinadas a Termux mediante simulación de variables de entorno; no se ejecutó en un dispositivo Android. Los nuevos archivos CMD tampoco se han ejecutado en Windows todavía.
+- No se vinculó una cuenta real en este entorno. La versión anterior publicada como Release conserva sus archivos originales.
+
 ## Pruebas reportadas por el creador en Windows
 
 - Instaló la Beta y obtuvo el QR de vinculación.

@@ -3,6 +3,9 @@
 **¿Puedo instalar Raven?**  
 Sí. Sigue la [guía de instalación](../README.md#instalación). Esta es una Beta.
 
+**¿Cómo vuelvo a iniciar Raven?**  
+Abre `INICIAR.cmd` en Windows o ejecuta `bash iniciar.sh` en Linux desde la carpeta de Raven. Conserva la sesión local y no repitas la vinculación si sigue siendo válida.
+
 **¿Necesito el número del creador?**  
 No. Cada propietario usa su propia cuenta de WhatsApp, su número de administrador y sus propios archivos locales.
 
@@ -13,7 +16,7 @@ Envía `.owner` desde el número configurado, en privado. No necesitas contrase�
 Usa `.menu`, `.menueditor` o el [catálogo](COMANDOS.md).
 
 **¿Por qué no funciona una herramienta?**  
-Ejecuta `npm run doctor`. Algunas funciones necesitan [dependencias opcionales](PLATAFORMAS.md), configuración o proveedores de IA propios.
+Usa la opción 5 de `INSTALAR.cmd` o ejecuta `bash install.sh --diagnostico` en Linux. También puedes ejecutar `npm run doctor` con el entorno Python activado. Algunas funciones necesitan [dependencias opcionales](PLATAFORMAS.md), configuración o proveedores de IA propios.
 
 **¿Funciona en Android o Termux?**  
 Todavía no se ha validado. Linux/VPS es experimental. Windows cuenta con pruebas de arranque y OWNER.

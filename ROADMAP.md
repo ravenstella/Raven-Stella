@@ -7,8 +7,11 @@ Objetivos del proyecto, sin fechas de entrega garantizadas.
 - [x] Guías y plantillas de soporte.
 - [x] Código de la primera Beta instalable.
 - [x] Configuración independiente y OWNER directo.
+- [x] Guías de requisitos y asistentes de instalación en la rama de desarrollo.
 
 ## Próximas mejoras
+- [ ] Probar los instaladores con usuarios nuevos en Windows y en Android.
+- [ ] Implementar y validar vinculación por código numérico.
 - [ ] Validar funciones multimedia e IA de la Beta.
 - [ ] Ampliar las pruebas de seguridad, permisos y estabilidad.
 - [ ] Validar Linux/VPS y estudiar la adaptación para Termux.
