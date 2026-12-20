@@ -1,19 +1,22 @@
 # Preguntas frecuentes
 
-**¿Qué es Raven Stella?**  
-Un proyecto de inteligencia artificial, automatización de WhatsApp y herramientas multimedia.
+**¿Puedo instalar Raven?**  
+Sí. Sigue la [guía de instalación](../README.md#instalación). Esta es una Beta.
 
-**¿Cómo encuentro los comandos?**  
-Consulta el portal oficial o solicita el menú en el bot cuando tengas acceso.
+**¿Necesito el número del creador?**  
+No. Cada propietario usa su propia cuenta de WhatsApp, su número de administrador y sus propios archivos locales.
 
-**¿Puedo instalar el bot desde este repositorio?**  
-No. El repositorio publica documentación y recursos oficiales, no el código operativo ni un instalador.
+**¿Cómo accedo a OWNER?**  
+Envía `.owner` desde el número configurado, en privado. No necesitas contraseña ni aprobación en la terminal. Las acciones destructivas requieren confirmación en el chat.
 
-**¿Por qué algunas funciones no responden?**  
-Pueden estar deshabilitadas, en mantenimiento o sujetas a límites de uso. Comprueba las instrucciones y reporta los errores reproducibles.
+**¿Dónde están los comandos?**  
+Usa `.menu`, `.menueditor` o el [catálogo](COMANDOS.md).
 
-**¿Dónde se publican las novedades?**  
-En el portal oficial y en el historial de cambios de este repositorio.
+**¿Por qué no funciona una herramienta?**  
+Ejecuta `npm run doctor`. Algunas funciones necesitan [dependencias opcionales](PLATAFORMAS.md), configuración o proveedores de IA propios.
+
+**¿Funciona en Android o Termux?**  
+Todavía no se ha validado. Linux/VPS es experimental. Windows cuenta con pruebas de arranque y OWNER.
 
 **¿Cómo reporto un problema?**  
-Abre un reporte en [Issues](https://github.com/ravenstella/Raven-Stella/issues) y proporciona una descripción sin información personal, credenciales ni conversaciones privadas.
+Usa [Issues](https://github.com/ravenstella/Raven-Stella/issues). No adjuntes credenciales, QR, sesiones, números ni conversaciones privadas.

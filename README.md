@@ -1,57 +1,96 @@
 <div align="center">
 
-# RAVEN STELLA
+# RAVEN STELLA MD
 
-**Inteligencia artificial · Automatización · Multimedia**
+Bot independiente de WhatsApp con inteligencia artificial, herramientas multimedia, administración de comunidades y un sistema de entretenimiento.
 
-Raven Stella reúne herramientas conversacionales y creativas en WhatsApp, con un portal web para consultar sus funciones y recursos oficiales.
+**Versión:** 1.0.0-beta.1 · Beta pública
 
-[Portal oficial](https://ravenstella.pages.dev/) · [Documentación](docs/INICIO.md) · [Novedades](CHANGELOG.md) · [Soporte](https://github.com/ravenstella/Raven-Stella/issues)
+[Portal oficial](https://ravenstella.pages.dev) · [Instalación](#instalación) · [Comandos](docs/COMANDOS.md) · [Soporte](https://github.com/ravenstella/Raven-Stella/issues)
 
 </div>
 
 ---
 
-## Explora Raven
+## Funciones
 
 | Área | Capacidades |
-| --- | --- |
-| Inteligencia artificial | Conversación, asistencia y consultas en lenguaje natural. |
-| Editor multimedia | Edición de imágenes, audio y video mediante herramientas integradas. |
-| Descargas | Búsqueda y descarga de contenido permitido desde plataformas compatibles. |
-| Stickers | Creación y conversión de stickers. |
-| Comunidades | Automatización, herramientas de administración y protección de grupos. |
-| Portal web | Consulta de funciones, comandos y novedades. |
+|---|---|
+| Inteligencia artificial | Conversaciones, memoria y asistencia multimedia con proveedores propios |
+| Multimedia | Descargas, búsqueda, conversión, edición de imágenes, audio y video |
+| Stickers | Stickers comunes, sonoros y herramientas de conversión |
+| Comunidades | Configuración de grupos, controles de moderación y protección |
+| Entretenimiento | Juegos, universo virtual y economía simulada |
+| OWNER | Administración directa desde el chat privado del número configurado |
 
-La disponibilidad de las funciones depende de la configuración y versión activa del servicio.
+Cada instalación utiliza **su propia cuenta de WhatsApp**, archivos locales y administrador. No requiere credenciales ni conexión al equipo del creador.
 
-## Primeros pasos
+## Instalación
 
-1. Visita el [portal oficial](https://ravenstella.pages.dev/).
-2. Consulta las funciones y el catálogo de comandos.
-3. Accede al bot mediante los enlaces oficiales cuando estén disponibles.
-4. En WhatsApp, utiliza `.menu` para consultar las funciones habilitadas.
+### Requisitos
 
-[Consultar la guía de inicio](docs/INICIO.md)
+- Node.js 24 o superior y npm.
+- Git, si se instalará por clonación.
+- Python, yt-dlp, gallery-dl, FFmpeg y FFprobe para descargas y multimedia.
+- LM Studio con un modelo cargado o una API propia si se desea utilizar IA.
+- Una cuenta de prueba de WhatsApp. La integración no es oficial; no se garantiza su continuidad ni que la cuenta no tenga restricciones.
 
-## Comunidad y soporte
+### 1. Descargar e instalar
 
-- [Reportar un error](https://github.com/ravenstella/Raven-Stella/issues/new?template=bug_report.yml)
-- [Proponer una mejora](https://github.com/ravenstella/Raven-Stella/issues/new?template=feature_request.yml)
-- [Preguntas frecuentes](docs/PREGUNTAS-FRECUENTES.md)
-- [Plan de desarrollo](ROADMAP.md)
+Abre PowerShell (Windows) o una terminal y ejecuta:
 
-## Desarrollo
+```bash
+git clone https://github.com/ravenstella/Raven-Stella.git
+cd Raven-Stella
+npm ci
+```
 
-Raven Stella es un proyecto independiente en desarrollo continuo. Este repositorio centraliza la documentación pública, las novedades y el seguimiento de sugerencias. No contiene el código operativo del bot ni credenciales, sesiones o información de usuarios.
+¿No tienes Git? Pulsa **Code → Download ZIP** en GitHub, extrae la carpeta y abre una terminal donde se encuentre `package.json`. Ejecuta `npm ci`.
 
-Consulta el [historial de cambios](CHANGELOG.md) y las [recomendaciones de seguridad](SECURITY.md).
+### 2. Configurar e iniciar
 
----
+```bash
+npm start
+```
 
-<div align="center">
+En el primer inicio, Raven te pedirá el número del administrador con código internacional si no existe una configuración válida. No solicita contraseñas ni códigos externos. Escanea el QR que aparezca en tu propia terminal desde WhatsApp > Dispositivos vinculados. Mantén el QR privado.
 
-**RAVEN STELLA**  
-[Organización oficial](https://github.com/ravenstella) · [Portal web](https://ravenstella.pages.dev/)
+Para comprobar las herramientas instaladas, ejecuta `npm run doctor` antes de iniciar. Si quieres configurar IA o un grupo oficial, completa tu archivo local `.env`. Los detalles están en la [guía de configuración](docs/CONFIGURACION.md).
 
-</div>
+### 3. Usar Raven
+
+Envía `.menu` al bot por WhatsApp.
+
+| Comando | Acción |
+|---|---|
+| `.menu` | Menú principal |
+| `.menueditor` | Editor multimedia |
+| `.ia tu pregunta` | Conversar con IA (proveedor configurado) |
+| `.ping` | Comprobar respuesta |
+| `.owner` | Abrir administración desde el número OWNER en privado |
+| `.ownertodo` | Consultar todos los controles administrativos |
+| `.owner off` | Cerrar el acceso administrativo |
+
+En OWNER no hay contraseña ni aprobación en la computadora. Las operaciones de restaurar, borrar y reparar datos requieren confirmación explícita en el chat. La instalación de dependencias y la restauración de la base de economía se realizan localmente. Tras un reinicio o una desconexión, vuelve a usar `.owner`.
+
+[Catálogo de comandos](docs/COMANDOS.md) · [Compatibilidad y herramientas opcionales](docs/PLATAFORMAS.md)
+
+## Estado de compatibilidad
+
+- **Windows:** arranque, menú, ping, OWNER y reinicio confirmados por el creador en la Beta. Las modificaciones de dependencias y funciones adicionales aún requieren pruebas.
+- **Linux/VPS:** adaptación inicial del lanzador Python, sin prueba completa de conexión y multimedia.
+- **Termux:** no validado. Las dependencias nativas y herramientas de navegador pueden requerir una adaptación adicional.
+
+No se garantiza que todas las funciones estén disponibles sin instalar sus herramientas específicas.
+
+## Privacidad y uso responsable
+
+No compartas `.env`, QR, sesiones, conversaciones, respaldos ni datos de otras personas. Utiliza solo contenido que tengas derecho a descargar o procesar; no uses el bot para spam, acoso, recolección no autorizada de datos ni para eludir las restricciones de servicios.
+
+El bot mantiene datos locales de las funciones activas. Si utilizas proveedores externos, algunas solicitudes y datos necesarios para las funciones pueden ser enviados a esos proveedores. Consulta sus condiciones y configura el acceso responsablemente.
+
+[Preguntas frecuentes](docs/PREGUNTAS-FRECUENTES.md) · [Seguridad](SECURITY.md) · [Cambios](CHANGELOG.md) · [Contribuir](CONTRIBUTING.md) · [Plan de desarrollo](ROADMAP.md)
+
+## Licencia
+
+El código propio de Raven Stella está bajo la [licencia MIT](LICENSE). Los componentes de terceros conservan sus respectivas licencias y avisos; consulta [avisos de terceros](THIRD_PARTY_NOTICES.md). Consulta las [pruebas realizadas y limitaciones](docs/VALIDACION_BETA.md).

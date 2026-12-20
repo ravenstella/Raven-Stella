@@ -1,0 +1,22 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {randomUUID} from 'node:crypto';
+import {ejecutar,analizar,editar} from './motor.mjs';
+import {processMs} from './limites.mjs';
+const input=f=>['-protocol_whitelist','file,pipe','-threads','2','-i',f];
+const out=(dir,ext='mp4')=>path.join(dir,randomUUID()+'.'+ext);
+export async function montaje({plan:p,files,dir,signal,maxBytes,maxDuration,heavy,preview=false,progress=()=>{},guard=async()=>{}}){
+ const total=p.clips.reduce((s,x)=>s+x.duration,0);if(total>maxDuration+.01)throw Error('El montaje supera la duración de OWNER.');if(p.subtitles&&!heavy)throw Error('Subtítulos desactivados por OWNER.');
+ const duration=preview?Math.min(total,10):total;const short=p.quality==='1080p'&&!preview?1080:720;const long=p.quality==='1080p'&&!preview?1920:1280;const [w,h]=p.orient==='vertical'?[short,long]:p.orient==='horizontal'?[long,short]:[short,short];const fps=preview?24:p.fps;
+ const temp=[];let result;const ff=async(args,f,sec)=>{await guard();await ejecutar('ffmpeg',['-hide_banner','-loglevel','error','-nostdin','-y','-filter_threads','2','-filter_complex_threads','2',...args,f],{signal,timeout:processMs(sec,maxBytes),output:f,maxBytes});};
+ const videoOpts=['-c:v','libx264','-preset','veryfast','-threads','2','-crf','23','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k','-ar','48000','-ac','2'];
+ const colors={natural:'',cine:',eq=contrast=1.10:saturation=0.88:brightness=-0.025',frio:',colorbalance=rs=-0.05:bs=0.08',calido:',colorbalance=rs=0.08:bs=-0.05',gris:',hue=s=0'};
+ try{let elapsed=0;for(const [i,c] of p.clips.entries()){if(elapsed>=duration-.01)break;const f=files[c.id-1],d=Math.min(c.duration,duration-elapsed),m=f.meta,seg=out(dir);temp.push(seg);progress(`Montaje ${i+1}/${p.clips.length}`);const fit=`scale=${w}:${h}:force_original_aspect_ratio=decrease,pad=${w}:${h}:(ow-iw)/2:(oh-ih)/2,setsar=1`;let vf=fit+`,fps=${fps}`;if(m.img&&c.motion==='zoom')vf=fit+`,zoompan=z='min(zoom+0.0015,1.12)':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=${w}x${h}:fps=${fps}`;vf+=colors[p.style]+',format=yuv420p';if(p.style==='cine'&&d>=1)vf+=`,fade=t=in:st=0:d=0.15,fade=t=out:st=${Math.max(0,d-.15)}:d=0.15`;
+ const ins=[...(m.img?['-loop','1','-framerate',String(fps)]:['-ss',String(c.start)]),...input(f.file)];const hasAudio=m.a&&!p.voice; if(!hasAudio)ins.push('-f','lavfi','-i','anullsrc=r=48000:cl=stereo');const mapAudio=hasAudio?'0:a:0':'1:a:0';await ff([...ins,'-map','0:v:0','-map',mapAudio,'-vf',vf,'-af','aresample=48000,apad','-t',String(d),...videoOpts],seg,d);elapsed+=d;}
+ if(!temp.length)throw Error('No hay escenas para producir.');const list=out(dir,'txt');await fs.writeFile(list,temp.map(x=>`file '${path.basename(x)}'`).join('\n'));const base=out(dir);try{await ff(['-f','concat','-safe','1','-i',list,'-c','copy'],base,duration);}finally{await fs.rm(list,{force:true});}temp.push(base);let current=base;
+ if(p.voice||p.music){progress('Mezcla de narración y música');const mix=out(dir);temp.push(mix);let args=[...input(base)],filters=[],labels=[],i=1;if(p.voice){args.push(...input(files[p.voice-1].file));filters.push(`[${i++}:a:0]aresample=48000,apad,volume=1[v]`);labels.push('[v]');}else{filters.push('[0:a:0]volume=1[v]');labels.push('[v]');}if(p.music){args.push('-stream_loop','-1',...input(files[p.music-1].file));filters.push(`[${i++}:a:0]aresample=48000,volume=${p.musicVolume}[m]`);labels.push('[m]');}filters.push(labels.join('')+`amix=inputs=${labels.length}:duration=first:normalize=0,alimiter=limit=0.95[a]`);await ff([...args,'-filter_complex',filters.join(';'),'-map','0:v:0','-map','[a]','-c:v','copy','-c:a','aac','-t',String(duration)],mix,duration);current=mix;}
+ if(p.title){progress('Títulos');const r=await editar({cmd:'texto',arg:p.title,files:[current],dir,signal,heavy,maxBytes,maxDuration});current=r.files[0];temp.push(current);}
+ if(p.subtitles&&!preview){progress('Subtítulos');const r=await editar({cmd:'subtitulos',arg:'auto',files:[current],dir,signal,heavy,maxBytes,maxDuration});current=r.files[0];temp.push(current,...(r.extra||[]));}
+ const m=await analizar(current,signal);if(!m.v||Math.abs(m.dur-duration)>Math.max(.6, duration*.03))throw Error('La duración del resultado no coincide con el montaje.');result=out(dir);await fs.rename(current,result);return {file:result,meta:m};
+ }finally{for(const f of temp)await fs.rm(f,{force:true}).catch(()=>{});}
+}

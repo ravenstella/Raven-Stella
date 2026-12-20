@@ -1,0 +1,41 @@
+{
+  "name": "raven-stella-md",
+  "version": "1.0.0-beta.1",
+  "description": "Raven Stella MD: bot independiente de WhatsApp con IA, multimedia y administración.",
+  "main": "index.js",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "start": "node scripts/start.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "audit:local": "node scripts/audit-public.mjs"
+  },
+  "keywords": [
+    "whatsapp",
+    "bot",
+    "multimedia",
+    "nodejs",
+    "raven-stella"
+  ],
+  "type": "module",
+  "dependencies": {
+    "@cerebras/cerebras_cloud_sdk": "^1.91.0",
+    "@google/genai": "^2.24.0",
+    "@hapi/boom": "^10.0.1",
+    "@whiskeysockets/baileys": "7.0.0",
+    "playwright": "^1.65.1",
+    "qrcode-terminal": "^0.12.0",
+    "sharp": "0.35.6"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ravenstella/Raven-Stella.git"
+  },
+  "homepage": "https://ravenstella.pages.dev",
+  "license": "MIT"
+}

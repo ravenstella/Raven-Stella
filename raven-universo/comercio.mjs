@@ -1,0 +1,10 @@
+import {pokedex,piratas,frutas,tienda} from './catalogos.mjs';
+import {rnd,pick,fmt,norm,ok,nivel,item,suma,num,falla,requireOk,energia,fecha,buscaP,encuentro,capturaProb,nombreSeguro} from './utilidades.mjs';
+export function comercio(ctx){const {c,a,w,k,p,t,n,v,d,id,target,grupo}=ctx;switch(c){
+ case 'tienda':return ok('🛒 TIENDA\n'+Object.entries(tienda).map(([k,[n,l]])=>`${l}: ${fmt(n)} — .comprar ${k}`).join('\n'));
+ case 'comprar':case 'vender':{const q=w[1]?num(w[1]):1;requireOk(v&&q&&q<=1000,'Consulta .tienda e indica objeto y cantidad.');if(c==='comprar'){requireOk(p.dinero>=v[0]*q,'Saldo insuficiente.');p.dinero-=v[0]*q;item(p,k,q)}else{requireOk((p.items[k]||0)>=q,'No tienes esa cantidad.');item(p,k,-q);suma(p,Math.floor(v[0]/2)*q)}return ok(`✔ ${v[1]} × ${q}. Saldo: ${fmt(p.dinero)}`)}
+ case 'subasta':{if(!a)return ok('🛒 LOTES\n'+(Object.entries(d.lotes).slice(0,30).map(([i,l])=>`${i}: ${l.objeto} ×${l.cantidad} — ${fmt(l.precio)} monedas`).join('\n')||'Sin lotes.'));if(k==='vender'){const obj=norm(w[1]),q=num(w[2]),precio=num(w[3]);requireOk(Object.hasOwn(tienda,obj)&&q&&precio&&(p.items[obj]||0)>=q,'Uso: .subasta vender OBJETO CANTIDAD PRECIO');item(p,obj,-q);const lid=String(++d.secuencia);d.lotes[lid]={de:id,objeto:obj,cantidad:q,precio};return ok('✔ Lote publicado: '+lid)}const l=Object.hasOwn(d.lotes,w[1])?d.lotes[w[1]]:null;requireOk(l,'Lote no encontrado.');if(k==='cancelar'){requireOk(l.de===id,'No es tu lote.');item(p,l.objeto,l.cantidad)}else if(k==='comprar'){requireOk(l.de!==id&&p.dinero>=l.precio,'Saldo insuficiente o lote propio.');p.dinero-=l.precio;suma(d.jugadores[l.de],l.precio);item(p,l.objeto,l.cantidad)}else falla('Usa .subasta para ver lotes.');delete d.lotes[w[1]];return ok('✔ Operación completada.')}
+ case 'propiedades':return ok('🏠 '+(p.casa?'Casa propia':'Sin casa')+'\n'+(p.items.barco?'Barco propio':'Sin barco'));
+ case 'comprarcasa':requireOk(!p.casa&&p.dinero>=20000,'Ya tienes casa o necesitas 20,000 monedas.');p.dinero-=20000;p.casa=true;return ok('🏠 Casa adquirida.');
+ default:return null;
+}}

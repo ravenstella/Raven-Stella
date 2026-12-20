@@ -1,17 +1,17 @@
 # Plan de desarrollo
 
-Las siguientes tareas indican los objetivos del proyecto, no fechas de entrega ni funciones garantizadas.
+Objetivos del proyecto, sin fechas de entrega garantizadas.
 
 ## Base pública
-- [x] Organización oficial en GitHub.
-- [x] Portal web oficial.
-- [x] Repositorio público de documentación.
+- [x] Organización y portal oficial.
 - [x] Guías y plantillas de soporte.
+- [x] Código de la primera Beta instalable.
+- [x] Configuración independiente y OWNER directo.
 
 ## Próximas mejoras
-- [ ] Verificar y completar enlaces de acceso y comunidad.
-- [ ] Actualizar el catálogo de comandos con la versión operativa.
-- [ ] Publicar notas de versión verificadas.
-- [ ] Integrar un estado real del servicio.
-- [ ] Mejorar la accesibilidad y la experiencia móvil del portal.
-- [ ] Documentar el tratamiento de datos y las condiciones del servicio antes de nuevas publicaciones.
+- [ ] Validar funciones multimedia e IA de la Beta.
+- [ ] Ampliar las pruebas de seguridad, permisos y estabilidad.
+- [ ] Validar Linux/VPS y estudiar la adaptación para Termux.
+- [ ] Verificar enlaces oficiales de acceso y comunidad.
+- [ ] Mejorar accesibilidad y experiencia móvil del portal.
+- [ ] Documentar el tratamiento de datos y las condiciones de servicio.

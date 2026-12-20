@@ -1,17 +1,14 @@
-# Guía de inicio
+# Primeros pasos
 
-## Acceso
+1. Instala Node.js 24+ y Git.
+2. Sigue las [instrucciones de instalación](../README.md#instalación) para iniciar tu propia copia.
+3. Introduce tu número de administrador (código internacional, solo dígitos). Vincula tu propia cuenta escaneando el QR en privado.
+4. Envía `.menu` al bot. Desde el número configurado, en un chat privado, envía `.owner`.
 
-Visita [ravenstella.pages.dev](https://ravenstella.pages.dev/) y consulta las funciones del servicio. Utiliza únicamente los enlaces de acceso oficiales que aparezcan allí. Si un enlace todavía no está disponible, espera su publicación oficial.
+No necesitas una clave del creador ni su sesión. El QR y el archivo `.env` son privados.
 
-## Uso en WhatsApp
-
-Una vez conectado con el bot, envía `.menu` para consultar las opciones habilitadas. Para las herramientas de edición, consulta `.menueditor` cuando esté disponible.
-
-Las funciones pueden requerir un archivo compatible, permisos o límites de uso. No envíes archivos confidenciales ni contenido de terceros sin autorización.
-
-## Más información
-
+- [Configuración](CONFIGURACION.md)
+- [Comandos](COMANDOS.md)
+- [Herramientas y plataformas](PLATAFORMAS.md)
 - [Preguntas frecuentes](PREGUNTAS-FRECUENTES.md)
-- [Reportar un error](https://github.com/ravenstella/Raven-Stella/issues)
-- [Portal y catálogo de comandos](https://ravenstella.pages.dev/)
+- [Portal oficial](https://ravenstella.pages.dev/)

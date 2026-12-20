@@ -1,0 +1,54 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {identidadOwner} from '../raven-core/owner-identidad.mjs';
+import {crearOwnerDirecto} from '../raven-core/owner-directo.mjs';
+import {menuOwner} from '../raven-comandos/catalogo.mjs';
+const numero='15550100001',pn=numero+'@s.whatsapp.net';
+const id=identidadOwner({numero,chat:pn,usuario:pn});
+const otro=identidadOwner({numero,chat:'15550100002@s.whatsapp.net',usuario:'15550100002@s.whatsapp.net'});
+const lid=identidadOwner({numero,chat:'123456789@lid',usuario:pn});
+const manual={manual:true};
+test('OWNER activates and grants direct manual messages without keyboard',()=>{
+  const g=crearOwnerDirecto(),msg={};
+  assert.equal(g.otorgar(id,msg,manual),false);
+  assert.equal(g.activar(id),false);
+  assert.equal(g.activar(id,manual),true);
+  assert.equal(g.estado,'activa');
+  assert.equal(g.chatActivo,pn);
+  assert.equal(g.otorgar(id,msg,manual),true);
+  assert.equal(g.permiso(id,msg),true);
+});
+test('unverified users, another chat, synthetic commands and button paths do not inherit access',()=>{
+  const g=crearOwnerDirecto(),msg={};
+  assert.equal(otro,null);
+  assert.equal(g.activar(otro,manual),false);
+  assert.equal(g.activar(id,manual),true);
+  assert.equal(g.otorgar(otro,msg,manual),false);
+  assert.equal(g.otorgar(lid,msg,manual),false);
+  assert.equal(g.otorgar(id,msg),false);
+  assert.equal(g.otorgar(id,{__eveIAInterno:true},manual),false);
+  assert.equal(g.otorgar(id,msg,manual),true);
+  assert.equal(g.permiso(id,{...msg}),false);
+  assert.equal(g.permiso(lid,msg),false);
+  msg.__eveIAInterno=true;assert.equal(g.permiso(id,msg),false);
+});
+test('closing and revoking invalidate old message grants even after reactivation',()=>{
+  const g=crearOwnerDirecto(),msg={};
+  g.activar(id,manual);g.otorgar(id,msg,manual);
+  assert.equal(g.cerrar(lid),false);
+  assert.equal(g.cerrar(id),true);
+  assert.equal(g.permiso(id,msg),false);
+  g.activar(id,manual);assert.equal(g.permiso(id,msg),false);
+  g.otorgar(id,msg,manual);assert.equal(g.permiso(id,msg),true);
+  g.revocar();assert.equal(g.chatActivo,'');
+  g.activar(id,manual);assert.equal(g.permiso(id,msg),false);
+});
+test('menu advertises confirmation for data changes and no disabled package installers',()=>{
+  const menu=menuOwner('todo');
+  assert.match(menu,/\.limitepriv reset confirmar/);
+  assert.match(menu,/\.reparar datos confirmar/);
+  assert.match(menu,/\.control reiniciar/);
+  assert.match(menu,/\.editoradmin pesadas on/);
+  assert.match(menu,/\.backup borrar NUMERO confirmar/);
+  assert.doesNotMatch(menu,/\.actualizar (?:todo|genai|baileys) confirmar/);
+});

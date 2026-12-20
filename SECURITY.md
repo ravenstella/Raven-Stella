@@ -1,14 +1,10 @@
-# Seguridad
+# Seguridad y privacidad
 
-No publiques credenciales, tokens, códigos de vinculación, sesiones de WhatsApp, números privados, conversaciones ni información de usuarios en este repositorio.
+Esta es una Beta en revisión; no debe tratarse como un bot auditado para producción.
 
-## Reportes de seguridad
-
-No abras una incidencia pública que exponga una vulnerabilidad explotable, datos confidenciales o instrucciones para acceder a cuentas ajenas. Si la opción de reportes privados de vulnerabilidades está habilitada en GitHub, utiliza ese canal; de lo contrario, espera a que se publique un canal de seguridad oficial.
-
-Si se expone una credencial por accidente, revócala o rótala inmediatamente. Eliminar un archivo de la versión más reciente no elimina su historial de Git.
-
-## Enlaces oficiales
-
-- https://ravenstella.pages.dev/
-- https://github.com/ravenstella
+- Si detectas un problema de seguridad, no publiques exploits, claves, QR, datos de usuarios ni números completos en una incidencia abierta. Solicita un canal privado al responsable del proyecto o utiliza el mecanismo de comunicación privada de vulnerabilidades de GitHub si está habilitado.
+- No compartas la carpeta session/ ni el archivo .env.
+- Eliminar un archivo del último commit no elimina su historial de Git. Si una sesión queda expuesta, desvincula el dispositivo desde WhatsApp. Si una clave API se expone, revócala en su proveedor.
+- Las órdenes administrativas se verifican mediante la identidad privada configurada como OWNER. Protege la cuenta que tiene ese número y los dispositivos vinculados.
+- No concedas acceso innecesario al sistema operativo. Utiliza una cuenta de ejecución separada y solo permisos necesarios.
+- La revisión automática de patrones y las pruebas unitarias no sustituyen una auditoría de dependencias, permisos, posibles accesos a red interna, datos de terceros, abuso y comportamiento bajo carga.
