@@ -36,7 +36,7 @@ const rows=[
 ];
 try{const {DatabaseSync}=await import('node:sqlite');const db=new DatabaseSync(':memory:');db.exec('SELECT 1');db.close();rows.push(['SQLite',true,true,''])}
 catch{rows.push(['SQLite',false,true,'Se necesita una compilación de Node.js 24+ que incluya SQLite.'])}
-try{rows.push(['Configuración OWNER',!validarConfig((await cargarConfig()).env),true,'Ejecuta npm run setup o revisa .env localmente.'])}
+try{const cfg=await cargarConfig();rows.push(['Configuración OWNER',!validarConfig(cfg.env)&&(cfg.existe||!process.stdin.isTTY),true,'Ejecuta npm run setup o revisa .env localmente.'])}
 catch{rows.push(['Configuración OWNER',false,true,'Revisa .env localmente.'])}
 console.log('\nRAVEN STELLA MD — DIAGNÓSTICO LOCAL\n');
 for(const [label,ok,mandatory,help] of rows){

@@ -1,5 +1,13 @@
 # Historial de cambios
 
+## 1.0.0-beta.4 — En desarrollo
+
+- Una carpeta nueva sin .env pregunta siempre su OWNER en el primer inicio interactivo, aunque exista un OWNER_NUMBER en Windows.
+- El OWNER local tiene prioridad exclusiva cuando existe .env; una configuración inválida no hereda otro OWNER.
+- Confirmación en terminal con los últimos cuatro dígitos y el origen del número; no se modifica una configuración existente.
+- Se conservan ambos métodos de vinculación, comprobados por el creador en Windows con la Beta 3.
+- Instrucciones de instalación manual cuando Windows bloquea los scripts CMD.
+
 ## 1.0.0-beta.3 — En desarrollo
 
 - Primer arranque: selector QR o código de vinculación para la cuenta propia.

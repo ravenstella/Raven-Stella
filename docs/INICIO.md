@@ -10,7 +10,7 @@ Raven se ejecuta en tu equipo, no en el del creador. Necesitas internet, una cue
 
 ## Vincular WhatsApp
 
-1. Configura el número que administrará tu copia. Introduce código internacional y número completo (no es una contraseña). Puedes usar un número de administrador distinto al del bot.
+1. Configura el número propio que administrará tu copia. En una carpeta nueva sin .env, Raven solicita este paso incluso si otro bot dejó un OWNER en las variables del sistema. Introduce código internacional y número completo (no es una contraseña). Puedes usar un número de administrador distinto al del bot. Se mostrará su terminación de cuatro dígitos como comprobación local.
 2. Inicia Raven desde el menú. Si no hay sesión registrada, puedes elegir:
    - **1 — QR:** en el teléfono abre WhatsApp → Dispositivos vinculados → Vincular dispositivo y escanea el QR de tu terminal privada.
    - **2 — Código (experimental):** introduce el número de tu propia cuenta de WhatsApp con código de país y confirma que deseas vincularla. Espera el código de 8 caracteres en la terminal. En WhatsApp → Dispositivos vinculados → Vincular dispositivo, elige vincular con número de teléfono e introduce el código. No uses el número de otra persona. No envíes el código a nadie. Si falla o caduca, detén Raven con Ctrl+C y vuelve a iniciarlo cuando sea apropiado, o elige QR.
@@ -20,7 +20,7 @@ Raven se ejecuta en tu equipo, no en el del creador. Necesitas internet, una cue
 
 Mantén Raven ejecutándose para que responda. Si cierras la terminal o apagas el equipo, se detiene. Para volver a iniciarlo, abre `INICIAR.cmd` o ejecuta `bash iniciar.sh`. No necesitas repetir la vinculación mientras la sesión siga siendo válida.
 
-La vinculación usa una integración no oficial de WhatsApp: no se garantiza la continuidad del servicio ni que tu cuenta no tenga restricciones. No compartas QR, códigos ni sesiones. La nueva opción de código se ha comprobado mediante simulaciones locales, no mediante una vinculación real. Está pensada para facilitar Termux; la compatibilidad de Android sigue siendo experimental.
+La vinculación usa una integración no oficial de WhatsApp: no se garantiza la continuidad del servicio ni que tu cuenta no tenga restricciones. No compartas QR, códigos ni sesiones. Ambos métodos se probaron en Windows con la Beta 3 según el creador. La Beta 4 corrige la selección del OWNER local; la compatibilidad de Android sigue siendo experimental.
 
 ## ¿No funciona?
 

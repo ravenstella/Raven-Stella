@@ -34,5 +34,30 @@ test('VPS por variables de entorno; archivos no inyectan variables ajenas',()=>a
  assert.equal(r.creado,false);assert.equal(r.env.OWNER_NUMBER,ejemplo);
  await writeFile(archivo,'OWNER_NUMBER=15550100002\nNODE_OPTIONS=--bad-option\n');
  const {env}=await cargarConfig({archivo,ambiente:{OWNER_NUMBER:ejemplo}});
- assert.equal(env.OWNER_NUMBER,ejemplo);assert.equal(env.NODE_OPTIONS,undefined);
+ assert.equal(env.OWNER_NUMBER,'15550100002');assert.equal(env.NODE_OPTIONS,undefined);
+}));
+
+test('cada instalación interactiva nueva pregunta OWNER aunque Windows tenga otro número',()=>aislado(async archivo=>{
+ let preguntas=0;
+ const r=await prepararConfig({archivo,ambiente:{OWNER_NUMBER:ejemplo},interactivo:true,preguntar:async()=>{preguntas++;return '15550100002'}});
+ assert.equal(preguntas,1);assert.equal(r.creado,true);assert.equal(r.env.OWNER_NUMBER,'15550100002');
+ assert.equal(r.fuenteOwner,'archivo .env');assert.match(await readFile(archivo,'utf8'),/OWNER_NUMBER=15550100002/);
+ const otra=await prepararConfig({archivo,ambiente:{OWNER_NUMBER:ejemplo},interactivo:true,preguntar:()=>{throw Error('No debe preguntar')}});
+ assert.equal(otra.env.OWNER_NUMBER,'15550100002');assert.equal(otra.creado,false);
+}));
+test('cancelación no reutiliza OWNER heredado ni crea archivo',()=>aislado(async archivo=>{
+ await assert.rejects(prepararConfig({archivo,ambiente:{OWNER_NUMBER:ejemplo},interactivo:true,preguntar:async()=>''}),/cancelada/);
+ await assert.rejects(readFile(archivo),{code:'ENOENT'});
+}));
+test('un .env existente sin OWNER válido no hereda permisos silenciosamente',()=>aislado(async archivo=>{
+ for(const contenido of ['OWNER_NUMBER=\n','LM_STUDIO_URL=http://127.0.0.1:1234\n','OWNER_NUMBER=123\n']){
+   await writeFile(archivo,contenido);
+   for(const interactivo of [true,false])await assert.rejects(prepararConfig({archivo,ambiente:{OWNER_NUMBER:ejemplo},interactivo,preguntar:()=>{throw Error('No debe preguntar')}}),/OWNER_NUMBER/);
+   assert.equal(await readFile(archivo,'utf8'),contenido);
+ }
+}));
+test('las otras opciones conservan prioridad del entorno sin alterar OWNER local',()=>aislado(async archivo=>{
+ await writeFile(archivo,'OWNER_NUMBER=15550100002\nLM_STUDIO_URL=http://localhost:1234\n');
+ const {env,fuenteOwner}=await cargarConfig({archivo,ambiente:{OWNER_NUMBER:ejemplo,LM_STUDIO_URL:'http://localhost:4321'}});
+ assert.equal(env.OWNER_NUMBER,'15550100002');assert.equal(env.LM_STUDIO_URL,'http://localhost:4321');assert.equal(fuenteOwner,'archivo .env');
 }));

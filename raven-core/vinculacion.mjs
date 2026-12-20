@@ -37,7 +37,7 @@ export async function elegirVinculacion({registrada,interactivo=Boolean(process.
       rl=createInterface({input:process.stdin,output:process.stdout});
       preguntar=t=>rl.question(t);
     }
-    mostrar('\n╭─「 RAVEN STELLA · VINCULACIÓN 」\n│ [1] Escanear QR\n│ [2] Vincular con código\n│ [0] Salir\n╰────────────────────────');
+    mostrar('\n╭─「 RAVEN STELLA · VINCULACIÓN 」\n│ Paso 2 de 2: vincula WhatsApp\n│ [1] Escanear QR\n│ [2] Vincular con código\n│ [0] Salir\n╰────────────────────────');
     while(true){
       const opcion=String(await preguntar('Elige una opción: ')).trim();
       if(opcion==='1'||opcion==='')return {modo:'qr'};

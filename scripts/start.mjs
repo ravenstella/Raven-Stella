@@ -7,6 +7,7 @@ let configuracion;
 try{configuracion=await prepararConfig()}
 catch(e){console.error('Configuración:',e.message);process.exit(1)}
 if(configuracion.creado)console.log('Configuración guardada en .env. No compartas este archivo ni el QR.');
+console.log('OWNER de esta instalación: termina en '+configuracion.env.OWNER_NUMBER.trim().slice(-4)+' ('+configuracion.fuenteOwner+').');
 let hijo=null, parar=false;
 let codigoParada=0;
 function detener(signal){

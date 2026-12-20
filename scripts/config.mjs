@@ -30,28 +30,39 @@ export async function cargarConfig({archivo='.env',ambiente=process.env}={}){
   try{local=parseEnv(await readFile(archivo,'utf8'))}
   catch(e){if(e.code!=='ENOENT')throw e;local=null}
   const env={...ambiente};
-  // The local file supplies only recognized settings; external env has priority.
-  for(const k of CAMPOS)if(env[k]===undefined&&local&&Object.hasOwn(local,k))env[k]=local[k];
-  return {env,existe:local!==null};
+  // OWNER belongs to this installation, not to the machine or another bot.
+  // An existing .env must explicitly contain its owner; fail closed if missing.
+  // Other settings retain environment precedence for provider/secret configuration.
+  if(local!==null)env.OWNER_NUMBER=local.OWNER_NUMBER??'';
+  for(const k of CAMPOS)if(k!=='OWNER_NUMBER'&&env[k]===undefined&&local&&Object.hasOwn(local,k))env[k]=local[k];
+  return {env,existe:local!==null,fuenteOwner:local!==null?'archivo .env':env.OWNER_NUMBER?'variables de entorno':'sin configurar'};
 }
 export async function prepararConfig({archivo='.env',ambiente=process.env,interactivo=Boolean(process.stdin.isTTY),preguntar}={}){
-  let {env,existe}=await cargarConfig({archivo,ambiente});
-  if(!validarConfig(env))return {env,creado:false};
-  if(existe)throw Error(validarConfig(env)+' Edita tu .env existente; Raven no lo sobrescribirá.');
-  if(!interactivo)throw Error('Falta configurar Raven. Ejecuta npm run setup en una terminal o define OWNER_NUMBER y los ajustes mediante variables de entorno.');
+  let {env,existe,fuenteOwner}=await cargarConfig({archivo,ambiente});
+  if(existe){
+    const error=validarConfig(env);
+    if(error)throw Error(error+' Edita tu .env existente; Raven no lo sobrescribirá.');
+    return {env,creado:false,fuenteOwner};
+  }
+  // A new interactive installation must ask for its own OWNER, even when
+  // Windows or another application has already set OWNER_NUMBER globally.
+  if(!interactivo){
+    if(!validarConfig(env))return {env,creado:false,fuenteOwner};
+    throw Error('Falta configurar Raven. Ejecuta npm run setup en una terminal o define OWNER_NUMBER y los ajustes mediante variables de entorno.');
+  }
   let rl;
   try{
     if(!preguntar){rl=createInterface({input:process.stdin,output:process.stdout});preguntar=t=>rl.question(t)}
-    console.log('\nRAVEN STELLA MD — CONFIGURACIÓN INICIAL\nEste número será el administrador de tu propia instancia. No se necesita contraseña.\n');
-    const respuesta=await preguntar('Número OWNER con código de país (Enter para cancelar): ');
+    console.log('\nRAVEN STELLA MD — CONFIGURACIÓN INICIAL\nPaso 1 de 2: define el administrador de esta instalación. Puede ser tu número personal o el de tu bot. No se necesita contraseña. Después podrás elegir QR o código.\n');
+    const respuesta=await preguntar('Tu número OWNER propio, con código de país (Enter para cancelar): ');
     if(!String(respuesta).trim())throw Error('Configuración cancelada; no se creó ningún archivo.');
     const numero=normalizarNumero(respuesta);
     if(!numero)throw Error('Número inválido. Usa formato internacional de 7 a 15 dígitos y vuelve a ejecutar npm run setup.');
-    // Validate all settings before writing, even if inherited env would override them.
-    const candidato={...parseEnv(plantilla(numero)),...ambiente};
+    // The number chosen here wins over inherited OWNER_NUMBER.
+    const candidato={...parseEnv(plantilla(numero)),...ambiente,OWNER_NUMBER:numero};
     const error=validarConfig(candidato);if(error)throw Error(error);
     await writeFile(archivo,plantilla(numero),{flag:'wx',mode:0o600});
-    ({env}=await cargarConfig({archivo,ambiente}));
-    return {env,creado:true};
+    ({env,fuenteOwner}=await cargarConfig({archivo,ambiente}));
+    return {env,creado:true,fuenteOwner};
   }finally{rl?.close()}
 }

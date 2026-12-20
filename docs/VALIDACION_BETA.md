@@ -19,12 +19,19 @@
 - Se probaron las ramas del asistente destinadas a Termux mediante simulación de variables de entorno; no se ejecutó en un dispositivo Android. Los nuevos archivos CMD tampoco se han ejecutado en Windows todavía.
 - No se vinculó una cuenta real en este entorno. La versión anterior publicada como Release conserva sus archivos originales.
 
+## OWNER independiente (1.0.0-beta.4, rama main)
+
+- 62/62 comprobaciones de sintaxis y 28/28 pruebas automatizadas superadas después de una instalación limpia con npm ci en Linux.
+- Pruebas nuevas: un OWNER heredado de Windows no suprime la pregunta de una instalación nueva; el valor seleccionado tiene prioridad; cancelar no crea un archivo; un .env existente inválido no concede OWNER por herencia.
+- El creador reportó 24/24 pruebas de la Beta 3 aprobadas en Windows y que ambos métodos de vinculación funcionaron. La nueva copia reconoció un OWNER anterior; la prioridad anterior permitía heredar el número del entorno.
+- Las nuevas pruebas se realizaron con números sintéticos y sin conectarse a WhatsApp. Pendiente repetir la configuración inicial de la Beta 4 en Windows. Termux sigue sin validar.
+
 ## Vinculación QR/código (1.0.0-beta.3, rama main)
 
 - 62/62 comprobaciones de sintaxis y 24/24 pruebas automatizadas superadas (9 nuevas simulaciones de vinculación).
 - QR, código, cancelación, normalización del número, confirmación previa, sesiones QR antiguas con cuenta firmada, ausencia de reintentos repetidos y errores sin exponer el código se comprobaron mediante datos sintéticos.
 - Se revisó la implementación de Baileys 7.0.0 instalada: el código puede contener letras y números y utiliza credenciales provisionales. Se evita persistir una identidad provisional no vinculada en la solicitud inicial.
-- No se generó un código real ni se vinculó una cuenta de WhatsApp desde este entorno. La prueba en Windows y Android queda pendiente; el comportamiento de WhatsApp puede cambiar.
+- No se generó un código real ni se vinculó una cuenta de WhatsApp desde este entorno. Posteriormente el creador confirmó ambos métodos en Windows; la prueba en Android queda pendiente; el comportamiento de WhatsApp puede cambiar.
 
 ## Pruebas reportadas por el creador en Windows
 

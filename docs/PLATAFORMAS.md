@@ -32,7 +32,7 @@ Asegúrate de que Node es 24 o superior (recomendamos 24 LTS). Si WinGet no est�
 
 Puedes extraer el [ZIP de la rama main](https://github.com/ravenstella/Raven-Stella/archive/refs/heads/main.zip) y abrir `INSTALAR.cmd`. El menú ofrece requisitos, instalación, configuración y diagnóstico. Después utiliza `INICIAR.cmd`.
 
-Si prefieres la terminal:
+Si Windows bloquea un archivo CMD descargado o prefieres la terminal, **no desactives Control inteligente de aplicaciones ni otras protecciones**. Abre una terminal en la carpeta extraída y ejecuta `npm ci`, `npm run setup`, `npm run doctor` y `npm start`. Si aún no has descargado el proyecto, puedes obtenerlo con Git:
 
 ```cmd
 git clone https://github.com/ravenstella/Raven-Stella.git

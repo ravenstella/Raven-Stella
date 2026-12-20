@@ -4,7 +4,7 @@
 
 Bot independiente de WhatsApp con inteligencia artificial, herramientas multimedia, administración de comunidades y un sistema de entretenimiento.
 
-**Versión:** 1.0.0-beta.3 · Beta en desarrollo (rama main)
+**Versión:** 1.0.0-beta.4 · Beta en desarrollo (rama main)
 
 [Portal oficial](https://ravenstella.pages.dev) · [Instalación](#instalación) · [Comandos](docs/COMANDOS.md) · [Soporte](https://github.com/ravenstella/Raven-Stella/issues)
 
@@ -33,7 +33,7 @@ Cada instalación utiliza **su propia cuenta de WhatsApp**, archivos locales y a
 2. Abre `INSTALAR.cmd`. Elige **1** para ver o instalar los requisitos, **2** para instalar Raven y **3** para preparar las herramientas multimedia. Para funciones de navegador, usa **4**.
 3. Elige **5** para configurar tu número OWNER y revisar el diagnóstico. Elige **6** o abre `INICIAR.cmd` para vincular WhatsApp.
 
-Puedes instalar los requisitos a mano con WinGet. Consulta los [comandos de Windows](docs/PLATAFORMAS.md#windows).
+Puedes instalar los requisitos a mano con WinGet. Consulta los [comandos de Windows](docs/PLATAFORMAS.md#windows). Si Windows bloquea los archivos CMD descargados, **mantén su protección activa** y usa los comandos de instalación manual de abajo desde una terminal en la carpeta extraída. No necesitas ejecutar esos archivos CMD.
 
 ### Linux / VPS — experimental
 
@@ -68,7 +68,7 @@ npm start
 
 Si configuraste las herramientas Python en `.venv`, utiliza `INICIAR.cmd` o `bash iniciar.sh` para que Python encuentre sus paquetes. Para descargar la versión anterior publicada como Release, consulta [v1.0.0-beta.1](https://github.com/ravenstella/Raven-Stella/releases/tag/v1.0.0-beta.1). Los instaladores nuevos están en la rama main de desarrollo.
 
-En el primer inicio, Raven te pedirá el número del administrador si falta la configuración. Después elige **1 — QR** o **2 — código de vinculación** (experimental). El código se solicita para el número de tu propia cuenta de WhatsApp, que puede ser diferente del OWNER. Abre **WhatsApp → Dispositivos vinculados → Vincular dispositivo**; escanea el QR o elige vincular con número de teléfono e introduce el código de la terminal. No compartas códigos ni QR. Las sesiones registradas no vuelven a preguntar. El modo código todavía requiere una prueba real en WhatsApp. [Guía paso a paso](docs/INICIO.md#vincular-whatsapp).
+En una instalación local nueva, Raven te pedirá el número OWNER y guardará una configuración privada propia, incluso si otro proyecto tiene un OWNER en las variables del sistema. Después elige **1 — QR** o **2 — código de vinculación** (experimental). El código se solicita para el número de tu propia cuenta de WhatsApp, que puede ser diferente del OWNER. Abre **WhatsApp → Dispositivos vinculados → Vincular dispositivo**; escanea el QR o elige vincular con número de teléfono e introduce el código de la terminal. No compartas códigos ni QR. Las sesiones registradas no vuelven a preguntar. Ambos métodos de vinculación fueron probados por el creador en Windows con la Beta 3; la configuración OWNER de la Beta 4 requiere repetir la prueba en Windows. Termux sigue siendo experimental. [Guía paso a paso](docs/INICIO.md#vincular-whatsapp).
 
 [Guía para principiantes y requisitos](docs/INICIO.md) · [Herramientas por plataforma](docs/PLATAFORMAS.md) · [Configurar IA](docs/CONFIGURACION.md)
 

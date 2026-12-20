@@ -12,7 +12,9 @@ Utiliza la opción 5 de `INSTALAR.cmd`, `bash install.sh --configurar` o `npm ru
 | GOOGLE_API_KEY | Alternativa opcional para la configuración de Google |
 | TAVILY_API_KEY | Clave propia opcional para búsqueda cuando esté disponible |
 
-No se necesita OWNER_KEY. Las variables de entorno del sistema tienen prioridad sobre las del archivo. Los despliegues sin terminal interactiva pueden proporcionar las variables reconocidas mediante el gestor de secretos del servidor. No publiques `.env`. La plantilla `.env.example` no contiene credenciales.
+No se necesita OWNER_KEY. Si existe `.env`, su OWNER_NUMBER es la autoridad exclusiva para esa instalación; no se hereda otro OWNER de Windows ni del entorno. Si el archivo contiene un OWNER inválido o no lo contiene, corrígelo localmente; Raven no lo sobrescribe. Si no existe `.env`, el primer inicio interactivo siempre pregunta el número OWNER y guarda uno independiente. Para despliegues **sin terminal interactiva y sin .env**, se admite OWNER_NUMBER mediante variables de entorno. Las otras opciones (IA, grupo, etc.) conservan prioridad de las variables de entorno. No publiques `.env`. La plantilla `.env.example` no contiene credenciales.
+
+`npm run setup` y `npm start` muestran los últimos cuatro dígitos del OWNER efectivo y su origen. No se requieren datos de otros usuarios. Si cambias el OWNER en tu .env, detén primero esa instancia y vuelve a iniciarla.
 
 Cada instancia conserva su sesión en `session/` y su estado en `data/`. No mezcles archivos de dos instalaciones.
 
