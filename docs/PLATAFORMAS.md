@@ -125,7 +125,7 @@ bash install.sh
 
 Node debe ser 24 o superior. Si falta una herramienta, comprueba los paquetes disponibles de Termux. Instala dentro de la carpeta privada de Termux, no en almacenamiento compartido. La opción 2 avisa que la instalación npm puede fallar por componentes nativos. Si falla, no fuerces binarios de otra plataforma ni omitas los errores: el soporte está pendiente.
 
-Sharp, SQLite y Playwright necesitan pruebas específicas de Android; la opción Chromium no se ofrece en Termux. La vinculación actual necesita un QR mostrado en otra pantalla si solo tienes un teléfono. Android también puede detener procesos en segundo plano.
+Sharp, SQLite y Playwright necesitan pruebas específicas de Android; la opción Chromium no se ofrece en Termux. Puedes elegir la vinculación por código (experimental) en una terminal interactiva; no necesita mostrar un QR en otra pantalla. La opción aún requiere prueba real en Android y WhatsApp. Android también puede detener procesos en segundo plano.
 
 ## Capacidades avanzadas (opcionales)
 

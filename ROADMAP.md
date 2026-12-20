@@ -11,7 +11,8 @@ Objetivos del proyecto, sin fechas de entrega garantizadas.
 
 ## Próximas mejoras
 - [ ] Probar los instaladores con usuarios nuevos en Windows y en Android.
-- [ ] Implementar y validar vinculación por código numérico.
+- [x] Implementar elección QR o código de vinculación en la rama de desarrollo.
+- [ ] Validar una vinculación por código real en WhatsApp (Windows y Termux).
 - [ ] Validar funciones multimedia e IA de la Beta.
 - [ ] Ampliar las pruebas de seguridad, permisos y estabilidad.
 - [ ] Validar Linux/VPS y estudiar la adaptación para Termux.

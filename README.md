@@ -4,7 +4,7 @@
 
 Bot independiente de WhatsApp con inteligencia artificial, herramientas multimedia, administración de comunidades y un sistema de entretenimiento.
 
-**Versión:** 1.0.0-beta.2 · Beta en desarrollo (rama main)
+**Versión:** 1.0.0-beta.3 · Beta en desarrollo (rama main)
 
 [Portal oficial](https://ravenstella.pages.dev) · [Instalación](#instalación) · [Comandos](docs/COMANDOS.md) · [Soporte](https://github.com/ravenstella/Raven-Stella/issues)
 
@@ -68,7 +68,7 @@ npm start
 
 Si configuraste las herramientas Python en `.venv`, utiliza `INICIAR.cmd` o `bash iniciar.sh` para que Python encuentre sus paquetes. Para descargar la versión anterior publicada como Release, consulta [v1.0.0-beta.1](https://github.com/ravenstella/Raven-Stella/releases/tag/v1.0.0-beta.1). Los instaladores nuevos están en la rama main de desarrollo.
 
-En el primer inicio, Raven te pedirá el número del administrador con código internacional si no existe una configuración válida. Vincula tu cuenta de prueba desde **WhatsApp → Dispositivos vinculados → Vincular dispositivo**, escaneando el QR de tu propia terminal. No compartas el QR. No se necesita la cuenta ni la clave del creador. La vinculación por código numérico todavía no está implementada.
+En el primer inicio, Raven te pedirá el número del administrador si falta la configuración. Después elige **1 — QR** o **2 — código de vinculación** (experimental). El código se solicita para el número de tu propia cuenta de WhatsApp, que puede ser diferente del OWNER. Abre **WhatsApp → Dispositivos vinculados → Vincular dispositivo**; escanea el QR o elige vincular con número de teléfono e introduce el código de la terminal. No compartas códigos ni QR. Las sesiones registradas no vuelven a preguntar. El modo código todavía requiere una prueba real en WhatsApp. [Guía paso a paso](docs/INICIO.md#vincular-whatsapp).
 
 [Guía para principiantes y requisitos](docs/INICIO.md) · [Herramientas por plataforma](docs/PLATAFORMAS.md) · [Configurar IA](docs/CONFIGURACION.md)
 

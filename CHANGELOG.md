@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 1.0.0-beta.3 — En desarrollo
+
+- Primer arranque: selector QR o código de vinculación para la cuenta propia.
+- Las sesiones registradas se reutilizan sin preguntar. El número del bot y el OWNER pueden ser distintos.
+- Una solicitud de código por inicio manual; sin reintentos automáticos ni envío del código por chat.
+- La vinculación por código es experimental; todavía no se ha verificado una conexión real de WhatsApp con esta opción.
+
 ## 1.0.0-beta.2 — En desarrollo
 
 - Menú de instalación y acceso directo para Windows; guía de requisitos con WinGet.
@@ -7,7 +14,7 @@
 - Instalación opcional de herramientas Python en .venv y Chromium por separado.
 - Diagnóstico con importación real de módulos, prueba de imagen Sharp y comprobación de SQLite y archivo de Chromium.
 - Guía paso a paso para principiantes y comandos de requisitos por plataforma.
-- Sin cambios en las funciones del bot ni en las sesiones existentes. El código de vinculación numérico aún está pendiente.
+- Sin cambios en las funciones del bot ni en las sesiones existentes. El código de vinculación se añadió en la siguiente Beta.
 
 ## 1.0.0-beta.1 — Beta pública
 

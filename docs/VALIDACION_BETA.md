@@ -19,6 +19,13 @@
 - Se probaron las ramas del asistente destinadas a Termux mediante simulación de variables de entorno; no se ejecutó en un dispositivo Android. Los nuevos archivos CMD tampoco se han ejecutado en Windows todavía.
 - No se vinculó una cuenta real en este entorno. La versión anterior publicada como Release conserva sus archivos originales.
 
+## Vinculación QR/código (1.0.0-beta.3, rama main)
+
+- 62/62 comprobaciones de sintaxis y 24/24 pruebas automatizadas superadas (9 nuevas simulaciones de vinculación).
+- QR, código, cancelación, normalización del número, confirmación previa, sesiones QR antiguas con cuenta firmada, ausencia de reintentos repetidos y errores sin exponer el código se comprobaron mediante datos sintéticos.
+- Se revisó la implementación de Baileys 7.0.0 instalada: el código puede contener letras y números y utiliza credenciales provisionales. Se evita persistir una identidad provisional no vinculada en la solicitud inicial.
+- No se generó un código real ni se vinculó una cuenta de WhatsApp desde este entorno. La prueba en Windows y Android queda pendiente; el comportamiento de WhatsApp puede cambiar.
+
 ## Pruebas reportadas por el creador en Windows
 
 - Instaló la Beta y obtuvo el QR de vinculación.

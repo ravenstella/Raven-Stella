@@ -2,7 +2,7 @@
 // RAVEN STELLA — CORE STABILITY V1
 import makeWASocket,{
   useMultiFileAuthState,
-  DisconnectReason,
+  DisconnectReason, DEFAULT_CONNECTION_CONFIG,
   downloadMediaMessage, downloadContentFromMessage, proto, generateWAMessageFromContent
 } from '@whiskeysockets/baileys'
 
@@ -33,6 +33,7 @@ import {crearCola,crearRecepcion,carril} from './raven-core/cola.mjs'
 import {identidadOwner} from './raven-core/owner-identidad.mjs'
 import {crearOwnerDirecto} from './raven-core/owner-directo.mjs'
 import {CODIGO_REINICIO} from './raven-core/supervisor.mjs'
+import {sesionRegistrada,elegirVinculacion,crearVinculacion,credencialVinculada,vinculoProvisional,limpiarVinculoProvisional} from './raven-core/vinculacion.mjs'
 import {createWriteStream} from 'node:fs'
 import {Transform} from 'node:stream'
 import {pipeline} from 'node:stream/promises'
@@ -13406,11 +13407,16 @@ async function iniciarBot(){
       './session'
     )
 
+  // Only clear a recognized incomplete request, never signed/registered credentials.
+  if(eleccionVinculacionRaven.modo!=='sesion')limpiarVinculoProvisional(state.creds)
+
   const sock=
     makeWASocket({
       version: [2, 3000, 1056616254],
       auth:
         state,
+      // Avoid exposing pre-registration information in Baileys diagnostics.
+      ...(!credencialVinculada(state.creds)?{logger:DEFAULT_CONNECTION_CONFIG.logger.child({}, {level:'silent'})}:{}),
 
       // Eve permanece conectada, pero no anuncia "En línea" todo el tiempo.
       // La presencia se activa al atender un mensaje y se retira al terminar.
@@ -13421,6 +13427,18 @@ async function iniciarBot(){
         false
     })
 
+  // Attach credential persistence and authentication before any asynchronous initialization.
+  sock.ev.on('creds.update',()=>{
+    // Do not write the provisional code/placeholder identity from requestPairingCode.
+    if(!vinculoProvisional(state.creds))return saveCreds()
+  })
+  const cambioVinculacion=vinculacionRaven.crearSocket({
+    registrada:()=>credencialVinculada(state.creds),
+    solicitar:numero=>sock.requestPairingCode(numero)
+  })
+  sock.ev.on('connection.update',update=>{
+    void cambioVinculacion(update).catch(()=>console.warn('No se pudo mostrar la vinculación. Reinicia Raven manualmente.'))
+  })
 
   // Buscar automáticamente el grupo del enlace al iniciar (sin .grupooficial).
   void obtenerGrupoOficialAutomatico(sock).catch(()=>{})
@@ -13626,11 +13644,6 @@ async function iniciarBot(){
       return resultado
     }
 
-  sock.ev.on(
-    'creds.update',
-    saveCreds
-  )
-
   // ====================================================
   // CONEXIÓN
   // ====================================================
@@ -13641,25 +13654,9 @@ async function iniciarBot(){
     async update=>{
       const {
         connection,
-        lastDisconnect,
-        qr
+        lastDisconnect
       }=
         update
-
-      if(
-        qr
-      ){
-        console.log(
-          '\n📱 ESCANEA EL QR\n'
-        )
-
-        qrcode.generate(
-          qr,
-          {
-            small:true
-          }
-        )
-      }
 
       if(
         connection===
@@ -13717,9 +13714,12 @@ async function iniciarBot(){
                 ?.statusCode
             : undefined
 
-        const reconectar=
-          codigo!==
-          DisconnectReason.loggedOut
+        const esperarVinculacion=vinculacionRaven.debeEsperarNuevaEjecucion({
+          registrada:credencialVinculada(state.creds),
+          reinicioRequerido:codigo===DisconnectReason.restartRequired
+        })
+        const reconectar=codigo!==DisconnectReason.loggedOut&&!esperarVinculacion
+        if(esperarVinculacion)console.log('Vinculación por código no completada. Detén Raven con Ctrl+C y vuelve a iniciar manualmente; no se generará otro código automáticamente.')
 
         console.log(
           '⚠️ Conexión cerrada. Reconectar:',
@@ -13748,7 +13748,7 @@ async function iniciarBot(){
         }
 
         if(
-          !reconectar
+          codigo===DisconnectReason.loggedOut
         ){
           console.log(
             '🚪 La sesión fue cerrada desde WhatsApp. Borra session solamente si quieres volver a vincular.'
@@ -14516,6 +14516,34 @@ const v5GpuTimer=setInterval(()=>{void v5ConsultarGpu()},30000)
 v5GpuTimer.unref?.()
 void v5ConsultarGpu()
 
+// Ask on the local console before the monitor claims stdin in raw mode.
+let eleccionVinculacionRaven
+try{
+  eleccionVinculacionRaven=await elegirVinculacion({registrada:await sesionRegistrada()})
+}catch(error){
+  console.error('No se pudo preparar la vinculación:',error.message)
+  process.exit(1)
+}
+if(eleccionVinculacionRaven.modo==='cancelar'){
+  console.log('Vinculación cancelada.')
+  process.exit(0)
+}
+const vinculacionRaven=crearVinculacion({
+  eleccion:eleccionVinculacionRaven,
+  mostrarQR:qr=>{
+    console.log('\n📱 ESCANEA EL QR EN TU WHATSAPP\n')
+    qrcode.generate(qr,{small:true})
+  },
+  mostrarCodigo:codigo=>{
+    // Display only on the local terminal; never send via chat or registrarLog.
+    console.log('\n╭─「 RAVEN STELLA · VINCULACIÓN 」')
+    console.log('│ Código: '+codigo)
+    console.log('│ WhatsApp > Dispositivos vinculados > Vincular dispositivo')
+    console.log('│ Selecciona Vincular con número de teléfono e introduce el código.')
+    console.log('│ No compartas el código con nadie.')
+    console.log('╰────────────────────────\n')
+  }
+})
 v4Instrumentar()
 v4IniciarPanel()
 
