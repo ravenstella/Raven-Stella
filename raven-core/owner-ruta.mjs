@@ -49,7 +49,7 @@ export function crearRutasOwner(){
     finalizar:msg=>rutas.delete(msg),
     respuesta(msg,jid,contenido){
       const ruta=rutas.get(msg);
-      return ruta?.publica&&jid===ruta.destino&&contenido&&typeof contenido.text==='string'&&Object.keys(contenido).every(k=>k==='text')&&(!ruta.comando.startsWith('.editor')||!contenido.text.includes('❌'))&&!/(?:[a-z]:[\\/]|(?:\/home\/|\/Users\/|\/tmp\/)|(?:\d{7,15}@(s\.whatsapp\.net|lid))|(?:ENOENT|EACCES|EPERM|EEXIST|ENOSPC):)/i.test(contenido.text)?ruta.origen:jid;
+      return ruta?.publica&&jid===ruta.destino&&contenido&&typeof contenido.text==='string'&&Object.keys(contenido).every(k=>k==='text')&&(!ruta.comando.startsWith('.editor')||!contenido.text.includes('❌'))&&!/(?:[a-z]:[\\/]|(?:\/home\/|\/Users\/|\/tmp\/|\/data\/|\/storage\/|\/sdcard(?:\/|$)|\/mnt\/|\/root\/|\/etc\/|\/var\/)|(?:\d+(?:-\d+)?@(?:s\.whatsapp\.net|lid|g\.us))|(?:\b(?:api[_ -]?key|token|password|secret|authorization)\s*[:=]\s*\S+)|(?:ENOENT|EACCES|EPERM|EEXIST|ENOSPC):)/i.test(contenido.text)?ruta.origen:jid;
     },
     origen(msg,jid,usuario=''){
       const ruta=rutas.get(msg);
