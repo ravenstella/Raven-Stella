@@ -1,4 +1,3 @@
-// Huella exacta del archivo WhatsApp, no apariencia ni texto del sticker.
 import {partesSticker} from './invocador.mjs';
 export function huellaKickSticker(message){
   const raw=partesSticker(message).st?.fileSha256;
@@ -17,7 +16,6 @@ export function objetivoKickSticker(msg,jid,config){
   return {huella,participant:c.participant};
 }
 
-// Registro personal universal. Los registros antiguos por grupo quedan inactivos.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 export const emojiKick=()=>['✅','👍','🗿','💀','👌','🔥','⚡'][Math.floor(Math.random()*7)];

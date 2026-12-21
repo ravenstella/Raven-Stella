@@ -4,8 +4,8 @@
 
 Raven se ejecuta en tu equipo, no en el del creador. Necesitas internet, una cuenta de prueba WhatsApp que puedas vincular y **Node.js 24+ con npm**. No necesitas una cuenta de GitHub para descargar un repositorio público.
 
-- **Windows:** extrae el [ZIP del proyecto](https://github.com/ravenstella/Raven-Stella/archive/refs/heads/main.zip) y abre `INSTALAR.cmd`. Usa las opciones 1, 2, 5 y 6 en ese orden. Opciones 3 y 4 habilitan herramientas multimedia/navegador.
-- **Linux/VPS:** [instala los requisitos](PLATAFORMAS.md#linux--vps-experimental), clona el repositorio y ejecuta `bash install.sh`.
+- **Windows:** extrae el [ZIP del proyecto](https://github.com/ravenstella/Raven-Stella/archive/refs/heads/main.zip) y ejecuta `npm run panel` en una terminal dentro de la carpeta. Elige 2, 3 y 4 en ese orden. Para multimedia y navegador, consulta PLATAFORMAS.md.
+- **Linux/VPS:** [instala los requisitos](PLATAFORMAS.md#linux--vps-experimental), clona el repositorio y ejecuta `npm run panel`.
 - **Termux:** [lee las limitaciones](PLATAFORMAS.md#termux). Es experimental.
 
 ## Vincular WhatsApp
@@ -20,7 +20,7 @@ Raven se ejecuta en tu equipo, no en el del creador. Necesitas internet, una cue
 
 Mantén Raven ejecutándose para que responda. Si cierras la terminal o apagas el equipo, se detiene. Para volver a iniciarlo, abre `INICIAR.cmd` o ejecuta `bash iniciar.sh`. No necesitas repetir la vinculación mientras la sesión siga siendo válida.
 
-La vinculación usa una integración no oficial de WhatsApp: no se garantiza la continuidad del servicio ni que tu cuenta no tenga restricciones. No compartas QR, códigos ni sesiones. Ambos métodos se probaron en Windows con la Beta 3 según el creador. La Beta 4 corrige la selección del OWNER local; la compatibilidad de Android sigue siendo experimental.
+La vinculación usa una integración no oficial de WhatsApp: no se garantiza la continuidad del servicio ni que tu cuenta no tenga restricciones. No compartas QR, códigos ni sesiones. Ambos métodos se probaron en Windows con la Beta 3 según el creador. El OWNER se configura localmente; la compatibilidad de Android sigue siendo experimental.
 
 ## ¿No funciona?
 
@@ -41,3 +41,9 @@ npm start
 ```
 
 El primer comando pregunta el nuevo número OWNER. No elimina la sesión ni exige vincular nuevamente si ya estaba registrada. Si OWNER y cuenta del bot coinciden, utiliza el chat de WhatsApp contigo mismo; si son distintos, escribe al bot desde la cuenta OWNER.
+
+## Actualizar
+
+Detén Raven con Ctrl+C. Si clonaste el repositorio oficial, ejecuta `npm run update`. El actualizador solo admite main sin modificaciones locales y avance directo de Git; no fuerza ni reinicia el bot automáticamente. Si falla npm ci, corrige el error antes de arrancar. Si usaste ZIP, descarga una nueva copia en otra carpeta y conserva tus datos privados.
+
+Desde WhatsApp usa `.menuproyecto`, `.instalar` o `.soporte` para localizar las guías.

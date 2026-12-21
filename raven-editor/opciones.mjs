@@ -1,5 +1,4 @@
 import {exportSpec} from './exportar.mjs';
-// Registro compartido por comandos, ayuda y planificador. Nunca genera órdenes de shell.
 export const normalizar=s=>String(s??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
 const op=(label,value)=>({label,value});
 const opts=(...a)=>a.map(x=>typeof x==='string'?op(x,x):op(...x));

@@ -19,6 +19,14 @@
 - Se probaron las ramas del asistente destinadas a Termux mediante simulación de variables de entorno; no se ejecutó en un dispositivo Android. Los nuevos archivos CMD tampoco se han ejecutado en Windows todavía.
 - No se vinculó una cuenta real en este entorno. La versión anterior publicada como Release conserva sus archivos originales.
 
+## Panel y comandos de proyecto (1.0.0-beta.6)
+
+- Instalación limpia en Linux, 37/37 pruebas automatizadas y 67/67 archivos de JavaScript/MJS con sintaxis correcta.
+- Panel probado en terminal interactiva: configuración de un OWNER de ejemplo y regreso al menú, sin vincular una cuenta.
+- Limpieza de 712 comentarios redundantes en 23 archivos propios, comprobando que el árbol sintáctico de cada archivo antes y después de retirar comentarios sea equivalente. Se conservaron licencias y notas técnicas relevantes.
+- Pruebas locales de los nueve comandos públicos, catálogo de navegación, selección de plataforma y rechazo de rutas privadas del actualizador.
+- No se ejecutó una actualización real contra GitHub ni una conexión real de WhatsApp. Pendientes pruebas en Windows y Termux.
+
 ## Cambiar OWNER y chat consigo mismo (1.0.0-beta.5)
 
 - Instalación limpia con npm ci en Linux: 34/34 pruebas automatizadas y 62/62 comprobaciones de sintaxis superadas.

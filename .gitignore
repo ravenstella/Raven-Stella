@@ -22,7 +22,6 @@ backups/
 stats-export-*.json
 *.pyc
 __pycache__/
-# Local environments / session or credential exports
 .venv*/
 venv/
 .envrc

@@ -7,8 +7,6 @@ export function identidadOwner({numero, chat, usuario, propio = '', fromMe = fal
   const esperado = numero + '@s.whatsapp.net';
   if (!PN.test(chat) && !LID.test(chat)) return null;
   if (usuario !== esperado || (PN.test(chat) && chat !== esperado)) return null;
-  // A message sent by the bot account to another person is not from that person.
-  // Allow fromMe only in the configured administrator's self-chat.
   if (fromMe && propio !== esperado) return null;
   return {chat, usuario};
 }
@@ -29,9 +27,7 @@ export async function identidadOwnerMensaje({numero,sock,msg,jid,usuarioJid=''})
   const esperado=numero+'@s.whatsapp.net';
   const fromMe=Boolean(key.fromMe);
   if(fromMe){
-    // A linked account can address its own self-chat by LID without a stored
     // mapping or alternate JID. Trust the authenticated account's own aliases.
-    // For outbound traffic remoteJidAlt can describe the SENDER, not the chat.
     // Never use it as proof the recipient is the OWNER.
     const id=normal(sock?.user?.id), lid=normal(sock?.user?.lid);
     const propio=PN.test(id)?id:await pnDelLid(sock,id);

@@ -1,4 +1,3 @@
-// Las consultas no saltan controles: usan el mismo manejador, con cupos propios.
 const consultas=new Set(['.menu','.menueditor','.menudescargas','.menubusquedas','.menustickers','.menuia','.menuherramientas','.menubromas','.menugrupos','.menuadmin','.menuseguridad','.menutodo','.juegos','.estado','.ping','.ayuda','.descargaestado','.progreso']);
 export function carril(comando,arg=''){
  if(comando==='.cancelar')return 'control';
@@ -21,7 +20,6 @@ export function crearCola({limits={normal:6,consulta:4,control:2},max=64,perKey=
  }
  return {submit,stats:()=>Object.fromEntries(Object.entries(lanes).map(([k,v])=>[k,{active:v.active.size,waiting:v.waiting.length}]))};
 }
-// Deduplicación por ID real; un nuevo mensaje con el mismo texto no es duplicado.
 export function crearRecepcion({ttl=600000,max=4096,now=Date.now}={}){
  const seen=new Map();return key=>{if(!key)return true;const t=now();if(seen.has(key)&&t-seen.get(key)<ttl)return false;seen.delete(key);seen.set(key,t);while(seen.size>max)seen.delete(seen.keys().next().value);return true};
 }

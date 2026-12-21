@@ -4,7 +4,7 @@
 
 Bot independiente de WhatsApp con inteligencia artificial, herramientas multimedia, administración de comunidades y un sistema de entretenimiento.
 
-**Versión:** 1.0.0-beta.5 · Beta en desarrollo (rama main)
+**Versión:** 1.0.0-beta.6 · Beta en desarrollo (rama main)
 
 [Portal oficial](https://ravenstella.pages.dev) · [Instalación](#instalación) · [Comandos](docs/COMANDOS.md) · [Soporte](https://github.com/ravenstella/Raven-Stella/issues)
 
@@ -27,48 +27,69 @@ Cada instalación utiliza **su propia cuenta de WhatsApp**, archivos locales y a
 
 ## Instalación
 
-### Windows — fácil
+**Requisito:** Node.js 24+ con npm. [Instalar Node.js](https://nodejs.org/en/download) · [Requisitos por plataforma](docs/PLATAFORMAS.md)
 
-1. [Descarga el ZIP de la rama main](https://github.com/ravenstella/Raven-Stella/archive/refs/heads/main.zip) y extrae **todos** los archivos.
-2. Abre `INSTALAR.cmd`. Elige **1** para ver o instalar los requisitos, **2** para instalar Raven y **3** para preparar las herramientas multimedia. Para funciones de navegador, usa **4**.
-3. Elige **5** para configurar tu número OWNER y revisar el diagnóstico. Elige **6** o abre `INICIAR.cmd` para vincular WhatsApp.
+| Windows | Android (Termux) | Linux / VPS |
+|---|---|---|
+| [Descargar ZIP](https://github.com/ravenstella/Raven-Stella/archive/refs/heads/main.zip) | [Guía experimental](docs/PLATAFORMAS.md#termux) | [Guía de Linux](docs/PLATAFORMAS.md#linux--vps-experimental) |
 
-Puedes instalar los requisitos a mano con WinGet. Consulta los [comandos de Windows](docs/PLATAFORMAS.md#windows). Si Windows bloquea los archivos CMD descargados, **mantén su protección activa** y usa los comandos de instalación manual de abajo desde una terminal en la carpeta extraída. No necesitas ejecutar esos archivos CMD.
+### Windows
 
-### Linux / VPS — experimental
+Extrae el ZIP, abre CMD o PowerShell dentro de la carpeta del proyecto y ejecuta:
 
-Instala [Node.js 24 LTS](https://nodejs.org/en/download), Git, Python y FFmpeg. Para Ubuntu/Debian:
-
-```bash
-sudo apt update
-sudo apt install git curl less python3 python3-venv ffmpeg
-git clone https://github.com/ravenstella/Raven-Stella.git
-cd Raven-Stella
-bash install.sh
+```cmd
+npm run panel
 ```
 
-El menú permite instalar Raven, configurar OWNER, instalar herramientas y diagnosticar. Para iniciar posteriormente: `bash iniciar.sh`. Ejecuta el bot con un usuario normal, no root.
+Selecciona **2** para instalar, **3** para configurar tu OWNER y **4** para iniciar. El panel no necesita las dependencias instaladas. Si prefieres usar Git:
 
-### Android / Termux — experimental, no validado
+```cmd
+git clone https://github.com/ravenstella/Raven-Stella.git
+cd Raven-Stella
+npm run panel
+```
 
-Consulta la [guía de Termux](docs/PLATAFORMAS.md#termux) antes de intentar instalar. Sharp, SQLite y las herramientas de navegador pueden limitar el funcionamiento.
+El instalador `INSTALAR.cmd` también está disponible. Si Windows lo bloquea, conserva las protecciones activas y usa el panel desde la terminal. Si PowerShell impide ejecutar npm.ps1, usa CMD o `npm.cmd run panel`.
 
-### Instalación manual
+### Android / Termux — experimental
 
-Con Node.js 24+ y Git instalados:
+```bash
+pkg update
+pkg install git nodejs-lts python ffmpeg
+node -v
+git clone https://github.com/ravenstella/Raven-Stella.git
+cd Raven-Stella
+npm run panel
+```
+
+Node.js debe ser 24 o superior. Usa la carpeta privada de Termux, no el almacenamiento compartido. Sharp, SQLite y otras dependencias nativas pueden fallar en Android. [Limitaciones y requisitos](docs/PLATAFORMAS.md#termux).
+
+### Linux / VPS
+
+Instala Node.js 24+, npm y Git. Para multimedia, instala Python y FFmpeg según tu distribución. Después:
 
 ```bash
 git clone https://github.com/ravenstella/Raven-Stella.git
 cd Raven-Stella
-npm ci
-npm run setup
-npm run doctor
-npm start
+npm run panel
 ```
 
-Si configuraste las herramientas Python en `.venv`, utiliza `INICIAR.cmd` o `bash iniciar.sh` para que Python encuentre sus paquetes. Para descargar la versión anterior publicada como Release, consulta [v1.0.0-beta.1](https://github.com/ravenstella/Raven-Stella/releases/tag/v1.0.0-beta.1). Los instaladores nuevos están en la rama main de desarrollo.
+No ejecutes Raven como root. También puedes usar `bash install.sh`.
 
-En una instalación local nueva, Raven te pedirá el número OWNER y guardará una configuración privada propia, incluso si otro proyecto tiene un OWNER en las variables del sistema. Después elige **1 — QR** o **2 — código de vinculación** (experimental). El código se solicita para el número de tu propia cuenta de WhatsApp, que puede ser diferente del OWNER. Abre **WhatsApp → Dispositivos vinculados → Vincular dispositivo**; escanea el QR o elige vincular con número de teléfono e introduce el código de la terminal. No compartas códigos ni QR. Las sesiones registradas no vuelven a preguntar. Ambos métodos de vinculación fueron probados por el creador en Windows con la Beta 3; los últimos cambios de OWNER de la Beta 5 requieren repetir la prueba en Windows. Termux sigue siendo experimental. [Guía paso a paso](docs/INICIO.md#vincular-whatsapp).
+### Comandos locales
+
+| Comando | Acción |
+|---|---|
+| `npm run panel` | Centro de administración |
+| `npm ci` | Instalar o reparar dependencias |
+| `npm run owner` | Configurar o cambiar OWNER |
+| `npm start` | Iniciar y vincular WhatsApp |
+| `npm run doctor` | Diagnóstico |
+| `npm run update` | Actualizar una copia de Git sin forzar cambios |
+
+El actualizador requiere detener Raven, una rama main sin cambios locales y el origen oficial. Si usas ZIP, descarga la nueva versión en otra carpeta. Mantén una copia privada de `.env`, `session/` y `data/`. [Guía de actualización](docs/INICIO.md#actualizar).
+
+En una instalación local nueva, Raven te pedirá el número OWNER y guardará una configuración privada propia, incluso si otro proyecto tiene un OWNER en las variables del sistema. Después elige **1 — QR** o **2 — código de vinculación** (experimental). El código se solicita para el número de tu propia cuenta de WhatsApp, que puede ser diferente del OWNER. Abre **WhatsApp → Dispositivos vinculados → Vincular dispositivo**; escanea el QR o elige vincular con número de teléfono e introduce el código de la terminal. No compartas códigos ni QR. Las sesiones registradas no vuelven a preguntar. Ambos métodos de vinculación fueron probados por el creador en Windows con la Beta 3; el panel y la identificación de OWNER requieren validación en Windows con WhatsApp real. Termux sigue siendo experimental. [Guía paso a paso](docs/INICIO.md#vincular-whatsapp).
 
 [Guía para principiantes y requisitos](docs/INICIO.md) · [Herramientas por plataforma](docs/PLATAFORMAS.md) · [Configurar IA](docs/CONFIGURACION.md)
 
@@ -82,6 +103,9 @@ Envía `.menu` al bot por WhatsApp.
 | `.menueditor` | Editor multimedia |
 | `.ia tu pregunta` | Conversar con IA (proveedor configurado) |
 | `.ping` | Comprobar respuesta |
+| `.menuproyecto` | Acceso a GitHub, instalación y soporte |
+| `.instalar` | Instrucciones por plataforma |
+| `.version` | Versión instalada |
 | `.owner` | Abrir administración desde el número OWNER en privado |
 | `.ownertodo` | Consultar todos los controles administrativos |
 | `.owner off` | Cerrar el acceso administrativo |

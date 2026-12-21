@@ -1,4 +1,3 @@
-// Sticker de moderación personalizado. La identidad vive en EXIF, no en los píxeles.
 import {createHash,randomUUID} from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';

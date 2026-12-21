@@ -42,6 +42,15 @@ export const publico={
 .calcular 25*8|Calculadora
 .ping|Comprobar respuesta
 .estado|Estado del bot`),
+ proyecto:cat('🔗','Raven Stella',`.github|Repositorio
+.instalar|Guía de instalación
+.windows|Instalación Windows
+.termux|Instalación Android
+.linux|Instalación Linux y VPS
+.web|Portal
+.version|Versión
+.novedades|Cambios
+.soporte|Reportar un error`),
  bromas:{emoji:'😂',titulo:'Menú de bromas',filas:secciones.flatMap(([_,cs])=>cs.map(c=>['.'+c,'Juego ficticio']))},
  grupos:cat('💬','Grupos y acceso',`.grupo|Enlace del grupo oficial
 .idgrupo|ID del grupo
@@ -151,7 +160,6 @@ export const privadoOwner={
 export function normalizarPrefijo(t=''){return String(t).trim().replace(/^#(?=\S)/,'.')}
 export const prefijoSolo=t=>/^[.#]$/.test(String(t||'').trim());
 export const comandosDe=c=>[...new Set(Object.values(c).flatMap(x=>x.filas.flatMap(([s])=>[...s.matchAll(/(?:^|\s)\.([\p{L}\p{Extended_Pictographic}\d>_-]+)/gu)].map(m=>'.'+m[1]))))];
-// Los nombres nuevos son navegación; las órdenes reales conservan su implementación.
 const navegacion=(base,cat)=>Object.fromEntries([...Object.keys(cat),'todo'].map(k=>[base+k,[base,k]]));
 const navPublico=navegacion('.menu',publico),navOwner=navegacion('.owner',privadoOwner),navJuegos=navegacion('.juegos',categorias);
 const rutasMenu={...navPublico,...navOwner,...navJuegos};
@@ -167,7 +175,6 @@ const listado=(c,volver,owner=false,manual=false)=>{
  if(secciones&&!manual){const filas=[],vistos=new Set();for(const [titulo,ini,fin] of secciones){const r=filasCompactas(c.filas.slice(ini,fin),c.emoji).filter(x=>{if(vistos.has(x))return false;vistos.add(x);return true});if(r.length)filas.push({seccion:titulo},...r)}if(k==='ia')filas.push('🎬 .menueditor');return marcoMenu(tituloMenu(c.titulo),[...filas,'↩️ '+volver])}
  return subMenu((owner?'OWNER — ':'')+c.titulo,c.filas,c.emoji,volver,owner?'.ownertodo':'.menutodo',{manual});
 };
-// Las opciones de grupo ya existen; mostrar las variantes sin añadir acciones.
 function filasOperativas(c){
  const out=new Set();
  for(const [cmd] of c.filas)for(const parte of cmd.split(/\s+\/\s+(?=\.)/)){
@@ -206,7 +213,7 @@ export function menuPublico(arg='',world=false){
  ...grupoMenu('INTELIGENCIA',['ia']),
  ...grupoMenu('COMUNIDAD',['grupos','admin','seguridad']),
  ...grupoMenu('ENTRETENIMIENTO',['bromas']),'🎮 .juegos',...(world?['🌐 .mundo']:[]),
- ...grupoMenu('SISTEMA',['herramientas']),'📊 .estado','🎟️ .limitepriv','📖 .ayuda','🔐 .owner','📚 .menutodo'],'Prefijos: . / #');
+ ...grupoMenu('SISTEMA',['herramientas','proyecto']),'📊 .estado','🎟️ .limitepriv','📖 .ayuda','🔐 .owner','📚 .menutodo'],'Prefijos: . / #');
 }
 export function menuOwner(arg=''){
  const a=arg.trim().toLowerCase();
@@ -219,7 +226,6 @@ export function menuOwner(arg=''){
  {seccion:'SISTEMA'},'🖥️ .ownerdiagnostico','🔧 .ownerreparacion','💾 .ownerrespaldos','🔄 .owneractualizaciones','📊 .ownerestadisticas','📩 .ownersoporte','📚 .ownertodo','🔒 .owner off']);
 }
 const titulosMenu=new Set(['𝙍𝘼𝙑𝙀𝙉 𝙎𝙏𝙀𝙇𝙇𝘼','𝙊𝙒𝙉𝙀𝙍','𝙐𝙉𝙄𝙑𝙀𝙍𝙎𝙊 𝙍𝘼𝙑𝙀𝙉','MÁS FUNCIONES',...Object.values(publico).map(c=>tituloMenu(c.titulo)),...Object.values(privadoOwner).map(c=>tituloMenu('OWNER — '+c.titulo)),...Object.values(categorias).map(c=>tituloMenu(c[1])),tituloMenu('RAVEN GUARD'),tituloMenu('AYUDA')]);
-// Solo los menús finales evitan el formato NEXUS, no los demás mensajes.
 export function esMenuFinal(texto){const s=String(texto||'').replace(/^👑 Modo OWNER activado solo para este usuario\.\n\n/,'');const m=s.match(/^╭─「 (.+) 」\n(?:│ |├─「 )/);return Boolean(m&&titulosMenu.has(m[1])&&s.includes('\n╰─'))}
 function dist(a,b){const d=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));for(let i=0;i<=a.length;i++)d[i][0]=i;for(let j=0;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]!==b[j-1]));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[a.length][b.length]}
 export function sugerir(comando,candidatos,prefijo='.'){const a=comando.slice(1).normalize('NFD').replace(/\p{M}/gu,'');if(a.length<2||a.length>64)return [];const limite=a.length<=4?1:a.length<=8?2:3;const ranking=[...new Set(candidatos)].map(c=>[c,dist(a,c.slice(1).normalize('NFD').replace(/\p{M}/gu,''))]).filter(([c,d])=>c!==comando&&d<=limite&&d/Math.max(a.length,c.length-1)<=.38).sort((x,y)=>x[1]-y[1]||x[0].localeCompare(y[0]));return ranking.filter(x=>x[1]===ranking[0]?.[1]).slice(0,3).map(([c])=>prefijo+c.slice(1))}

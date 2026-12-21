@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 1.0.0-beta.6 — En desarrollo
+
+- Panel local multiplataforma: instalación, OWNER, inicio, diagnóstico y actualización.
+- Comandos de proyecto e instalación desde WhatsApp.
+- Actualización Git con origen oficial, copia limpia, avance directo y comprobación de rutas privadas.
+- Simplificación de documentación y eliminación de comentarios redundantes sin modificar la lógica.
+
 ## 1.0.0-beta.5 — En desarrollo
 
 - Nuevo comando local `npm run owner` para cambiar el administrador sin borrar sesión ni otras opciones.

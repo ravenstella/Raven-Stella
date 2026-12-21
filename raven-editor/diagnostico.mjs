@@ -1,5 +1,4 @@
 import {randomUUID} from 'node:crypto';
-// Sin JID, nombres de usuario, argumentos, URL ni rutas personales. El detalle técnico
 // solo se registra localmente. El panel OWNER muestra referencia y etapa, no stderr.
 const clean=(value,dir='')=>{
  let s=String(value??'');if(dir)s=s.split(dir).join('[TEMP]');

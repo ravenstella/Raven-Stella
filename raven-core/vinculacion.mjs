@@ -2,11 +2,9 @@ import {readFile} from 'node:fs/promises';
 import {createInterface} from 'node:readline/promises';
 import {normalizarNumero} from '../scripts/config.mjs';
 
-// Baileys 7.0 QR pairing may save the signed account without setting registered.
 export const credencialVinculada=cred=>Boolean(cred?.registered===true||
   (cred?.me?.id&&cred?.account?.details&&cred?.account?.accountSignature&&cred?.account?.deviceSignature));
 
-// Baileys 7.0 sets these provisional fields before sending the pairing request.
 export const vinculoProvisional=cred=>Boolean(cred?.registered===false&&!cred?.account&&
   cred?.me?.id&&cred?.me?.name==='~'&&/^[A-Z0-9]{8}$/i.test(cred?.pairingCode||''));
 export function limpiarVinculoProvisional(cred){
@@ -55,7 +53,6 @@ export async function elegirVinculacion({registrada,interactivo=Boolean(process.
   }finally{rl?.close()}
 }
 
-// One request per manual process start. No retries, logging of errors or persistence here.
 export function crearVinculacion({eleccion,mostrar=console.log,mostrarQR,mostrarCodigo}){
   let solicitada=false,finalizada=false;
   return {

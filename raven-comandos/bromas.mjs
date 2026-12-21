@@ -16,7 +16,6 @@ export const secciones=[
 export const comandosBromas=new Set(secciones.flatMap(([,c])=>c.map(x=>'.'+x)));
 const alias={'.topgay':'.topgays','.toplesbiana':'.toplesbianas'};
 export const esBroma=c=>comandosBromas.has(c)||Object.hasOwn(alias,c);
-// Solo se reduce la vista rápida: secciones, comandos y alias del motor quedan intactos.
 const bromasRapidas=new Set('topparejas topcornudos topromanticos topnpc topsigma topfacheros topmisteriosos topmancos toppro topnoobs topchismosos topmillonarios topmemes topeditores topvirales topnocturnos topmusicales parejas besar abrazo compatibilidad iq suerte aura karma juicio multiverso'.split(' '));
 export function menuBromas({completo=false}={}){return marcoMenu(tituloMenu('MENÚ DE BROMAS'),[...secciones.flatMap(([t,c])=>{const v=completo?c:c.filter(x=>bromasRapidas.has(x));return v.length?[{seccion:t},...v.map(x=>'.'+x)]:[]}),'.topnpc 5','Máximo: 10 por ranking',...(completo?[]:['📚 .menu bromas todo']),'↩️ .menu'])}
 const sensibles=new Set('topcornudos topinfieles topcelosos toptoxicos toptraidores topgays toplesbianas toppansexual topbisexuales'.split(' '));

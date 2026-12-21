@@ -28,7 +28,6 @@ export function parseCentral(s){if(typeof s!=='string'||s.length>600||/[\x00-\x1
 export function confirmarCentral(s){const n=normalCentral(s).replace(/[.!¡¿?]+$/g,'').trim();return /^(?:si|si confirmo|confirmo|confirmado|si hazlo|si adelante|adelante|autorizo|de acuerdo)$/.test(n)?'si':/^(?:no|no confirmo|no lo hagas|cancela|cancelar|rechazo)$/.test(n)?'no':'';}
 function editorArg(cmd,a){if(!a||/^(?:estado|ayuda|diagnostico)$/.test(a))return true;if(/^(on|off)$/.test(a))return true;if(cmd==='.editoradmin'&&/^(?:privado|grupos|pesadas|ia) (?:on|off)$/.test(a))return true;const [k,v,...rest]=a.split(' ');try{return !rest.length&&!!parseLimit(k,v)}catch{return false}}
 function iaArg(a){return !a||/^(?:estado|modelos|agente(?: estado)?)$/.test(a)||/^agente (?:privado|grupos) (?:on|off)$/.test(a)||/^agente (?:archivos|proyectos|render) [1-9]\d{0,2}$/.test(a)||/^agente disco [1-9]\d{0,2}gb$/.test(a);}
-// Valida cada argumento; las operaciones que aceptan subcomandos no son puertas abiertas.
 export function permisoCentral(o,{owner=false,group=false,admin=false}={}){if(!o)return null;const c=o.cmd,a=o.arg.toLowerCase().trim();let confirm=false,role='publico';
  if(c==='.resultado'){if(!/^[1-3] (?:video|audio|archivo|enlace)$/.test(a))return null;return {role,confirm};}
  if(c==='.mundo'){const [sub,...rest]=a.split(' ');if(!a||worldRead.has(sub)&&(!rest.length||['tienda','empleos'].includes(sub)))return {role,confirm:false};if(worldWrite.has(sub))return {role,confirm:true};return null;}

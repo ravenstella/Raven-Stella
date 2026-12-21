@@ -6,7 +6,6 @@ export const comandosInvocador = new Set(['.👻','.🗿']);
 const emojis=['👻','🗿','😈','💀','🔥','🦅','⚡','🫡','👽'];
 const maxBytes=20*1024*1024;
 const esWebp=b=>Buffer.isBuffer(b)&&b.length>=12&&b.subarray(0,4).toString()==='RIFF'&&b.subarray(8,12).toString()==='WEBP';
-// Recuperación compartida por .ea y .👻. La cita puede omitir campos del original.
 const bytesValidos=b=>Buffer.isBuffer(b)&&b.length>0&&b.length<=maxBytes;
 export function partesSticker(m){
   for(let i=0;m&&i<6;i++){
@@ -132,7 +131,6 @@ export function crearInvocador({dir, cooldown, intervalo, ahora=Date.now}){
   };
 }
 
-// Cache acotada de envíos propios confirmados. No escribe medios en disco.
 export function crearCacheStickerPropio({ahora=Date.now,ttl=24*60*60*1000,maxTotal=64*1024*1024,maxEntradas=200}={}){
   const items=new Map();let total=0;
   const clave=(jid,id)=>JSON.stringify([jid,id]);

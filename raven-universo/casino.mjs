@@ -6,7 +6,6 @@ const ROJOS=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
 const SIMBOLOS=['🍒','🍋','🔔','⭐','💎','7️⃣'];
 const MAX_APUESTA=500, MAX_JUGADAS=10, PAUSA=10000;
 
-// Solo monedas de la cartera del juego; no hay compra ni retiro de dinero real.
 export function casino({c,a,w,p},azar=randomInt,ahora=Date.now()){
  if(c!=='casino')return null;
  if(!a||w[0].toLowerCase()==='ayuda')return ok(menuCasino());

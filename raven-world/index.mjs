@@ -1,4 +1,3 @@
-// Guardar como raven-world/index.mjs. Node 24+. Sin dependencias externas.
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync, existsSync } from 'node:fs';
 import { randomInt } from 'node:crypto';

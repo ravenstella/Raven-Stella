@@ -15,7 +15,6 @@ export function catalogoInteligente(publicos,admins,{detalles=false}={}){
  return disponibles.filter(c=>!comandosBromas.has(c)).map(c=>c+': '+(descripciones.get(c)?.slice(0,4).join('; ')||'Función registrada')+(admins.has(c)?' [administrador]':'')).join('\n')+'\nBromas (resultados ficticios): '+[...comandosBromas].join(' ');
 }
 const norm=x=>String(x||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim().replace(/[.!?]+$/,'');
-// Solo órdenes inequívocas. No se interpretan citas, preguntas ni mensajes de terceros.
 export function ordenLocal(texto){
  let n=norm(texto).replace(/^(?:raven(?: stella)?[, :]+|por favor[, :]+)+/,'').trim();
  if(/^(?:como|que|cual|por que|puedo|podria|si|no|explica)\b/.test(n)||n.startsWith('¿'))return null;

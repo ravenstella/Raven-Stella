@@ -1,4 +1,3 @@
-// Per-message grants for the verified private administrator. No terminal or shared key.
 export function crearOwnerDirecto(){
   let activa=null, epoca=0;
   const permisos=new WeakMap();

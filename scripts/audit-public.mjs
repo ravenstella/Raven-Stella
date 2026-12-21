@@ -25,7 +25,6 @@ async function walk(dir){
     // The scanner's regular expressions are not actual credentials.
     if(rel===path.join('scripts','audit-public.mjs'))continue;
     for(const m of s.matchAll(re)){
-      // Known fictional test fixtures, not real phone numbers.
       if(rel.startsWith('tests'+path.sep)&&((label==='JID literal'&&/^1555010000[12]@|^123456789@/.test(m[0]))||(label==='Credenciales en URL'&&m[0].includes('example.invalid'))))continue;
       console.log('REVISAR',label,rel+':'+(s.slice(0,m.index).split('\n').length));fallos++;
     }

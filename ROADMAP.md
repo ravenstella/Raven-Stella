@@ -20,3 +20,5 @@ Objetivos del proyecto, sin fechas de entrega garantizadas.
 - [ ] Verificar enlaces oficiales de acceso y comunidad.
 - [ ] Mejorar accesibilidad y experiencia móvil del portal.
 - [ ] Documentar el tratamiento de datos y las condiciones de servicio.
+
+- Pendiente: pruebas reales del panel y actualización en Windows, validación Android/Termux, contenedor Docker y aislamiento de instancias adicionales.

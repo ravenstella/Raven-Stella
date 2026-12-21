@@ -63,8 +63,6 @@ export function mensajeInteractivo(texto,botones,mentions=[]){
   return {interactiveMessage:{body:{text:texto},nativeFlowMessage:{buttons:botones,messageVersion:1},contextInfo:{mentionedJid:mentions}}}
 }
 
-// Metadatos del tipo de mensaje interactivo; no se declara una cuenta Business/bot.
-// El cliente puede ignorar el formato; nunca sustituye el texto normal.
 export function nodosInteractivos(){
   return [{tag:'biz',attrs:{},content:[{tag:'interactive',attrs:{type:'native_flow',v:'1'},content:[{tag:'native_flow',attrs:{v:'9',name:'mixed'}}]}]}]
 }

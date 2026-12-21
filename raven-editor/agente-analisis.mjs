@@ -1,5 +1,4 @@
 import {ejecutar} from './motor.mjs';
-// Análisis acotado de señales; no interpreta personas ni significado visual.
 export async function analizarSenales(f,signal){
  const max=Math.min(f.meta.dur,45),out={segundos:max};if(f.meta.img||max<=0)return out;
  const base=['-hide_banner','-loglevel','error','-nostdin','-protocol_whitelist','file,pipe','-threads','2','-i',f.file,'-t',String(max)];

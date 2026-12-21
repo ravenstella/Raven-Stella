@@ -4,6 +4,19 @@ Catálogo derivado de los menús de la versión candidata. La existencia en el m
 
 ## Comandos públicos
 
+### Proyecto e instalación
+
+- `.menuproyecto` — Menú de proyecto
+- `.github` — Repositorio y ZIP
+- `.instalar` — Guía por plataforma
+- `.windows` — Windows
+- `.termux` — Android (experimental)
+- `.linux` — Linux / VPS
+- `.web` — Portal oficial
+- `.version` — Versión instalada
+- `.novedades` — Registro de cambios
+- `.soporte` — Reportar un error
+
 ### Editor multimedia
 
 - `.cambiarmusica` — Cambiar música — reemplazar|voz|mezclar|solovoz (opcional)
