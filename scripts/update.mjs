@@ -42,6 +42,12 @@ async function main(){
   git(['merge','--ff-only','--no-overwrite-ignore',destino],false);
   const r=spawnSync(process.execPath,[process.env.npm_execpath,'ci'],{cwd:root,stdio:'inherit'});
   if(r.status!==0)throw Error('Código actualizado, dependencias incompletas. Corrige el error y ejecuta npm ci antes de iniciar.');
+  if(process.platform==='android'||(process.env.PREFIX||'').includes('com.termux')||process.env.TERMUX_VERSION){
+    const wasm=spawnSync(process.execPath,[process.env.npm_execpath,'install','--no-save','--package-lock=false','@img/sharp-wasm32'],{cwd:root,stdio:'inherit'});
+    if(wasm.status!==0)throw Error('No se pudo reinstalar Sharp WASM. Ejecuta bash install.sh --instalar antes de iniciar.');
+    const test=spawnSync(process.execPath,['--test','tests/dependencias.test.mjs'],{cwd:root,stdio:'inherit'});
+    if(test.status!==0)throw Error('Falló la comprobación de dependencias de Android.');
+  }
   console.log('Actualización completada. Ejecuta npm test y npm start.');
 }
 if(process.argv[1]&&resolve(process.argv[1])===resolve(fileURLToPath(import.meta.url)))main().catch(e=>{console.error(e.message);process.exitCode=1});
