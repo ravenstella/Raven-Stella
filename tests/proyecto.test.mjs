@@ -13,7 +13,7 @@ test('los comandos de proyecto son públicos, aparecen en el menú y generan inf
   }
   assert.match(menuPublico(),/\.menuproyecto/);
   assert.match(respuestaProyecto('.github'),new RegExp(REPOSITORIO.replaceAll('.','\\.')));
-  assert.match(respuestaProyecto('.version'),/1\.0\.0-beta\.7/);
+  assert.match(respuestaProyecto('.version'),/1\.0\.0-beta\.8/);
   assert.match(respuestaProyecto('.termux'),/experimental/i);
   assert.equal(respuestaProyecto('.owner'),null);
 });

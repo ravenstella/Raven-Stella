@@ -1,4 +1,4 @@
-import {comandoOwnerGlobal,destinoOwner,crearRutasOwner} from './raven-core/owner-ruta.mjs'
+import {comandoOwnerGlobal,destinoOwner,crearRutasOwner,respuestaOwnerEnOrigen} from './raven-core/owner-ruta.mjs'
 import makeWASocket,{
   useMultiFileAuthState,
   DisconnectReason, DEFAULT_CONNECTION_CONFIG,
@@ -8705,7 +8705,8 @@ function ravenEditor(){return ravenEditorInstancia??=crearEditor({dataDir:DATA_D
  });}
 async function manejarMensaje(sock,msg){
   if(msg?.__eveIAInterno && contextoRespuestaRaven.getStore()) return manejarMensajeInterno(sock,msg)
-  return contextoRespuestaRaven.run(msg,()=>manejarMensajeInterno(sock,msg))
+  try{return await contextoRespuestaRaven.run(msg,()=>manejarMensajeInterno(sock,msg))}
+  finally{rutasOwner.finalizar(msg)}
 }
 async function manejarMensajeInterno(sock,msg){
   if(!msg?.__eveIAInterno && msg?.key?.id){
@@ -8826,7 +8827,7 @@ async function manejarMensajeInterno(sock,msg){
   const idOwner=manualOwner&&esComando?await identidadOwnerMensaje(sock,msg,jid,usuarioJid):null
   if(comando==='.owner'){
     if(!idOwner)return sock.sendMessage(jid,{text:'⛔ OWNER solo está disponible manualmente desde el número configurado.'})
-    const destino=destinoOwner(idOwner)
+    const destino=jid
     const arg=argumento.trim().toLowerCase()
     if(arg==='off'){
       ownerLocal.cerrar(idOwner)
@@ -8837,9 +8838,7 @@ async function manejarMensajeInterno(sock,msg){
     }
     if(!arg||arg==='on'||arg==='todo'||Object.hasOwn(privadoOwner,arg)){
       ownerLocal.activar(idOwner,{manual:true})
-      await sock.sendMessage(destino,{text:menuOwner(arg==='on'?'':arg)})
-      if(!idOwner.privado)return sock.sendMessage(jid,{text:'✅ OWNER activo. Panel y respuestas administrativas en tu chat privado.'})
-      return
+      return sock.sendMessage(destino,{text:menuOwner(arg==='on'?'':arg)})
     }
     return sock.sendMessage(destino,{text:'Usa .owner para acceder sin contraseña o .owner off para salir.'})
   }
@@ -8848,8 +8847,9 @@ async function manejarMensajeInterno(sock,msg){
   const ownerActual=Boolean(idOwner&&(idOwner.privado||globalOwner)&&!['.ia','.raven'].includes(comando)&&
     ownerLocal.otorgar(idOwner,msg,{manual:manualOwner}))
   if(idOwner&&!idOwner.privado&&globalOwner){
-    if(!ownerActual)return sock.sendMessage(destinoOwner(idOwner),{text:'🔒 Activa el acceso con .owner antes de usar ese comando.'})
-    const ruta=rutasOwner.registrar(msg,idOwner)
+    if(!ownerActual)return sock.sendMessage(jid,{text:'🔒 Activa el acceso con .owner antes de usar ese comando.'})
+    const ruta=rutasOwner.registrar(msg,idOwner,{publica:respuestaOwnerEnOrigen(comando,argumento),comando})
+    if(!ruta.publica)await sock.sendMessage(ruta.origen,{text:'🔐 Comando OWNER recibido. El resultado se enviará a tu chat privado.'}).catch(()=>{})
     if(comando==='.regalar'&&grupo){
       const mentions=obtenerContexto(msg.message)?.mentionedJid||[]
       if(mentions.length===1){
@@ -10104,7 +10104,7 @@ async function manejarMensajeInterno(sock,msg){
       return sock.sendMessage(jid,{text:comando==='.bloquearbot'?'🚫 Usuario bloqueado para usar Eve.':'✅ Usuario desbloqueado.'})
     }
     if(comando==='.sesiones') return sock.sendMessage(jid,{text:`🔐 *SESIONES*\n\n👑 OWNER: ${ownerLocal.chatActivo?'Activa':'Cerrada'}\n📱 Sesión WhatsApp: activa\n🚫 Usuarios bloqueados: ${usuariosBloqueadosBot.size}`})
-    if(comando==='.seguridad') return sock.sendMessage(jid,{text:`🛡️ *SEGURIDAD*\n\n👑 OWNER requerido: ✅\n🔑 OWNER directo: número configurado en privado\n🛠️ Mantenimiento: ${mantenimientoGlobal?'ON':'OFF'}\n🛡️ Protección recursos: ${proteccionRecursosActiva?'ON':'OFF'}\n🚫 Bloqueados: ${usuariosBloqueadosBot.size}\n📝 Logs con secretos ocultos: ✅`})
+    if(comando==='.seguridad') return sock.sendMessage(jid,{text:`🛡️ *SEGURIDAD*\n\n👑 OWNER requerido: ✅\n🔑 OWNER directo: remitente configurado\n🛠️ Mantenimiento: ${mantenimientoGlobal?'ON':'OFF'}\n🛡️ Protección recursos: ${proteccionRecursosActiva?'ON':'OFF'}\n🚫 Bloqueados: ${usuariosBloqueadosBot.size}\n📝 Logs con secretos ocultos: ✅`})
     if(comando==='.actualizaciones'){
       await sock.sendMessage(jid,{text:'🔎 Revisando versiones instaladas y actualizaciones disponibles...'})
       const d=await obtenerDependencias()
@@ -12921,6 +12921,11 @@ async function iniciarBot(){
       contenido,
       opciones
     )=>{
+      const rutaRespuestaOwner=rutasOwner.obtener(contextoRespuestaRaven.getStore())
+      const destinoRespuestaOwner=rutasOwner.respuesta(contextoRespuestaRaven.getStore(),jid,contenido)
+      if(rutaRespuestaOwner?.publica&&jid===rutaRespuestaOwner.destino&&destinoRespuestaOwner===jid)
+        await sock.sendMessage(rutaRespuestaOwner.origen,{text:'🔐 Resultado con información privada. Revisa tu chat privado.'}).catch(()=>{})
+      jid=destinoRespuestaOwner
       if(contenido && typeof contenido==='object'){
         if(typeof contenido.text==='string'){
           contenido={...contenido,text:presentarNexus(contenido.text)}
@@ -12998,7 +13003,7 @@ async function iniciarBot(){
          contenido && ['text','image','video','audio','document','sticker','contacts','location','poll'].some(k=>contenido[k]!=null) && !contenido.react && !contenido.delete && !contenido.edit){
         if(!opciones?.quoted)opciones={...opciones,quoted:origen}
       }
-      if(rutasOwner.obtener(origen)?.destino===jid && opciones?.quoted?.key?.remoteJid!==jid && opciones?.quoted){
+      if(rutasOwner.obtener(origen) && opciones?.quoted?.key?.remoteJid!==jid && opciones?.quoted){
         const {quoted,...resto}=opciones;opciones=resto
       }
       const inicioEnvioV3=Date.now()

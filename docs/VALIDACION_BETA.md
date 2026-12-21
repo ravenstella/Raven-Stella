@@ -19,6 +19,12 @@
 - Se probaron las ramas del asistente destinadas a Termux mediante simulación de variables de entorno; no se ejecutó en un dispositivo Android. Los nuevos archivos CMD tampoco se han ejecutado en Windows todavía.
 - No se vinculó una cuenta real en este entorno. La versión anterior publicada como Release conserva sus archivos originales.
 
+## Respuestas OWNER en el chat de origen (1.0.0-beta.8)
+
+- 42/42 pruebas automatizadas y 69/69 archivos con sintaxis correcta en Linux con las dependencias instaladas de Beta 7 (sin cambios de dependencias).
+- El creador confirmó que Beta 7 reconoció OWNER en el grupo, pero la respuesta privada no apareció en su WhatsApp. Se corrige el destino privado, se muestra el menú y los controles habituales en el chat de origen y se conserva la separación de resultados sensibles.
+- Pruebas sintéticas: autorización por número real, entrega por LID, resultados públicos y privados, protección contra redirección de archivos y finalización de rutas. Pendiente verificar entrega real en WhatsApp.
+
 ## OWNER por remitente (1.0.0-beta.7)
 
 - Instalación limpia desde caché en Linux con Node.js 24: 41/41 pruebas automatizadas y 69/69 comprobaciones de sintaxis.

@@ -4,12 +4,13 @@ const GRUPO = /^\d+(?:-\d+)?@g\.us$/;
 const normal = jid => typeof jid === 'string' ? jid.replace(/:\d+(?=@)/,'') : '';
 const cuenta = jid => PN.test(jid) || LID.test(jid);
 
-export function identidadOwner({numero,chat,usuario,propio='',fromMe=false,privado=false}){
+export function identidadOwner({numero,chat,usuario,propio='',fromMe=false,privado=false,destino=''}){
   if(!/^\d{7,15}$/.test(numero)||(!cuenta(chat)&&!GRUPO.test(chat)))return null;
   const esperado=numero+'@s.whatsapp.net';
   if(usuario!==esperado||(fromMe&&propio!==esperado))return null;
   if(!fromMe&&PN.test(chat)&&chat!==esperado)return null;
-  return {chat,usuario,privado:!GRUPO.test(chat)&&(!fromMe||chat===esperado||privado)};
+  const esPrivado=!GRUPO.test(chat)&&(!fromMe||chat===esperado||privado);
+  return {chat,usuario,privado:esPrivado,destino:esPrivado?chat:cuenta(destino)?destino:esperado};
 }
 
 async function pnDelLid(sock,lid){
@@ -44,21 +45,24 @@ export async function identidadOwnerMensaje({numero,sock,msg,jid,usuarioJid=''})
       const mapeo=await pnDelLid(sock,lid);
       if(mapeo&&mapeo!==propio)return null;
     }
+    let direccion=LID.test(id)?id:LID.test(lid)?lid:propio;
     if(grupo){
       const autor=normal(key.participant),alterno=normal(key.participantAlt);
       if(!cuenta(autor))return null;
       const pn=await verificarPn(sock,autor,alterno);
       if(pn?pn!==propio:autor!==id&&autor!==lid)return null;
       if(PN.test(alterno)&&alterno!==propio)return null;
+      if(LID.test(autor)&&(pn===propio||autor===id||autor===lid))direccion=autor;
+      else if(LID.test(alterno)&&await pnDelLid(sock,alterno)===propio)direccion=alterno;
     }else if(key.participant)return null;
     const mapeo=await pnDelLid(sock,chat);
     const privado=!grupo&&(chat===propio||((chat===id||chat===lid)&&(!mapeo||mapeo===propio))||mapeo===propio);
-    return identidadOwner({numero,chat,usuario:propio,propio,fromMe:true,privado});
+    return identidadOwner({numero,chat,usuario:propio,propio,fromMe:true,privado,destino:direccion});
   }
   if(!grupo&&key.participant)return null;
   const autor=grupo?normal(key.participant):chat;
   const alterno=normal(grupo?key.participantAlt:key.remoteJidAlt);
   const usuario=await verificarPn(sock,autor,alterno);
   if(usuarioJid&&![autor,usuario].includes(normal(usuarioJid)))return null;
-  return identidadOwner({numero,chat,usuario});
+  return identidadOwner({numero,chat,usuario,destino:autor});
 }

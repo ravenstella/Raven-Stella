@@ -7,12 +7,14 @@ export function crearOwnerDirecto(){
   return Object.freeze({
     activar(id,{manual=false}={}){
       if(!manual||!id?.chat||!id?.usuario)return false;
-      if(!autorizada(id)){activa={...id};epoca++}
+      if(!autorizada(id))epoca++;
+      activa={...id};
       return true;
     },
     autorizada,
     otorgar(id,msg,{manual=false}={}){
       if(!manual||!valido(msg)||!autorizada(id))return false;
+      activa={...id};
       permisos.set(msg,{...id,epoca});
       return true;
     },
@@ -26,7 +28,7 @@ export function crearOwnerDirecto(){
       activa=null;epoca++;return true;
     },
     revocar(){activa=null;epoca++},
-    get chatActivo(){return activa?.usuario||''},
+    get chatActivo(){return activa?.destino||activa?.usuario||''},
     get estado(){return activa?'activa':'cerrada'}
   });
 }

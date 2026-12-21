@@ -287,7 +287,7 @@ Catálogo derivado de los menús de la versión candidata. La existencia en el m
 
 ## OWNER (identidad del remitente)
 
-Activa con `.owner` desde el número configurado en cualquier chat que Raven recibe. Consulta el menú completo con `.ownertodo`; usa `.owner off` para cerrar en todos los chats. Las respuestas administrativas se envían en privado. Los controles de moderación del grupo mantienen sus requisitos de administrador.
+Activa con `.owner` desde el número configurado en cualquier chat que Raven recibe. Consulta el menú completo con `.ownertodo`; usa `.owner off` para cerrar en todos los chats. Los menús y controles habituales responden en el mismo chat; los datos sensibles y archivos se envían en privado. Los controles de moderación del grupo mantienen sus requisitos de administrador.
 
 ### Control
 

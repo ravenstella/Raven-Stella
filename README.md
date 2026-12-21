@@ -4,7 +4,7 @@
 
 Bot independiente de WhatsApp con inteligencia artificial, herramientas multimedia, administración de comunidades y un sistema de entretenimiento.
 
-**Versión:** 1.0.0-beta.7 · Beta en desarrollo (rama main)
+**Versión:** 1.0.0-beta.8 · Beta en desarrollo (rama main)
 
 [Portal oficial](https://ravenstella.pages.dev) · [Instalación](#instalación) · [Comandos](docs/COMANDOS.md) · [Soporte](https://github.com/ravenstella/Raven-Stella/issues)
 
@@ -110,7 +110,7 @@ Envía `.menu` al bot por WhatsApp.
 | `.ownertodo` | Consultar todos los controles administrativos |
 | `.owner off` | Cerrar el acceso administrativo |
 
-Si el OWNER es distinto del bot, envía `.owner` desde ese número al bot por privado o en un grupo compartido. Si ambos son la misma cuenta, puedes escribir en el chat contigo mismo, en un grupo o en un chat con otro contacto desde la cuenta vinculada. Raven verifica quién envió el mensaje, no el destinatario. Solo puede recibir mensajes de chats a los que la cuenta vinculada tiene acceso. El panel se activa para todo el número OWNER y las respuestas administrativas se entregan en privado; la moderación de grupos conserva sus permisos habituales. Para cambiar OWNER, detén Raven (Ctrl+C), ejecuta `npm run owner` e introduce el nuevo número. Después inicia con `npm start`. No necesitas borrar `session/`: la vinculación y el OWNER se guardan por separado.
+Si el OWNER es distinto del bot, envía `.owner` desde ese número al bot por privado o en un grupo compartido. Si ambos son la misma cuenta, puedes escribir en el chat contigo mismo, en un grupo o en un chat con otro contacto desde la cuenta vinculada. Raven verifica quién envió el mensaje, no el destinatario. Solo puede recibir mensajes de chats a los que la cuenta vinculada tiene acceso. El panel se activa para todo el número OWNER. Los menús y respuestas de controles habituales se muestran en el mismo chat; los datos sensibles, archivos y resultados técnicos se envían únicamente al destinatario privado verificado. La moderación de grupos conserva sus permisos habituales. Para cambiar OWNER, detén Raven (Ctrl+C), ejecuta `npm run owner` e introduce el nuevo número. Después inicia con `npm start`. No necesitas borrar `session/`: la vinculación y el OWNER se guardan por separado.
 
 En OWNER no hay contraseña ni aprobación en la computadora. Las operaciones de restaurar, borrar y reparar datos requieren confirmación explícita mediante el comando correspondiente. La instalación de dependencias y la restauración de la base de economía se realizan localmente. Tras un reinicio o una desconexión, vuelve a usar `.owner`.
 

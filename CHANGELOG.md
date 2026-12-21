@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 1.0.0-beta.8 — En desarrollo
+
+- OWNER y controles habituales responden en el mismo chat; archivos, datos sensibles y resultados técnicos mantienen su ruta privada.
+- Entrega privada al identificador verificado de la cuenta (PN o LID), sin usar el destinatario de un mensaje saliente como identidad.
+- Confirmación visible en el chat de origen para controles con respuesta privada.
+
 ## 1.0.0-beta.7 — En desarrollo
 
 - OWNER por remitente verificado: privado, grupos compartidos y mensajes de la cuenta vinculada hacia otros contactos.

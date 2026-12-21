@@ -8,7 +8,7 @@ const socket=(mapping={},id=numero+':5@s.whatsapp.net',lid=propioLid)=>({user:{i
 const mensaje=(chat,extra={})=>({key:{remoteJid:chat,fromMe:false,id:'prueba',...extra}});
 const self=(chat,extra={})=>mensaje(chat,{fromMe:true,...extra});
 const evalua=(msg,sock=socket(),usuarioJid='')=>identidadOwnerMensaje({numero,sock,msg,jid:msg.key.remoteJid,usuarioJid});
-const esperado=(chat,privado=false)=>({chat,usuario:pn,privado});
+const esperado=(chat,privado=false,destino=privado?chat:pn)=>({chat,usuario:pn,privado,destino});
 
 test('OWNER externo: privado por PN, por LID y por alterno autenticado',async()=>{
   assert.deepEqual(await evalua(mensaje(pn)),esperado(pn,true));
@@ -17,17 +17,17 @@ test('OWNER externo: privado por PN, por LID y por alterno autenticado',async()=
 });
 test('OWNER externo: el participante real del grupo se verifica por PN y LID',async()=>{
   assert.deepEqual(await evalua(mensaje(grupo,{participant:pn})),esperado(grupo));
-  assert.deepEqual(await evalua(mensaje(grupo,{participant:propioLid,participantAlt:pn})),esperado(grupo));
-  assert.deepEqual(await evalua(mensaje(grupo,{participant:propioLid}),socket({[propioLid]:pn})),esperado(grupo));
+  assert.deepEqual(await evalua(mensaje(grupo,{participant:propioLid,participantAlt:pn})),esperado(grupo,false,propioLid));
+  assert.deepEqual(await evalua(mensaje(grupo,{participant:propioLid}),socket({[propioLid]:pn})),esperado(grupo,false,propioLid));
   assert.deepEqual(await evalua(mensaje(grupo,{participant:pn.replace('@',':3@')})),esperado(grupo));
 });
 test('OWNER vinculado: chat propio, otro contacto y grupo',async()=>{
   assert.deepEqual(await evalua(self(pn)),esperado(pn,true));
   assert.deepEqual(await evalua(self(propioLid),socket(),propioLid),esperado(propioLid,true));
-  assert.deepEqual(await evalua(self(otro)),esperado(otro));
-  assert.deepEqual(await evalua(self(otroLid,{remoteJidAlt:otro})),esperado(otroLid));
-  assert.deepEqual(await evalua(self(grupo,{participant:propioLid})),esperado(grupo));
-  assert.deepEqual(await evalua(self(grupo,{participant:pn})),esperado(grupo));
+  assert.deepEqual(await evalua(self(otro)),esperado(otro,false,propioLid));
+  assert.deepEqual(await evalua(self(otroLid,{remoteJidAlt:otro})),esperado(otroLid,false,propioLid));
+  assert.deepEqual(await evalua(self(grupo,{participant:propioLid})),esperado(grupo,false,propioLid));
+  assert.deepEqual(await evalua(self(grupo,{participant:pn})),esperado(grupo,false,propioLid));
 });
 test('un destinatario OWNER no convierte al remitente ajeno en OWNER',async()=>{
   const ajeno=socket({},otro,otroLid);
