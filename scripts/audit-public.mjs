@@ -19,7 +19,7 @@ async function walk(dir){
   if(ent.name!=='.env.example'&&blockedFile.test(ent.name)){console.log('EXCLUIR archivo local:',rel);fallos++;continue}
   if(!ent.isFile())continue;
   total++;
-  if(!/\.(?:js|mjs|py|json|md|ya?ml|txt)$/.test(ent.name)&&ent.name!=='.env.example')continue;
+  if(!/\.(?:js|mjs|cjs|ts|py|json|md|ya?ml|txt|sh|bash|cmd|bat|ps1|html|toml|ini)$/.test(ent.name)&&ent.name!=='.env.example')continue;
   const s=await readFile(p,'utf8');
   for(const [label,re] of patterns){
     // The scanner's regular expressions are not actual credentials.
