@@ -7,6 +7,7 @@ const numero='15550100001',pn=numero+'@s.whatsapp.net';
 const id=identidadOwner({numero,chat:pn,usuario:pn});
 const otro=identidadOwner({numero,chat:'15550100002@s.whatsapp.net',usuario:'15550100002@s.whatsapp.net'});
 const lid=identidadOwner({numero,chat:'123456789@lid',usuario:pn});
+const grupo=identidadOwner({numero,chat:'123@g.us',usuario:pn});
 const manual={manual:true};
 test('OWNER activates and grants direct manual messages without keyboard',()=>{
   const g=crearOwnerDirecto(),msg={};
@@ -18,13 +19,19 @@ test('OWNER activates and grants direct manual messages without keyboard',()=>{
   assert.equal(g.otorgar(id,msg,manual),true);
   assert.equal(g.permiso(id,msg),true);
 });
-test('unverified users, another chat, synthetic commands and button paths do not inherit access',()=>{
+test('unverified users, synthetic commands and button paths cannot inherit grants; each chat needs its own message grant',()=>{
   const g=crearOwnerDirecto(),msg={};
   assert.equal(otro,null);
   assert.equal(g.activar(otro,manual),false);
   assert.equal(g.activar(id,manual),true);
   assert.equal(g.otorgar(otro,msg,manual),false);
-  assert.equal(g.otorgar(lid,msg,manual),false);
+  assert.equal(g.otorgar(lid,msg,manual),true);
+  assert.equal(g.permiso(lid,msg),true);
+  assert.equal(g.permiso(id,msg),false);
+  const mGrupo={};
+  assert.equal(g.otorgar(grupo,mGrupo,manual),true);
+  assert.equal(g.permiso(grupo,mGrupo),true);
+  assert.equal(g.permiso(id,mGrupo),false);
   assert.equal(g.otorgar(id,msg),false);
   assert.equal(g.otorgar(id,{__eveIAInterno:true},manual),false);
   assert.equal(g.otorgar(id,msg,manual),true);
@@ -35,8 +42,7 @@ test('unverified users, another chat, synthetic commands and button paths do not
 test('closing and revoking invalidate old message grants even after reactivation',()=>{
   const g=crearOwnerDirecto(),msg={};
   g.activar(id,manual);g.otorgar(id,msg,manual);
-  assert.equal(g.cerrar(lid),false);
-  assert.equal(g.cerrar(id),true);
+  assert.equal(g.cerrar(grupo),true);
   assert.equal(g.permiso(id,msg),false);
   g.activar(id,manual);assert.equal(g.permiso(id,msg),false);
   g.otorgar(id,msg,manual);assert.equal(g.permiso(id,msg),true);

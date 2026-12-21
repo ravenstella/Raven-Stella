@@ -2,7 +2,7 @@ export function crearOwnerDirecto(){
   let activa=null, epoca=0;
   const permisos=new WeakMap();
   const coincide=(a,b)=>Boolean(a&&b&&a.chat===b.chat&&a.usuario===b.usuario);
-  const autorizada=id=>coincide(activa,id);
+  const autorizada=id=>Boolean(activa&&id&&activa.usuario===id.usuario);
   const valido=msg=>Boolean(msg&&typeof msg==='object'&&!msg.__eveIAInterno);
   return Object.freeze({
     activar(id,{manual=false}={}){
@@ -26,7 +26,7 @@ export function crearOwnerDirecto(){
       activa=null;epoca++;return true;
     },
     revocar(){activa=null;epoca++},
-    get chatActivo(){return activa?.chat||''},
+    get chatActivo(){return activa?.usuario||''},
     get estado(){return activa?'activa':'cerrada'}
   });
 }

@@ -10,7 +10,7 @@ Abre `INICIAR.cmd` en Windows o ejecuta `bash iniciar.sh` en Linux desde la carp
 No. Cada propietario usa su propia cuenta de WhatsApp, su número de administrador y sus propios archivos locales.
 
 **¿Cómo accedo a OWNER?**  
-Envía `.owner` desde el número configurado, en privado. No necesitas contraseña ni aprobación en la terminal. Las acciones destructivas requieren confirmación en el chat.
+Envía `.owner` desde el número configurado, en privado o en un grupo que comparte con Raven. Si es la cuenta vinculada, también puede escribir a otro contacto. Raven envía el panel y los resultados administrativos en privado. No necesitas contraseña ni aprobación en la terminal. Las acciones destructivas requieren confirmación en el chat.
 
 **¿Dónde están los comandos?**  
 Usa `.menu`, `.menueditor` o el [catálogo](COMANDOS.md).

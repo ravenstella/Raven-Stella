@@ -4,7 +4,7 @@
 
 Bot independiente de WhatsApp con inteligencia artificial, herramientas multimedia, administración de comunidades y un sistema de entretenimiento.
 
-**Versión:** 1.0.0-beta.6 · Beta en desarrollo (rama main)
+**Versión:** 1.0.0-beta.7 · Beta en desarrollo (rama main)
 
 [Portal oficial](https://ravenstella.pages.dev) · [Instalación](#instalación) · [Comandos](docs/COMANDOS.md) · [Soporte](https://github.com/ravenstella/Raven-Stella/issues)
 
@@ -21,7 +21,7 @@ Bot independiente de WhatsApp con inteligencia artificial, herramientas multimed
 | Stickers | Stickers comunes, sonoros y herramientas de conversión |
 | Comunidades | Configuración de grupos, controles de moderación y protección |
 | Entretenimiento | Juegos, universo virtual y economía simulada |
-| OWNER | Administración directa desde el chat privado del número configurado |
+| OWNER | Administración por el número configurado en chats que Raven recibe |
 
 Cada instalación utiliza **su propia cuenta de WhatsApp**, archivos locales y administrador. No requiere credenciales ni conexión al equipo del creador.
 
@@ -106,13 +106,13 @@ Envía `.menu` al bot por WhatsApp.
 | `.menuproyecto` | Acceso a GitHub, instalación y soporte |
 | `.instalar` | Instrucciones por plataforma |
 | `.version` | Versión instalada |
-| `.owner` | Abrir administración desde el número OWNER en privado |
+| `.owner` | Abrir administración desde el número OWNER |
 | `.ownertodo` | Consultar todos los controles administrativos |
 | `.owner off` | Cerrar el acceso administrativo |
 
-Si el OWNER es distinto del bot, envía `.owner` desde el número configurado al bot. Si ambos son la misma cuenta, envía `.owner` en el chat de WhatsApp **contigo mismo**; no en el chat de otro contacto ni en un grupo. Para cambiar OWNER, detén Raven (Ctrl+C), ejecuta `npm run owner` e introduce el nuevo número. Después inicia con `npm start`. No necesitas borrar `session/`: la vinculación y el OWNER se guardan por separado.
+Si el OWNER es distinto del bot, envía `.owner` desde ese número al bot por privado o en un grupo compartido. Si ambos son la misma cuenta, puedes escribir en el chat contigo mismo, en un grupo o en un chat con otro contacto desde la cuenta vinculada. Raven verifica quién envió el mensaje, no el destinatario. Solo puede recibir mensajes de chats a los que la cuenta vinculada tiene acceso. El panel se activa para todo el número OWNER y las respuestas administrativas se entregan en privado; la moderación de grupos conserva sus permisos habituales. Para cambiar OWNER, detén Raven (Ctrl+C), ejecuta `npm run owner` e introduce el nuevo número. Después inicia con `npm start`. No necesitas borrar `session/`: la vinculación y el OWNER se guardan por separado.
 
-En OWNER no hay contraseña ni aprobación en la computadora. Las operaciones de restaurar, borrar y reparar datos requieren confirmación explícita en el chat. La instalación de dependencias y la restauración de la base de economía se realizan localmente. Tras un reinicio o una desconexión, vuelve a usar `.owner`.
+En OWNER no hay contraseña ni aprobación en la computadora. Las operaciones de restaurar, borrar y reparar datos requieren confirmación explícita mediante el comando correspondiente. La instalación de dependencias y la restauración de la base de economía se realizan localmente. Tras un reinicio o una desconexión, vuelve a usar `.owner`.
 
 [Catálogo de comandos](docs/COMANDOS.md) · [Compatibilidad y herramientas opcionales](docs/PLATAFORMAS.md)
 

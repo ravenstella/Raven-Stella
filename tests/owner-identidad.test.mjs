@@ -1,53 +1,59 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {identidadOwner} from '../raven-core/owner-identidad.mjs';
-
-const numero = '15550100001';
-const pn = numero+'@s.whatsapp.net';
-const otro = '15550100002@s.whatsapp.net';
-const ctx = {numero, chat:pn, usuario:pn};
-const id = identidadOwner(ctx);
-const lid = identidadOwner({...ctx,chat:'123456789@lid'});
-
-test('solo se acepta identidad de OWNER y chat privado',()=>{
-  assert.deepEqual(id,{chat:pn,usuario:pn});
-  assert.ok(lid);
-  for (const cambios of [
-    {usuario:otro},{chat:otro},{grupo:true},{chat:'123@g.us'},
-    {chat:'status@broadcast'},{chat:'123@newsletter'},{numero:''},
-    {numero:'1234'},{usuario:'15550100001@lid'},
-    {fromMe:true,propio:otro},{fromMe:true,propio:''}
-  ]) assert.equal(identidadOwner({...ctx,...cambios}),null);
-  assert.ok(identidadOwner({...ctx,fromMe:true,propio:pn}));
-});
-
-
 import {identidadOwnerMensaje} from '../raven-core/owner-identidad.mjs';
-const propioLid='123456789@lid';
-const otroLid='15550100002@lid';
-const socket=(mapping={})=>({user:{id:numero+':5@s.whatsapp.net',lid:propioLid},signalRepository:{lidMapping:{getPNForLID:async lid=>mapping[lid]}}});
-const self=(chat=propioLid,alt,extra={})=>({key:{remoteJid:chat,remoteJidAlt:alt,fromMe:true,id:'prueba',...extra}});
+
+const numero='15550100001',pn=numero+'@s.whatsapp.net',otro='15550100002@s.whatsapp.net';
+const propioLid='123456789@lid',otroLid='15550100002@lid',grupo='123@g.us';
+const socket=(mapping={},id=numero+':5@s.whatsapp.net',lid=propioLid)=>({user:{id,lid},signalRepository:{lidMapping:{getPNForLID:async lid=>mapping[lid]}}});
+const mensaje=(chat,extra={})=>({key:{remoteJid:chat,fromMe:false,id:'prueba',...extra}});
+const self=(chat,extra={})=>mensaje(chat,{fromMe:true,...extra});
 const evalua=(msg,sock=socket(),usuarioJid='')=>identidadOwnerMensaje({numero,sock,msg,jid:msg.key.remoteJid,usuarioJid});
-test('OWNER igual a cuenta vinculada: chat consigo mismo por PN y por LID autenticado sin mapeo',async()=>{
-  assert.deepEqual(await evalua(self(pn)),{chat:pn,usuario:pn});
-  assert.deepEqual(await evalua(self(),socket(),propioLid),{chat:propioLid,usuario:pn});
-  assert.ok(await evalua(self(propioLid,pn)));
+const esperado=(chat,privado=false)=>({chat,usuario:pn,privado});
+
+test('OWNER externo: privado por PN, por LID y por alterno autenticado',async()=>{
+  assert.deepEqual(await evalua(mensaje(pn)),esperado(pn,true));
+  assert.deepEqual(await evalua(mensaje(propioLid),socket({[propioLid]:pn}),pn),esperado(propioLid,true));
+  assert.deepEqual(await evalua(mensaje(propioLid,{remoteJidAlt:pn}),socket(),propioLid),esperado(propioLid,true));
 });
-test('fromMe dirigido a un contacto ajeno no hereda el OWNER del remitente alterno',async()=>{
-  assert.equal(await evalua(self(otro,pn)),null);
-  assert.equal(await evalua(self(otroLid,pn)),null);
-  assert.equal(await evalua(self(otroLid,pn),socket({[otroLid]:otro})),null);
-  assert.equal(await evalua(self(propioLid,pn),socket({[propioLid]:otro})),null);
-  assert.equal(await evalua(self(propioLid,pn),{user:{id:otro,lid:propioLid}}),null);
+test('OWNER externo: el participante real del grupo se verifica por PN y LID',async()=>{
+  assert.deepEqual(await evalua(mensaje(grupo,{participant:pn})),esperado(grupo));
+  assert.deepEqual(await evalua(mensaje(grupo,{participant:propioLid,participantAlt:pn})),esperado(grupo));
+  assert.deepEqual(await evalua(mensaje(grupo,{participant:propioLid}),socket({[propioLid]:pn})),esperado(grupo));
+  assert.deepEqual(await evalua(mensaje(grupo,{participant:pn.replace('@',':3@')})),esperado(grupo));
 });
-test('OWNER externo se admite por PN o LID resuelto, sin confiar en grupos ni identidades contradictorias',async()=>{
- const entrada=(chat,alt)=>({key:{remoteJid:chat,remoteJidAlt:alt,id:'prueba',fromMe:false}});
- const s=socket({[propioLid]:pn});
- assert.ok(await evalua(entrada(pn)));
- assert.ok(await evalua(entrada(propioLid),s,pn));
- assert.equal(await evalua(entrada(propioLid,otro),s),null);
- assert.equal(await evalua(entrada(otro)),null);
- assert.equal(await evalua(self('123@g.us',pn)),null);
- assert.equal(await evalua(self(propioLid,pn,{participant:pn})),null);
- assert.equal(await evalua({...self(),__eveIAInterno:true}),null);
+test('OWNER vinculado: chat propio, otro contacto y grupo',async()=>{
+  assert.deepEqual(await evalua(self(pn)),esperado(pn,true));
+  assert.deepEqual(await evalua(self(propioLid),socket(),propioLid),esperado(propioLid,true));
+  assert.deepEqual(await evalua(self(otro)),esperado(otro));
+  assert.deepEqual(await evalua(self(otroLid,{remoteJidAlt:otro})),esperado(otroLid));
+  assert.deepEqual(await evalua(self(grupo,{participant:propioLid})),esperado(grupo));
+  assert.deepEqual(await evalua(self(grupo,{participant:pn})),esperado(grupo));
+});
+test('un destinatario OWNER no convierte al remitente ajeno en OWNER',async()=>{
+  const ajeno=socket({},otro,otroLid);
+  for(const msg of [self(pn),self(propioLid,{remoteJidAlt:pn}),self(grupo,{participant:otro}),self(grupo,{participant:pn})])
+    assert.equal(await evalua(msg,ajeno),null);
+  assert.equal(await evalua(mensaje(otro,{remoteJidAlt:pn})),null);
+});
+test('se rechazan participantes ajenos, faltantes, citados e identidades contradictorias',async()=>{
+  const s=socket({[propioLid]:pn,[otroLid]:otro});
+  for(const msg of [
+    mensaje(grupo,{participant:otro,participantAlt:pn}),
+    mensaje(grupo,{participant:otroLid,participantAlt:pn}),
+    mensaje(grupo,{participant:otro,remoteJidAlt:pn}),
+    mensaje(grupo,{remoteJidAlt:pn}),
+    {...mensaje(grupo,{participant:otro}),message:{extendedTextMessage:{contextInfo:{participant:pn}}}},
+    mensaje(propioLid,{remoteJidAlt:otro}),
+    self(grupo,{participant:otro}),
+    self(grupo,{participant:propioLid,participantAlt:otro}),
+    self(pn,{participant:pn})
+  ])assert.equal(await evalua(msg,s),null);
+  assert.equal(await evalua(mensaje(grupo,{participant:propioLid}),socket()),null);
+  assert.equal(await evalua(mensaje(grupo,{participant:pn}),s,otro),null);
+  assert.equal(await evalua(self(propioLid),socket({[propioLid]:otro})),null);
+});
+test('estados, canales, difusión, mensajes internos y otro chat de contexto no conceden permisos',async()=>{
+  for(const msg of [self('status@broadcast'),self('123@newsletter'),self('123@broadcast'),{...self(pn),__eveIAInterno:true},mensaje(pn,{id:''}),mensaje(pn,{fromMe:'false'})])
+    assert.equal(await evalua(msg),null);
+  assert.equal(await identidadOwnerMensaje({numero,sock:socket(),msg:mensaje(grupo,{participant:pn}),jid:pn}),null);
 });

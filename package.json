@@ -1,6 +1,6 @@
 {
   "name": "raven-stella-md",
-  "version": "1.0.0-beta.6",
+  "version": "1.0.0-beta.7",
   "description": "Raven Stella MD: bot independiente de WhatsApp con IA, multimedia y administración.",
   "main": "index.js",
   "scripts": {

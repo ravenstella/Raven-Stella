@@ -19,6 +19,13 @@
 - Se probaron las ramas del asistente destinadas a Termux mediante simulación de variables de entorno; no se ejecutó en un dispositivo Android. Los nuevos archivos CMD tampoco se han ejecutado en Windows todavía.
 - No se vinculó una cuenta real en este entorno. La versión anterior publicada como Release conserva sus archivos originales.
 
+## OWNER por remitente (1.0.0-beta.7)
+
+- Instalación limpia desde caché en Linux con Node.js 24: 41/41 pruebas automatizadas y 69/69 comprobaciones de sintaxis.
+- Simulaciones por número y LID, grupos, chat propio y otros contactos; rechazo de otros remitentes, destinatarios OWNER, identidades contradictorias y mensajes internos.
+- Activación global por identidad, permisos individuales por mensaje, cierre desde cualquier chat y separación del destino privado para los controles globales.
+- El creador confirmó la vinculación y el funcionamiento de la Beta 6 en Windows; la Beta 7 todavía requiere pruebas reales en WhatsApp con grupos y chats salientes. Termux continúa experimental.
+
 ## Panel y comandos de proyecto (1.0.0-beta.6)
 
 - Instalación limpia en Linux, 37/37 pruebas automatizadas y 67/67 archivos de JavaScript/MJS con sintaxis correcta.
@@ -60,7 +67,7 @@ Estas comprobaciones fueron reportadas durante las pruebas por el creador, no re
 ## Pruebas y revisiones pendientes
 
 1. Probar el ZIP exacto en una carpeta nueva de Windows. Confirmar QR/reconexión y el funcionamiento de cada función relevante con una cuenta de prueba. No usar una sesión del bot original.
-2. Confirmar permisos negativos desde otro número y desde grupos, así como cierre de OWNER y reinicio supervisado. Probar después de la actualización de dependencias.
+2. Confirmar OWNER desde el número configurado en grupos y chats privados, rechazo de otros números, respuestas administrativas privadas, cierre global y reinicio supervisado. Probar después de la actualización de dependencias.
 3. Revisar manualmente los límites de recursos, enlaces externos, accesos a la red local, caminos de archivos, flujos de IA, datos personales, moderación, respaldos y dependencias opcionales. Evitar spam y accesos no autorizados.
 4. Revisar las licencias de componentes y herramientas opcionales antes de redistribuirlos.
 5. Validar Linux/VPS de extremo a extremo y adaptar Termux por separado antes de declarar soporte.

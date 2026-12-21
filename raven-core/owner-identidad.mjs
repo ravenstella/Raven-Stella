@@ -1,50 +1,64 @@
-// Verify private WhatsApp identity against the locally configured OWNER number.
 const PN = /^\d{7,15}@s\.whatsapp\.net$/;
 const LID = /^\d+@lid$/;
+const GRUPO = /^\d+(?:-\d+)?@g\.us$/;
+const normal = jid => typeof jid === 'string' ? jid.replace(/:\d+(?=@)/,'') : '';
+const cuenta = jid => PN.test(jid) || LID.test(jid);
 
-export function identidadOwner({numero, chat, usuario, propio = '', fromMe = false, grupo = false}) {
-  if (!/^\d{7,15}$/.test(numero) || grupo) return null;
-  const esperado = numero + '@s.whatsapp.net';
-  if (!PN.test(chat) && !LID.test(chat)) return null;
-  if (usuario !== esperado || (PN.test(chat) && chat !== esperado)) return null;
-  if (fromMe && propio !== esperado) return null;
-  return {chat, usuario};
+export function identidadOwner({numero,chat,usuario,propio='',fromMe=false,privado=false}){
+  if(!/^\d{7,15}$/.test(numero)||(!cuenta(chat)&&!GRUPO.test(chat)))return null;
+  const esperado=numero+'@s.whatsapp.net';
+  if(usuario!==esperado||(fromMe&&propio!==esperado))return null;
+  if(!fromMe&&PN.test(chat)&&chat!==esperado)return null;
+  return {chat,usuario,privado:!GRUPO.test(chat)&&(!fromMe||chat===esperado||privado)};
 }
 
-
-// Normalize device suffixes, but never compare a LID as if it were a phone number.
-const normal=jid=>typeof jid==='string'?jid.replace(/:\d+(?=@)/,''):'';
 async function pnDelLid(sock,lid){
   if(!LID.test(lid))return '';
   try{const pn=normal(await sock?.signalRepository?.lidMapping?.getPNForLID(lid));return PN.test(pn)?pn:''}
   catch{return ''}
 }
+
+async function verificarPn(sock,autor,alterno=''){
+  if(!cuenta(autor))return '';
+  if(PN.test(autor)){
+    if(PN.test(alterno)&&alterno!==autor)return '';
+    const mapeo=await pnDelLid(sock,alterno);
+    return mapeo&&mapeo!==autor?'':autor;
+  }
+  const mapeo=await pnDelLid(sock,autor);
+  if(mapeo&&PN.test(alterno)&&mapeo!==alterno)return '';
+  return mapeo||(PN.test(alterno)?alterno:'');
+}
+
 export async function identidadOwnerMensaje({numero,sock,msg,jid,usuarioJid=''}){
-  const key=msg?.key;
-  const chat=normal(jid);
-  if(!key?.id||key.participant||msg.__eveIAInterno||normal(key.remoteJid)!==chat||(!PN.test(chat)&&!LID.test(chat)))return null;
-  if(!/^\d{7,15}$/.test(numero))return null;
+  const key=msg?.key,chat=normal(jid),grupo=GRUPO.test(chat);
+  if(!key?.id||msg.__eveIAInterno||normal(key.remoteJid)!==chat||(!cuenta(chat)&&!grupo))return null;
+  if(!/^\d{7,15}$/.test(numero)||typeof key.fromMe!=='boolean')return null;
   const esperado=numero+'@s.whatsapp.net';
-  const fromMe=Boolean(key.fromMe);
-  if(fromMe){
-    // mapping or alternate JID. Trust the authenticated account's own aliases.
-    // Never use it as proof the recipient is the OWNER.
-    const id=normal(sock?.user?.id), lid=normal(sock?.user?.lid);
-    const propio=PN.test(id)?id:await pnDelLid(sock,id);
+  if(key.fromMe){
+    const id=normal(sock?.user?.id),lid=normal(sock?.user?.lid);
+    const propio=await verificarPn(sock,id);
     if(propio!==esperado)return null;
-    if(PN.test(chat))return identidadOwner({numero,chat,usuario:chat,propio,fromMe});
+    // La cuenta autenticada es el remitente; el destinatario nunca concede OWNER.
+    if(LID.test(lid)){
+      const mapeo=await pnDelLid(sock,lid);
+      if(mapeo&&mapeo!==propio)return null;
+    }
+    if(grupo){
+      const autor=normal(key.participant),alterno=normal(key.participantAlt);
+      if(!cuenta(autor))return null;
+      const pn=await verificarPn(sock,autor,alterno);
+      if(pn?pn!==propio:autor!==id&&autor!==lid)return null;
+      if(PN.test(alterno)&&alterno!==propio)return null;
+    }else if(key.participant)return null;
     const mapeo=await pnDelLid(sock,chat);
-    if(mapeo&&mapeo!==propio)return null;
-    if(chat!==id&&chat!==lid&&mapeo!==propio)return null;
-    return identidadOwner({numero,chat,usuario:propio,propio,fromMe});
+    const privado=!grupo&&(chat===propio||((chat===id||chat===lid)&&(!mapeo||mapeo===propio))||mapeo===propio);
+    return identidadOwner({numero,chat,usuario:propio,propio,fromMe:true,privado});
   }
-  let usuario=chat;
-  if(LID.test(chat)){
-    const alterno=normal(key.remoteJidAlt);
-    const mapeo=await pnDelLid(sock,chat);
-    if(mapeo&&PN.test(alterno)&&mapeo!==alterno)return null;
-    usuario=mapeo||alterno;
-  }
-  if(usuarioJid&&normal(usuarioJid)!==usuario)return null;
-  return identidadOwner({numero,chat,usuario,fromMe});
+  if(!grupo&&key.participant)return null;
+  const autor=grupo?normal(key.participant):chat;
+  const alterno=normal(grupo?key.participantAlt:key.remoteJidAlt);
+  const usuario=await verificarPn(sock,autor,alterno);
+  if(usuarioJid&&![autor,usuario].includes(normal(usuarioJid)))return null;
+  return identidadOwner({numero,chat,usuario});
 }

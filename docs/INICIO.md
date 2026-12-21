@@ -16,7 +16,7 @@ Raven se ejecuta en tu equipo, no en el del creador. Necesitas internet, una cue
    - **2 — Código (experimental):** introduce el número de tu propia cuenta de WhatsApp con código de país y confirma que deseas vincularla. Espera el código de 8 caracteres en la terminal. En WhatsApp → Dispositivos vinculados → Vincular dispositivo, elige vincular con número de teléfono e introduce el código. No uses el número de otra persona. No envíes el código a nadie. Si falla o caduca, detén Raven con Ctrl+C y vuelve a iniciarlo cuando sea apropiado, o elige QR.
    - **0 — Salir:** cancela sin solicitar la vinculación.
    En una terminal no interactiva, Raven conserva el modo QR. Si ya hay una sesión registrada, no pide elegir de nuevo.
-3. Cuando la terminal indique que está conectado, envía `.ping` y `.menu` al bot desde un chat. Desde el número configurado como administrador, en privado, envía `.owner`.
+3. Cuando la terminal indique que está conectado, envía `.ping` y `.menu` al bot desde un chat. Desde el número configurado como administrador, en un chat que Raven recibe, envía `.owner`.
 
 Mantén Raven ejecutándose para que responda. Si cierras la terminal o apagas el equipo, se detiene. Para volver a iniciarlo, abre `INICIAR.cmd` o ejecuta `bash iniciar.sh`. No necesitas repetir la vinculación mientras la sesión siga siendo válida.
 

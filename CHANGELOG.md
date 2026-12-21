@@ -1,5 +1,11 @@
 # Historial de cambios
 
+## 1.0.0-beta.7 — En desarrollo
+
+- OWNER por remitente verificado: privado, grupos compartidos y mensajes de la cuenta vinculada hacia otros contactos.
+- Activación y cierre globales por número; permisos por mensaje manual, sin contraseña, con respuestas administrativas privadas.
+- Se conserva la moderación de grupos y se rechazan identidades contradictorias, otros remitentes y comandos internos.
+
 ## 1.0.0-beta.6 — En desarrollo
 
 - Panel local multiplataforma: instalación, OWNER, inicio, diagnóstico y actualización.
