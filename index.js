@@ -2301,11 +2301,10 @@ function puntuarFormatoPinterest(dim,reglas){
 }
 
 async function descargarCandidatoPinterest(url){
-  const r=await fetch(url,{headers:{'user-agent':'Mozilla/5.0','referer':'https://www.pinterest.com/'},signal:AbortSignal.timeout(15000)})
+  const r=await ravenFetchLimitado(url,15000,{'user-agent':'Mozilla/5.0','referer':'https://www.pinterest.com/'})
   const ct=String(r.headers.get('content-type')||'').toLowerCase()
   if(!r.ok || !ct.startsWith('image/')) return null
-  const ab=await r.arrayBuffer()
-  const buffer=Buffer.from(ab)
+  const buffer=await ravenBufferLimitado(r,20*1024*1024)
   if(buffer.length<1024 || buffer.length>20*1024*1024) return null
   return {buffer,contentType:ct,dimensiones:dimensionesImagenBuffer(buffer)}
 }
@@ -3638,12 +3637,45 @@ function extensionImagenDesdeUrl(url=''){
   return m ? `.${m[1].toLowerCase().replace('jpeg','jpg')}` : '.jpg'
 }
 
+async function ravenFetchLimitado(url,timeout,headers={}){
+  const signal=AbortSignal.timeout(timeout)
+  let actual=url
+  for(let i=0;i<5;i++){
+    const r=await fetch(await ravenURLPublica(actual),{signal,headers,redirect:'manual'})
+    if(![301,302,303,307,308].includes(r.status))return r
+    const loc=r.headers.get('location')
+    await r.body?.cancel()
+    if(!loc)throw Error('Redirección inválida')
+    actual=new URL(loc,actual).href
+  }
+  throw Error('Demasiadas redirecciones')
+}
+async function ravenBufferLimitado(r,max){
+  if(!r.body)throw Error('Respuesta vacía')
+  if(Number(r.headers.get('content-length'))>max){await r.body.cancel();throw Error('Archivo demasiado grande')}
+  const chunks=[];let total=0
+  for await(const chunk of r.body){
+    total+=chunk.length
+    if(total>max)throw Error('Archivo demasiado grande')
+    chunks.push(Buffer.from(chunk))
+  }
+  return Buffer.concat(chunks,total)
+}
+async function ravenGuardarLimitado(r,ruta,max){
+  if(!r.body)throw Error('Respuesta vacía')
+  if(Number(r.headers.get('content-length'))>max){await r.body.cancel();throw Error('Archivo demasiado grande')}
+  let total=0
+  await pipeline(r.body,new Transform({transform(chunk,enc,cb){
+    total+=chunk.length
+    cb(total>max?Error('Archivo demasiado grande'):null,chunk)
+  }}),createWriteStream(ruta,{flags:'wx'}))
+}
 async function descargarImagenesGaleria(urls=[]){
   const carpeta=await carpetaTemp()
   const archivos=[]
   try{
     for(let i=0;i<Math.min(urls.length,MAX_IMAGENES_GALERIA);i++){
-      const respuesta=await fetch(urls[i],{signal:AbortSignal.timeout(30000)})
+      const respuesta=await ravenFetchLimitado(urls[i],30000)
       if(!respuesta.ok) throw new Error(`Imagen ${i+1}: HTTP ${respuesta.status}`)
       const tipo=String(respuesta.headers.get('content-type')||'').toLowerCase()
       let ext=extensionImagenDesdeUrl(urls[i])
@@ -3651,10 +3683,8 @@ async function descargarImagenesGaleria(urls=[]){
       else if(tipo.includes('webp')) ext='.webp'
       else if(tipo.includes('avif')) ext='.avif'
       else if(tipo.includes('jpeg')||tipo.includes('jpg')) ext='.jpg'
-      const buffer=Buffer.from(await respuesta.arrayBuffer())
-      if(buffer.length>LIMITE_2GB) throw new Error(`La imagen ${i+1} supera el límite interno.`)
       const ruta=path.join(carpeta,`imagen-${String(i+1).padStart(2,'0')}${ext}`)
-      await fs.writeFile(ruta,buffer)
+      await ravenGuardarLimitado(respuesta,ruta,LIMITE_2GB)
       archivos.push(ruta)
     }
     if(!archivos.length) throw new Error('No pude obtener las imágenes del carrusel.')
@@ -3694,10 +3724,10 @@ async function cargarImagenVision(origen=''){
     let b=null
     let ct='image/jpeg'
     if(/^https?:\/\//i.test(origen)){
-      const r=await fetch(origen,{signal:AbortSignal.timeout(15000)})
+      const r=await ravenFetchLimitado(origen,15000)
       if(!r.ok) return null
       ct=String(r.headers.get('content-type')||'image/jpeg').split(';')[0]
-      b=Buffer.from(await r.arrayBuffer())
+      b=await ravenBufferLimitado(r,8*1024*1024)
     }else{
       b=await fs.readFile(origen)
       const ext=path.extname(origen).toLowerCase()
@@ -4127,11 +4157,9 @@ async function descargarAudioDirectoGaleria(audioUrl){
   try{
     const entrada=path.join(carpeta,'audio-origen.bin')
     const salida=path.join(carpeta,'audio-galeria.mp3')
-    const respuesta=await fetch(audioUrl,{signal:AbortSignal.timeout(45000)})
+    const respuesta=await ravenFetchLimitado(audioUrl,45000)
     if(!respuesta.ok) throw new Error(`Audio del carrusel: HTTP ${respuesta.status}`)
-    const buffer=Buffer.from(await respuesta.arrayBuffer())
-    if(buffer.length>LIMITE_2GB) throw new Error('El audio supera el límite interno de 2 GB.')
-    await fs.writeFile(entrada,buffer)
+    await ravenGuardarLimitado(respuesta,entrada,LIMITE_2GB)
     await execFileAsync('ffmpeg',['-y','-i',entrada,'-vn','-c:a','libmp3lame','-q:a','2',salida],{
       windowsHide:true,timeout:10*60*1000,maxBuffer:10*1024*1024
     })
