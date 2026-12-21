@@ -27,17 +27,12 @@ requirements() {
   echo
   if [[ "$platform" == termux ]]; then
     cat <<'TXT'
-Termux (EXPERIMENTAL). Usa la app oficial:
-https://github.com/termux/termux-app#installation
+Termux (Android). Descarga oficial:
+https://github.com/termux/termux-app/releases/latest
 
-Ejecuta en Termux:
-  pkg update
-  pkg install git nodejs-lts python ffmpeg
-  node -v
-  npm -v
-
-Node debe ser 24 o superior. Trabaja en HOME, no en /sdcard.
-Sharp, SQLite y Playwright requieren validacion en Android.
+Trabaja en HOME, no en /sdcard.
+La opcion 2 instala los requisitos y dependencias.
+Playwright no esta validado en Android.
 TXT
   elif [[ "$platform" == linux ]]; then
     cat <<'TXT'
@@ -62,13 +57,15 @@ TXT
   fi
 }
 install_raven() {
-  require_node || return 1
   if [[ "$platform" == termux ]]; then
-    echo "EXPERIMENTAL: npm ci o el arranque pueden fallar por dependencias nativas."
+    echo "Se actualizaran los paquetes de Termux y se instalaran los requisitos."
     if [[ ! -t 0 ]]; then echo "Usa una terminal interactiva para confirmar."; return 1; fi
     read -r -p "Continuar con la prueba? [s/N] " reply
     [[ "$reply" == s || "$reply" == S ]] || return 1
+    pkg update && pkg upgrade -y && pkg install -y git nodejs-lts python ffmpeg || return 1
+    ffmpeg -version >/dev/null || return 1
   fi
+  require_node || return 1
   if [[ "$platform" == other ]]; then echo "Esta plataforma aun no fue validada."; return 1; fi
   if [[ "$EUID" -eq 0 && "$platform" == linux ]]; then
     echo "Ejecuta la instalacion con un usuario normal, no root."
@@ -76,6 +73,12 @@ install_raven() {
   fi
   echo "Deten cualquier instancia de esta carpeta antes de instalar."
   npm ci || { echo "Fallo npm ci. Revisa el error y los requisitos."; return 1; }
+  if [[ "$platform" == termux ]]; then
+    npm install --no-save --package-lock=false @img/sharp-wasm32 || return 1
+    python3 -m pip install -U yt-dlp || return 1
+    python3 -m yt_dlp --version || return 1
+    node --test tests/dependencias.test.mjs || return 1
+  fi
   echo "Dependencias listas. Ejecuta bash install.sh --configurar."
 }
 install_media() {
