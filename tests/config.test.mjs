@@ -94,3 +94,17 @@ test('cambiar OWNER permite reparar una configuración local sin OWNER',()=>aisl
  assert.equal(r.env.OWNER_NUMBER,ejemplo);
  assert.match(await readFile(archivo,'utf8'),/# anterior\nLM_STUDIO_URL=http:\/\/localhost:1234\nOWNER_NUMBER=/);
 }));
+
+test('OWNER guiado: corrige errores, confirma y conserva configuraciones existentes',()=>aislado(async archivo=>{
+ const respuestas=['mal','15550100001','2','15550100002','9','1'], logs=[];
+ const r=await prepararConfig({archivo,ambiente:{},interactivo:true,guiado:true,preguntar:async()=>respuestas.shift(),mostrar:x=>logs.push(x)});
+ assert.equal(r.env.OWNER_NUMBER,'15550100002');assert.equal(respuestas.length,0);assert.ok(logs.some(x=>x.includes('Número inválido')));
+ assert.ok(logs.some(x=>x.includes('Opción inválida')));assert.ok(logs.every(x=>!x.includes('15550100001')&&!x.includes('15550100002')));
+ await prepararConfig({archivo,ambiente:{},interactivo:true,guiado:true,preguntar:()=>{throw Error('No debe preguntar')}});
+}));
+test('OWNER guiado: cancelar durante la entrada o confirmación no crea .env',()=>aislado(async archivo=>{
+ for(const respuestas of [['0'],['15550100001','0']]){
+  await assert.rejects(prepararConfig({archivo,ambiente:{},interactivo:true,guiado:true,preguntar:async()=>respuestas.shift(),mostrar:()=>{}}),/cancelada/);
+  await assert.rejects(readFile(archivo),{code:'ENOENT'});
+ }
+}));

@@ -1,6 +1,6 @@
 import {readdir,readFile} from 'node:fs/promises';
 import path from 'node:path';
-const blockedDir=/^(?:session|auth|auth_info_baileys|data|backups|downloads|cache|logs?|tmp|temp|\.venv.*|venv|\.private.*)$/i;
+const blockedDir=/^(?:session|auth|auth_info_baileys|data|backups|downloads|cache|logs?|tmp|temp|\.venv.*|\.raven-tools|venv|\.private.*)$/i;
 const blockedFile=/^(?:\.env(?:\..*)?|\.npmrc|credentials\.json|creds\.json|secrets\.json|cookies\.txt|stats-export-.*\.json)$|\.(?:log|bak|tmp|db|sqlite\d*|pem|key|p12|pfx|zip|session)$/i;
 const patterns=[
  ['API key',/AIza[\w-]{30,}|gh[pousr]_[\w]{20,}|sk-(?:proj-)?[\w-]{20,}|tvly-[\w-]{15,}/g],

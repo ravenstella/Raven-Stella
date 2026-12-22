@@ -47,3 +47,5 @@ Thumbs.db
 *.webm.part
 
 .env.owner-*.tmp
+
+.raven-tools/

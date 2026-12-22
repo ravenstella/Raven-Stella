@@ -1,3 +1,6 @@
+import {readFileSync} from 'node:fs';
+import {detectPlatform} from './plataforma.mjs';
+import {planNode} from './instalacion-plan.mjs';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
@@ -10,7 +13,7 @@ const official=new Set([
   'git@github.com:ravenstella/Raven-Stella.git'
 ]);
 export function verificarArchivosActualizacion(archivos){
-  const reservados=/^(?:session|auth|auth_info_baileys|data|logs?|backups|cache|downloads|tmp|temp|node_modules|\.venv[^/]*|venv)(?:\/|$)/i;
+  const reservados=/^(?:session|auth|auth_info_baileys|data|logs?|backups|cache|downloads|tmp|temp|node_modules|\.raven-tools|\.venv[^/]*|venv)(?:\/|$)/i;
   return !archivos.some(p=>reservados.test(p)||(/^\.env(?:\.|$)/i.test(p)&&p!=='.env.example')||/^(?:\.npmrc|cookies\.txt|creds\.json|credentials\.json|secrets\.json)$/i.test(p));
 }
 export function verificarRepositorio({origen,branch,limpio,raiz}){
@@ -40,8 +43,8 @@ async function main(){
   git(['merge-base','--is-ancestor','HEAD',destino]);
   if(git(['status','--porcelain','--untracked-files=all']))throw Error('El código cambió durante la comprobación. Se canceló.');
   git(['merge','--ff-only','--no-overwrite-ignore',destino],false);
-  const r=spawnSync(process.execPath,[process.env.npm_execpath,'ci'],{cwd:root,stdio:'inherit'});
-  if(r.status!==0)throw Error('Código actualizado, dependencias incompletas. Corrige el error y ejecuta npm ci antes de iniciar.');
-  console.log('Actualización completada. Ejecuta npm test y npm start.');
+  const sharp=JSON.parse(readFileSync(new URL('../package-lock.json',import.meta.url),'utf8')).packages['node_modules/sharp'].version;
+  for(const args of planNode(detectPlatform(),sharp)){const r=spawnSync(process.execPath,[process.env.npm_execpath,...args],{cwd:root,stdio:'inherit'});if(r.status!==0)throw Error('Código actualizado, dependencias incompletas. Corrige el error y ejecuta npm run instalar antes de iniciar.');}
+  console.log('Código actualizado. Ejecuta npm run instalar si faltan herramientas o cambió Chromium; después npm run doctor y npm start.');
 }
 if(process.argv[1]&&resolve(process.argv[1])===resolve(fileURLToPath(import.meta.url)))main().catch(e=>{console.error(e.message);process.exitCode=1});

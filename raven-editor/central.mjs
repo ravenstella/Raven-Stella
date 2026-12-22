@@ -40,7 +40,7 @@ export function permisoCentral(o,{owner=false,group=false,admin=false}={}){if(!o
   if(c.startsWith('.editor')){if(!editorArg(c,a))return null;confirm=!!a&&!/^(?:estado|ayuda|diagnostico)$/.test(a);}
   if(c==='.iaadmin'){if(!iaArg(a))return null;confirm=!!a&&!/^(?:estado|modelos|agente(?: estado)?)$/.test(a);}
   if(c==='.modelo'){if(a&&!/^[\w./:+-]{1,160}$/u.test(o.arg))return null;confirm=!!a;}
-  if(c==='.modoia'){if(a&&!/^(?:auto|local|gemini)$/.test(a))return null;confirm=!!a;}
+  if(c==='.modoia'){if(a&&!/^(?:auto|local|gemini|basic)$/.test(a))return null;confirm=!!a;}
   if(c==='.limites'){if(a&&!/^(?:cpu|ram) (?:[1-9]\d|100)$/.test(a))return null;confirm=!!a;}
   return {role,confirm};
  }

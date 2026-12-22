@@ -1,85 +1,127 @@
-# Instalación por plataforma
+# Instalación y herramientas por plataforma
 
-Raven necesita **Node.js 24 o superior y npm** para conectarse. Git permite clonar y actualizar. Python 3.11+ (se recomienda 3.12), FFmpeg, FFprobe, Chromium y proveedores de IA amplían las funciones, pero no todos son necesarios para arrancar.
+Antes de empezar: conexión a internet, espacio libre, cuenta de WhatsApp propia y **Node.js 24+ con npm**. La IA no requiere claves del creador. No ejecutes Raven como administrador/root.
+
+## Inicio rápido (automático)
+
+Dentro de la carpeta clonada o extraída:
+
+| Plataforma | Archivo |
+| --- | --- |
+| Windows | `INSTALAR_AUTOMATICO.cmd` |
+| Termux y Linux | `bash instalar-automatico.sh` |
+| Node instalado | `npm run instalar:auto` |
+
+### Sigue los cinco pasos de la terminal
+
+1. **Herramientas:** pulsa 1 y espera a que termine el diagnóstico. Pueden aparecer solicitudes de permisos del sistema.
+2. **OWNER:** introduce tu número internacional y confirma con 1, o usa 2 para corregirlo. Si ya existe un OWNER válido, se conserva.
+3. **IA:** 1 Básica (sin clave), 2 Gemini (clave propia), 3 LM Studio, 4 Ollama, 5 conservar. Si eliges un modelo externo, sigue las preguntas y espera la prueba. Guarda con 1, conserva la configuración anterior con 2. [Guía de IA](IA.md).
+4. **Avanzadas:** 1 Todas, 2 Whisper, 3 Rembg, 4 Demucs, 5 Omitir. Si instalas librerías, elige 1 para preparar los modelos ahora o 2 para descargarlos al primer uso. Se omite en plataformas sin soporte validado.
+5. **Inicio:** revisa el resumen y elige 1 para arrancar, o 0 para terminar sin abrir WhatsApp.
+
+El asistente acepta **0 para salir** en sus menús; no elimina lo que ya instaló ni modifica una sesión existente. Si falla un paso obligatorio, se detiene. Si falla IA o avanzadas, te pregunta si deseas reintentar o conservar lo disponible. Una opción inválida vuelve a pedir la misma selección.
+
+- **Windows:** si falta Node, WinGet ofrece instalarlo; puede ser necesario reabrir la terminal por los cambios de PATH. No se desactivan protecciones.
+- **Termux:** instala los paquetes nativos si falta Node. No intenta usar los binarios Linux o Windows ni Chromium de escritorio.
+- **Linux x64/arm64:** si falta Node 24+, descarga el binario oficial Node 24 y verifica su SHA-256 contra el manifiesto HTTPS oficial antes de extraerlo en `.raven-tools/node`. No instala Node global ni verifica firma GPG adicional. Para las herramientas de sistema usa apt-get en Debian/Ubuntu con confirmación. Para iniciar de nuevo usa `bash iniciar.sh` y para administrar usa `bash install.sh`. Si el Node es local y quieres ejecutar comandos npm manualmente, primero ejecuta `export PATH="$PWD/.raven-tools/node/bin:$PATH"` dentro de la carpeta Raven.
+
+En todos los sistemas mantén la carpeta y sesión privadas. Sin conexión, sin compatibilidad o con permisos faltantes, el asistente se detiene e indica la etapa; puedes reparar con las opciones manuales que aparecen abajo.
 
 ## Windows
 
-### Instalar requisitos con WinGet
+### 1. Preparar la computadora
 
-Abre **CMD** (busca "Símbolo del sistema" en Inicio). Instala lo que falte:
+Abre CMD. Instala Node.js y Git (si no los tienes):
 
 ```cmd
 winget install --id OpenJS.NodeJS.LTS -e
 winget install --id Git.Git -e
+```
+
+Cierra y abre CMD. Revisa `node -v` (24 o mayor) y `npm -v`.
+
+Si no tienes WinGet, usa [Node.js](https://nodejs.org/en/download) y [Git](https://git-scm.com/download/win). Git es opcional si descargas ZIP.
+
+### 2. Descargar e instalar
+
+Para esta Beta 9 de prueba:
+
+```cmd
+git clone -b beta9-ia-instalacion https://github.com/ravenstella/Raven-Stella.git
+cd Raven-Stella
+INSTALAR.cmd
+```
+
+O extrae el [ZIP de Beta 9](https://github.com/ravenstella/Raven-Stella/archive/refs/heads/beta9-ia-instalacion.zip).
+
+| Opción de INSTALAR.cmd | Acción |
+| --- | --- |
+| 2 | Instalación completa (confirma descarga y permisos cuando se soliciten) |
+| 5 | Tu número OWNER y diagnóstico |
+| 8 | IA propia, opcional |
+| 9 | Herramientas avanzadas, opcional |
+| 6 | Iniciar WhatsApp |
+
+La instalación completa detecta Python, FFmpeg/FFprobe, Tesseract y Git; usa WinGet para herramientas de sistema faltantes. Instala después dependencias npm, descargadores, EJS, OCR español/inglés y Chromium. No instala un modelo de chat automáticamente. Si Windows indica cambios de PATH, cierra y reabre CMD y repite la opción 2.
+
+Si Windows bloquea el archivo CMD descargado, conserva las protecciones y ejecuta `npm.cmd run panel`. En este menú las opciones son 2, 3, 7, 9 (avanzadas), 4.
+
+### 3. Reparación manual (solo si el instalador falla)
+
+```cmd
 winget install --id Python.Python.3.12 -e
 winget install --id Gyan.FFmpeg -e
+winget install --id UB-Mannheim.TesseractOCR -e
 ```
 
-WinGet puede pedir confirmación, licencia o elevación del instalador. No necesitas abrir Raven como administrador. Cierra y abre CMD después de instalar. Comprueba:
+En su defecto: [Python oficial](https://www.python.org/downloads/windows/), [FFmpeg](https://ffmpeg.org/download.html) y [Tesseract](https://tesseract-ocr.github.io/). Incluye el lanzador py y agrega a PATH los ejecutables que falten. Reabre la terminal y ejecuta:
 
 ```cmd
-node -v
-npm -v
-git --version
-py --version
-ffmpeg -version
-ffprobe -version
+npm.cmd run instalar
+npm.cmd run doctor
 ```
 
-Asegúrate de que Node es 24 o superior (recomendamos 24 LTS). Si WinGet no está disponible, usa las páginas oficiales: [Node.js](https://nodejs.org/en/download), [Git](https://git-scm.com/download/win), [Python](https://www.python.org/downloads/windows/) (incluye el lanzador py) y [FFmpeg](https://ffmpeg.org/download.html) (agrega su carpeta bin a PATH). Git es opcional si usas ZIP.
+## Termux
 
-### Descargar y ejecutar
+**Experimental:** se probó conexión, descargas y varios comandos multimedia en una instalación anterior, pero se debe probar nuevamente el instalador limpio.
 
-Puedes extraer el [ZIP de la rama main](https://github.com/ravenstella/Raven-Stella/archive/refs/heads/main.zip) y abrir `INSTALAR.cmd`. El menú ofrece requisitos, instalación, configuración y diagnóstico. Después utiliza `INICIAR.cmd`.
+1. Instala [Termux oficial](https://github.com/termux/termux-app/releases/latest).
+2. Ejecuta en HOME (no /sdcard):
 
-Si Windows bloquea un archivo CMD descargado o prefieres la terminal, **no desactives Control inteligente de aplicaciones ni otras protecciones**. Abre una terminal en la carpeta extraída y ejecuta `npm run panel`; elige instalar, configurar e iniciar. También puedes ejecutar `npm ci`, `npm run setup`, `npm run doctor` y `npm start` por separado. Si aún no has descargado el proyecto, puedes obtenerlo con Git:
-
-```cmd
-git clone https://github.com/ravenstella/Raven-Stella.git
+```bash
+pkg update
+pkg install git -y
+cd ~
+git clone -b beta9-ia-instalacion https://github.com/ravenstella/Raven-Stella.git
 cd Raven-Stella
-npm ci
-npm run setup
-npm run doctor
-npm start
+bash install.sh
 ```
 
-Si PowerShell bloquea npm.ps1, utiliza CMD o llama `npm.cmd`; no desactives la política de seguridad.
+3. Elige 2 para la instalación completa: instala Node.js LTS, npm, Python/pip, FFmpeg, Tesseract, dependencias npm, Sharp WASM, yt-dlp/EJS, gallery-dl y datos OCR. Confirma la instalación. No actualiza forzosamente todo el sistema.
+4. Elige 5 para OWNER, 8 para IA y 6 para iniciar.
 
-### Herramientas multimedia
+Si los paquetes del sistema faltan o Node no es 24+, revisa:
 
-El menú de instalación, opción 3, crea un entorno Python exclusivo de Raven. Equivale a:
-
-```cmd
-py -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements-media.txt
+```bash
+pkg update
+pkg install git nodejs-lts python python-pip ffmpeg tesseract -y
+node -v
+bash install.sh --instalar
 ```
 
-Arranca con `INICIAR.cmd` (activa .venv antes de ejecutar npm start). Comprueba que FFmpeg y FFprobe estén en PATH. Si necesitas funciones de navegador, opción 4:
+Si falla un paquete nativo, no fuerces una versión para Windows/Linux. Chromium de Playwright, Faster Whisper, Rembg y Demucs no tienen soporte validado por este instalador en Android. El bot conserva los comandos; esas funciones requieren sus herramientas. Android puede detener procesos en segundo plano.
 
-```cmd
-npm exec -- playwright install chromium
-```
+## Linux / VPS
 
-## Linux / VPS (experimental)
-
-Ejemplo Ubuntu 24.04+ / Debian 12+; utiliza una cuenta de usuario normal para Raven.
+El instalador automatiza los requisitos de **Debian/Ubuntu** con apt-get y sudo (solo para paquetes de sistema). Otras distribuciones requieren prepararlos manualmente.
 
 ```bash
 sudo apt update
-sudo apt install git curl less python3 python3-venv ffmpeg
+sudo apt install git curl less python3 python3-venv ffmpeg tesseract-ocr tesseract-ocr-spa tesseract-ocr-eng
 ```
 
-Instala Node.js 24 desde la [guía oficial](https://nodejs.org/en/download). En Linux puedes utilizar [nvm](https://github.com/nvm-sh/nvm). Si aún no lo tienes, descarga y revisa el instalador oficial antes de ejecutarlo:
-
-```bash
-curl -fsSLo nvm-install.sh https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.7/install.sh
-less nvm-install.sh
-# Sal de less con q. Si estás de acuerdo, continúa:
-bash nvm-install.sh
-source "$HOME/.nvm/nvm.sh"
-```
-
-Una vez que tengas nvm:
+Instala Node.js 24 desde [la guía oficial](https://nodejs.org/en/download). Si ya tienes [nvm](https://github.com/nvm-sh/nvm):
 
 ```bash
 nvm install 24
@@ -88,64 +130,71 @@ node -v
 npm -v
 ```
 
-Evita instalar un Node antiguo de los repositorios del sistema. Después:
+Después:
 
 ```bash
-git clone https://github.com/ravenstella/Raven-Stella.git
+git clone -b beta9-ia-instalacion https://github.com/ravenstella/Raven-Stella.git
 cd Raven-Stella
 bash install.sh
 ```
 
-El instalador guía los pasos. También puedes ejecutar cada uno por separado:
+Elige 2 (completa), 5 (OWNER), 8 (IA), 9 (avanzadas opcionales) y 6 (iniciar). El instalador usa Playwright para Chromium y bibliotecas del sistema en distribuciones compatibles. No ofrece una garantía para todas las distribuciones.
+
+## Herramientas que usa cada función
+
+| Función | Requisito | Instalación |
+| --- | --- | --- |
+| WhatsApp, administración, juegos | Node 24+, npm, Baileys, SQLite | Completa |
+| Stickers e imágenes | Sharp, FFmpeg | Completa (WASM en Termux) |
+| Descargar video/audio | yt-dlp, EJS, Node, FFmpeg | Completa |
+| Descargar imágenes | gallery-dl | Completa |
+| Editor de video/audio | FFmpeg/FFprobe con codecs y filtros | Completa |
+| Reconocer texto | Tesseract spa/eng | Completa |
+| Funciones de navegador | Playwright + Chromium | Windows/Linux compatible |
+| Transcribir, subtítulos | Faster Whisper (modelo base) | Avanzada |
+| Quitar fondo | Rembg + ONNX (u2netp) | Avanzada |
+| Separar voz/música | Demucs + PyTorch (htdemucs) | Avanzada |
+| IA conversacional | Gemini, LM Studio u Ollama | [Configurar IA](IA.md) |
+
+### Instalación avanzada: Windows y Linux
+
+Requiere Python 3.11 o 3.12, arquitectura compatible, internet, varios GB de espacio y RAM suficiente. Se instala por separado para evitar romper los descargadores. El asistente ofrece descargar y cargar los modelos ahora; si lo omites, se descargan al primer uso. No se incluyen los modelos en GitHub. El éxito de las importaciones no garantiza que un modelo pueda ejecutarse en tu equipo.
 
 ```bash
-bash install.sh --instalar
-bash install.sh --configurar
-bash install.sh --multimedia
-bash install.sh --diagnostico
-bash iniciar.sh
+npm run instalar:avanzadas -- todas
 ```
 
-El instalador Python necesita Python 3.11+; crea `.venv` y usa requirements-media.txt. El extra `yt-dlp[default]` incluye componentes como EJS requeridos por algunas funciones de YouTube. El inicio y diagnóstico del asistente activan ese entorno. Para funciones de navegador opcionales, `bash install.sh --navegador`; en una distribución compatible puede ser necesario instalar las bibliotecas del sistema siguiendo [Playwright](https://playwright.dev/docs/browsers). No ejecutes Raven como root.
+O elige solamente una:
 
-## Termux
+| Comando | Función | Entorno |
+| --- | --- | --- |
+| `npm run instalar:avanzadas -- whisper` | Transcripción y subtítulos | .venv-whisper |
+| `npm run instalar:avanzadas -- rembg` | Quitar fondos | .venv-rembg |
+| `npm run instalar:avanzadas -- demucs` | Separar voz e instrumental | .venv-demucs |
 
-**Experimental: aún no se ha probado el arranque completo en Android.** No instales pensando que todas las funciones están garantizadas. Usa la [distribución oficial de Termux](https://github.com/termux/termux-app#installation).
+En PowerShell usa `npm.cmd` si npm.ps1 está bloqueado. Los comandos avanzados conservan las restricciones de OWNER; consulta `.editoradmin` para ajustar las herramientas pesadas según tus recursos. No se fuerzan paquetes de IA de escritorio en Termux.
 
-```bash
-pkg update
-pkg install git nodejs-lts python ffmpeg
-node -v
-npm -v
-cd ~
-git clone https://github.com/ravenstella/Raven-Stella.git
-cd Raven-Stella
-bash install.sh
-```
+## Comandos de instalación y diagnóstico
 
-Node debe ser 24 o superior. Si falta una herramienta, comprueba los paquetes disponibles de Termux. Instala dentro de la carpeta privada de Termux, no en almacenamiento compartido. La opción 2 avisa que la instalación npm puede fallar por componentes nativos. Si falla, no fuerces binarios de otra plataforma ni omitas los errores: el soporte está pendiente.
+| Comando | Acción |
+| --- | --- |
+| `npm run instalar:auto` | Instalar, configurar y ofrecer inicio |
+| `npm run instalar` | Instalar/reparar todo lo compatible |
+| `npm run instalar:multimedia` | Reparar descargadores, FFmpeg y OCR |
+| `npm run instalar:navegador` | Reparar Chromium (Windows/Linux) |
+| `npm run instalar:avanzadas -- todas` | Instalar las herramientas pesadas soportadas |
+| `npm run doctor` | Diagnóstico sin conectar WhatsApp |
+| `npm run doctor -- --instalacion` | Comprobar instalación completa compatible |
+| `npm run setup` | Configurar OWNER |
+| `npm run ia` | Configurar IA propia |
+| `npm start` | Iniciar Raven |
 
-Sharp, SQLite y Playwright necesitan pruebas específicas de Android; la opción Chromium no se ofrece en Termux. Puedes elegir la vinculación por código (experimental) en una terminal interactiva; no necesita mostrar un QR en otra pantalla. La opción aún requiere prueba real en Android y WhatsApp. Android también puede detener procesos en segundo plano.
+El diagnóstico verifica importaciones, imagen Sharp, video sintético FFmpeg/FFprobe, codecs y filtros, OCR sobre imagen sintética y carga local de Chromium cuando está disponible. **FALTA** implica una comprobación fallida; **NO VALIDADO** identifica una función no soportada por el instalador; **OPCIONAL** puede requerir la instalación avanzada o la reparación multimedia. No conecta WhatsApp ni expone claves.
 
-## Capacidades avanzadas (opcionales)
+## Actualizar o volver a instalar
 
-El editor cuenta con herramientas adicionales que pueden exigir descarga de modelos, RAM y almacenamiento considerables. No se instalan automáticamente. Instálalas **una a la vez si necesitas la función** y valida la compatibilidad de Python y del sistema.
+Detén Raven con Ctrl+C. Conserva un respaldo privado de .env, session y data. La actualización oficial de Git admite main limpio; si pruebas una candidata, no fuerces el cambio de rama. Si descargaste ZIP, usa otra carpeta. No borres .venv ni sesiones para reparar: si un entorno Python está dañado, renómbralo como respaldo y vuelve a ejecutar el instalador.
 
-| Función | Paquete(s) Python |
-|---|---|
-| Texto en imágenes (OCR) | Tesseract y datos de idioma spa/eng, instalados en el sistema |
-| Transcripción | faster-whisper |
-| Eliminación de fondo | rembg[cpu] |
-| Separación de audio | demucs, soundfile |
+No publiques sesiones, archivos .env, entornos Python, datos OCR locales ni claves.
 
-Para OCR, en Ubuntu/Debian: `sudo apt install tesseract-ocr tesseract-ocr-spa tesseract-ocr-eng`. En Windows: `winget install --id UB-Mannheim.TesseractOCR -e`; agrega Tesseract a PATH e instala los idiomas español e inglés siguiendo [su documentación](https://tesseract-ocr.github.io/). Comprueba `tesseract --list-langs` (debe mostrar spa y eng para ambos idiomas).
-
-En Windows, usa `.venv\Scripts\python.exe -m pip install faster-whisper`, `.venv\Scripts\python.exe -m pip install "rembg[cpu]"` o `.venv\Scripts\python.exe -m pip install demucs soundfile`. En Linux usa `.venv/bin/python -m pip install` con el paquete correspondiente. Estas instalaciones avanzadas no se han validado en todos los sistemas; consulta `.editoradmin diagnostico` y `.menueditor`.
-
-IA: necesitas LM Studio con un modelo cargado y una URL accesible, o credenciales propias de un proveedor compatible. [Configuración de IA](CONFIGURACION.md). No hay claves preconfiguradas.
-
-## Diagnóstico y actualización
-
-`npm run doctor` comprueba dependencias sin conectar WhatsApp. El diagnóstico del asistente activa .venv. Los requisitos **FALTA** deben resolverse; los **OPCIONAL** dependen de lo que quieras usar. Que aparezca Chromium detectado no garantiza que su proceso funcione.
-
-Detén Raven con Ctrl+C antes de actualizar. Si clonaste, comprueba `git status`, usa `git pull --ff-only` y vuelve a instalar dependencias. Si usaste ZIP, descarga la actualización en una carpeta nueva. Respalda .env, session y data en privado. No envíes QR, sesiones ni claves a nadie.
+Referencias de herramientas: [yt-dlp EJS](https://github.com/yt-dlp/yt-dlp/wiki/EJS), [Playwright](https://playwright.dev/docs/browsers), [Tesseract](https://tesseract-ocr.github.io/).

@@ -79,3 +79,27 @@ Estas comprobaciones fueron reportadas durante las pruebas por el creador, no re
 5. Validar Linux/VPS de extremo a extremo y adaptar Termux por separado antes de declarar soporte.
 
 Esta es una Beta pública, no una certificación de seguridad ni una versión estable.
+
+## IA independiente (1.0.0-beta.9)
+
+- Pruebas automatizadas de selección, aislamiento, guardado y respuestas JSON de proveedores simulados.
+- Pendientes: WhatsApp real en Windows y Termux, cuenta Gemini y servidores reales LM Studio/Ollama, instalación limpia.
+- No se modifican sesiones ni se requieren credenciales del creador.
+
+## Instalador completo (Beta 9, revisión)
+
+- El instalador presenta rutas por Windows, Termux y Linux; detecta requisitos e instala herramientas estándar y OCR. Las herramientas pesadas están aisladas y requieren confirmación.
+- 50/50 pruebas sin dependencias externas aprobadas (cinco nuevas de planes e intérpretes), 77/77 archivos JS/MJS con sintaxis correcta. El diagnóstico local comprobó un video H.264 sintético y su lectura con FFprobe; detectó correctamente los módulos y los idiomas OCR ausentes.
+- No se ejecutó la descarga completa de dependencias de red en este entorno restringido; tampoco se ejecutaron gestores de paquetes del sistema. Pendiente probar la instalación desde cero en Windows, Termux y Linux, los modelos y WhatsApp real.
+
+## Instalador automático (Beta 9, revisión)
+
+- 57/57 pruebas sin dependencias externas; siete nuevas simulan la secuencia completa, omisión de IA/avanzadas, cancelación y fallos que impiden iniciar WhatsApp. 80/80 archivos JS/MJS con sintaxis correcta y scripts Bash comprobados.
+- No se descargó Node ni se instaló software del sistema durante estas pruebas. Sigue pendiente ejecutar los asistentes en Windows, Termux y Linux reales con acceso a los repositorios de paquetes.
+
+## Asistente interactivo numerado (Beta 9, revisión)
+
+- 64/64 pruebas sin dependencias externas; 81/81 archivos JS/MJS con sintaxis correcta; Bash validado.
+- 10/10 escenarios adicionales de terminal interactiva con datos sintéticos y archivos temporales: OWNER, corrección de opciones, IA básica, conservación, cancelación, URL inválida y Ctrl+C. No se consultaron proveedores de IA ni WhatsApp.
+- Auditoría de patrones: 115 archivos, 0 alertas. No equivale a una auditoría integral.
+- Pendiente instalar dependencias completas y ejecutar la instalación, vinculación y pruebas reales en Windows, Termux y Linux.

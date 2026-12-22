@@ -11,9 +11,9 @@ const panel='npm run panel';
 const respuestas={
   '.github':['GITHUB',[REPOSITORIO,'ZIP: '+REPOSITORIO+'/archive/refs/heads/main.zip']],
   '.instalar':['INSTALACIÓN',['.windows — Windows','.termux — Android (experimental)','.linux — Linux y VPS','Guía: '+REPOSITORIO+'/blob/main/docs/INICIO.md']],
-  '.windows':['WINDOWS',['Requiere Node.js 24+ y Git, o el ZIP de .github.','En la terminal:',clon,'cd Raven-Stella',panel,'Elige instalar, configurar OWNER e iniciar.',guia+'#windows']],
-  '.termux':['TERMUX',['Experimental: no validado en Android.','pkg update','pkg install git nodejs-lts python ffmpeg','node -v  (24 o superior)',clon,'cd Raven-Stella',panel,'Guía: '+guia+'#termux']],
-  '.linux':['LINUX / VPS',['Instala Node.js 24+, npm y Git.',clon,'cd Raven-Stella',panel,'Consulta requisitos y herramientas: '+guia]],
+  '.windows':['WINDOWS',['Requiere Node.js 24+ y Git, o el ZIP de .github.','En la terminal:',clon,'cd Raven-Stella',panel,'Opción 11: instalación automática. Alternativa: 2 → 3 → 7 → 4.',guia+'#windows']],
+  '.termux':['TERMUX',['Experimental: validación parcial en Android.','pkg update','pkg install git',clon,'cd Raven-Stella','bash instalar-automatico.sh','Guía: '+guia+'#termux']],
+  '.linux':['LINUX / VPS',['Instala Node.js 24+, npm y Git.',clon,'cd Raven-Stella','bash instalar-automatico.sh','Consulta requisitos y herramientas: '+guia]],
   '.web':['PORTAL',[PORTAL]],
   '.version':['VERSIÓN',['Raven Stella MD '+version,REPOSITORIO]],
   '.novedades':['NOVEDADES',[REPOSITORIO+'/blob/main/CHANGELOG.md']],

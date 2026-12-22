@@ -2,6 +2,8 @@
 # Instalador guiado. No usa sudo ni instala paquetes del sistema sin tu decision.
 set -u
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")" || exit 1
+# Node local instalado por el asistente automático de Linux.
+if [[ -x .raven-tools/node/bin/node && ! -L .raven-tools && ! -L .raven-tools/node && -z "${TERMUX_VERSION:-}" && "${PREFIX:-}" != *com.termux* ]]; then export PATH="$PWD/.raven-tools/node/bin:$PATH"; fi
 [[ -f package.json ]] || { echo "Extrae el ZIP o clona Raven antes de ejecutar este archivo."; exit 1; }
 platform=linux
 if [[ "${PREFIX:-}" == *com.termux* ]] || [[ -n "${TERMUX_VERSION:-}" ]]; then
@@ -38,7 +40,7 @@ TXT
     cat <<'TXT'
 Linux/VPS (ejemplo Ubuntu 24.04+ / Debian 12+):
   sudo apt update
-  sudo apt install git curl less python3 python3-venv ffmpeg
+  sudo apt install git curl less python3 python3-venv ffmpeg tesseract-ocr tesseract-ocr-spa tesseract-ocr-eng
 
 Instala Node.js 24 LTS siguiendo la guia oficial:
   https://nodejs.org/en/download
@@ -57,49 +59,19 @@ TXT
   fi
 }
 install_raven() {
-  if [[ "$platform" == termux ]]; then
-    echo "Se actualizaran los paquetes de Termux y se instalaran los requisitos."
-    if [[ ! -t 0 ]]; then echo "Usa una terminal interactiva para confirmar."; return 1; fi
-    read -r -p "Continuar con la prueba? [s/N] " reply
+  if [[ "$platform" == termux ]] && ! node_ok; then
+    echo "Termux: se instalaran Node.js 24+ y npm antes del asistente completo."
+    [[ -t 0 ]] || return 1
+    read -r -p "Instalar requisitos de Termux? [s/N] " reply
     [[ "$reply" == s || "$reply" == S ]] || return 1
-    pkg update && pkg upgrade -y && pkg install -y git nodejs-lts python ffmpeg || return 1
-    ffmpeg -version >/dev/null || return 1
+    pkg update && pkg install -y git nodejs-lts python python-pip ffmpeg tesseract || return 1
   fi
   require_node || return 1
-  if [[ "$platform" == other ]]; then echo "Esta plataforma aun no fue validada."; return 1; fi
-  if [[ "$EUID" -eq 0 && "$platform" == linux ]]; then
-    echo "Ejecuta la instalacion con un usuario normal, no root."
-    return 1
-  fi
-  echo "Deten cualquier instancia de esta carpeta antes de instalar."
-  npm ci || { echo "Fallo npm ci. Revisa el error y los requisitos."; return 1; }
-  if [[ "$platform" == termux ]]; then
-    npm install --no-save --package-lock=false @img/sharp-wasm32 || return 1
-    python3 -m pip install -U yt-dlp || return 1
-    python3 -m yt_dlp --version || return 1
-    node --test tests/dependencias.test.mjs || return 1
-  fi
-  echo "Dependencias listas. Ejecuta bash install.sh --configurar."
+  npm run instalar
 }
-install_media() {
-  command -v python3 >/dev/null || { echo "Falta Python 3; consulta --requisitos."; return 1; }
-  if [[ "$EUID" -eq 0 && "$platform" == linux ]]; then echo "Usa un usuario normal, no root."; return 1; fi
-  if [[ "$platform" == other ]]; then echo "Plataforma no validada."; return 1; fi
-  if [[ ! -x .venv/bin/python ]]; then
-    python3 -m venv .venv || { echo "No se pudo crear .venv. En Debian/Ubuntu revisa python3-venv."; return 1; }
-  fi
-  .venv/bin/python -c 'import sys;sys.exit(0 if sys.version_info >= (3,11) else 1)' || { echo "Se necesita Python 3.11+ en .venv. Consulta PLATAFORMAS.md."; return 1; }
-  .venv/bin/python -m pip install -r requirements-media.txt || return 1
-  echo "Herramientas Python instaladas en .venv. Usa bash iniciar.sh."
-  command -v ffmpeg >/dev/null || echo "Falta FFmpeg: consulta --requisitos."
-  command -v ffprobe >/dev/null || echo "Falta FFprobe: consulta --requisitos."
-}
-install_browser() {
-  require_node || return 1
-  [[ "$platform" == linux ]] || { echo "Chromium de Playwright no esta validado para este sistema."; return 1; }
-  [[ -f node_modules/playwright/package.json ]] || { echo "Instala Raven primero."; return 1; }
-  npm exec -- playwright install chromium
-}
+install_media() { require_node || return 1; npm run instalar:multimedia; }
+install_browser() { require_node || return 1; npm run instalar:navegador; }
+install_advanced() { require_node || return 1; npm run instalar:avanzadas -- "${1:-todas}"; }
 configure() { require_node || return 1; npm run setup; }
 diagnose() { require_node || return 1; activate_venv; npm run doctor; }
 start_raven() { bash iniciar.sh; }
@@ -117,21 +89,27 @@ TXT
 help_text() {
   cat <<'TXT'
 bash install.sh                Menu interactivo
+bash install.sh --automatico   Instalacion automatica guiada
 bash install.sh --requisitos   Mostrar comandos de paquetes del sistema
-bash install.sh --instalar     Instalar dependencias npm
-bash install.sh --multimedia   Instalar herramientas Python en .venv
-bash install.sh --navegador    Instalar Chromium opcional (Linux)
+bash install.sh --instalar     Instalacion completa compatible
+bash install.sh --multimedia   Instalar o reparar multimedia y OCR
+bash install.sh --navegador    Instalar Chromium en Linux compatible
+bash install.sh --avanzadas [whisper|rembg|demucs|todas] Herramientas pesadas
 bash install.sh --configurar   Configurar OWNER
+bash install.sh --ia           Configurar IA
 bash install.sh --diagnostico  Revisar requisitos y configuracion
 bash iniciar.sh               Iniciar Raven
 TXT
 }
 case "${1:-}" in
+  --automatico) exec bash instalar-automatico.sh ;;
   --requisitos) requirements; exit $? ;;
   --instalar) install_raven; exit $? ;;
   --multimedia) install_media; exit $? ;;
   --navegador) install_browser; exit $? ;;
+  --avanzadas) install_advanced "${2:-todas}"; exit $? ;;
   --configurar) configure; exit $? ;;
+  --ia) require_node && npm run ia; exit $? ;;
   --diagnostico) diagnose; exit $? ;;
   --iniciar) start_raven; exit $? ;;
   --ayuda|-h|--help) help_text; exit 0 ;;
@@ -143,12 +121,14 @@ while true; do
   printf '\n=========================================\n RAVEN STELLA MD - %s\n=========================================\n' "$platform"
   cat <<'TXT'
 [1] Requisitos del sistema
-[2] Instalar dependencias de Raven
-[3] Instalar herramientas multimedia
+[2] Instalacion completa compatible
+[3] Instalar o reparar multimedia y OCR
 [4] Instalar Chromium opcional (Linux)
 [5] Configurar OWNER y diagnosticar
 [6] Iniciar Raven
 [7] Como actualizar
+[8] Configurar IA
+[9] Herramientas avanzadas (varios GB)
 [0] Salir
 TXT
   read -r -p "Elige una opcion: " option || exit 0
@@ -160,6 +140,8 @@ TXT
     5) configure && diagnose || echo "Revisa los requisitos pendientes." ;;
     6) start_raven || echo "No se pudo iniciar o Raven se detuvo." ;;
     7) update_help ;;
+    8) require_node && npm run ia ;;
+    9) read -r -p "whisper, rembg, demucs o todas (0 cancela): " perfil; [[ "$perfil" == 0 ]] || install_advanced "$perfil" ;;
     0) exit 0 ;;
     *) echo "Opcion no valida." ;;
   esac

@@ -1,5 +1,21 @@
 # Historial de cambios
 
+## 1.0.0-beta.9 — Candidata en pruebas
+
+- Asistente automático de cinco pasos con opciones numeradas, corrección de OWNER, una decisión a la vez, IA y avanzadas por perfil, reintentos y resumen antes de arrancar. Documentación alineada con la terminal.
+
+- Nuevo instalador automático guiado Windows/Termux/Linux, con preparación de Node cuando falta, instalación, OWNER, IA, herramientas avanzadas e inicio con confirmación. No reemplaza el menú manual.
+
+- Instalación completa por plataforma, incluida multimedia, OCR, descargadores y Chromium donde es compatible.
+- Herramientas avanzadas instalables juntas o por separado en entornos aislados; Termux no fuerza modelos ni navegador no validados.
+- Python del proyecto utilizado por el bot y el diagnóstico; prueba local de video e imagen sin conectar WhatsApp.
+
+- Asistente local de IA: selección de proveedor y modelo, prueba JSON y guardado privado.
+- Modo básico y respuesta alternativa cuando el modelo no responde; permisos centrales intactos.
+- Instaladores Windows, Termux y Linux con opción dedicada a IA.
+- README organizado por plataforma y guía de IA independiente.
+- Pruebas de proveedores simulados; pendiente WhatsApp real y prueba completa de dependencias.
+
 ## 1.0.0-beta.8 — En desarrollo
 
 - OWNER y controles habituales responden en el mismo chat; archivos, datos sensibles y resultados técnicos mantienen su ruta privada.

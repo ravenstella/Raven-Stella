@@ -7,7 +7,8 @@ const clean=(value,dir='')=>{
 export function falloEditor(e,{fase='Edición',cmd='',dir=''}={}){
  let root=e;for(let i=0;i<5&&root?.cause;i++)root=root.cause;
  const ref=randomUUID().slice(0,8).toUpperCase();
- const procesador=['ffmpeg','ffprobe','py','python3','python.exe','python','tesseract'].includes(root?.procesador)?root.procesador:'interno';
+ const nombre=String(root?.procesador||'').split(/[\\/]/).pop();
+ const procesador=['ffmpeg','ffprobe','py','python3','python.exe','python','tesseract'].includes(nombre)?nombre:'interno';
  const codigo=Number.isInteger(root?.codigoSalida)?String(root.codigoSalida):root?.senalSalida==='SIGKILL'?'SIGKILL':'—';
  const mensaje=clean(e?.message||'No se pudo editar.',dir).replace(/\s+/g,' ').slice(0,200);
  const detalle=clean(root?.detalle||root?.message||'',dir);

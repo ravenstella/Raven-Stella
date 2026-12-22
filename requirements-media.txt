@@ -1,4 +1,4 @@
-# Optional: install in the project's Python environment.
+# Standard multimedia tools: installed in the project virtual environment.
 # The default yt-dlp extras include its matching EJS support.
 yt-dlp[default]
 gallery-dl

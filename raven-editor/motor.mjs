@@ -1,3 +1,4 @@
+import {pythonProyecto} from '../raven-core/herramientas.mjs';
 import {spawn} from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -18,12 +19,10 @@ const sec=s=>{if(/^\d{1,2}:\d{2}(?::\d{2})?$/.test(s))return s.split(':').reduce
 const tempo=n=>n<.5?`atempo=0.5,atempo=${n/.5}`:n>2?`atempo=2,atempo=${n/2}`:`atempo=${n}`;
 const level=s=>({suave:0,medio:1,fuerte:2,intenso:2}[s]??1);
 const pathOut=(dir,ext)=>path.join(dir,randomUUID()+'.'+ext);
-const py=process.platform==='win32'?'py':'python3';
 const script=new URL('./procesar.py',import.meta.url);
 import {fileURLToPath} from 'node:url';
 const python=async(args,signal,output,maxBytes=24*MB,timeout=240000)=>{
- const aislado=fileURLToPath(new URL(process.platform==='win32'?'../.venv-rembg/Scripts/python.exe':'../.venv-rembg/bin/python',import.meta.url));
- let bin=py;if(args[0]==='sinfondo'){try{await fs.access(aislado);bin=aislado}catch{}}
+ const bin=pythonProyecto({perfil:({sinfondo:'rembg',subtitulos:'whisper',separar:'demucs'})[args[0]]||'base'});
  try{return await ejecutar(bin,[fileURLToPath(script),...args],{signal,timeout,output,maxBytes});}
  catch(e){const detalle=String(e.detalle||'');const faltante=detalle.match(/ModuleNotFoundError: No module named ['"]([a-zA-Z0-9_.-]+)['"]/);if(faltante)throw new Error(args[0]==='sinfondo'?'Falta la dependencia Python '+faltante[1]+'. OWNER debe instalar rembg[cpu] en .venv-rembg.':'Falta la dependencia Python '+faltante[1]+'. Solicita al OWNER revisar la instalación de '+args[0]+'.',{cause:e});if(/(?:Download|Connection|Timeout|HTTPError|URLError)/i.test(detalle))throw new Error('No se pudo cargar o descargar el modelo de '+args[0]+'. Comprueba Internet y dependencias.',{cause:e});throw e;}
 };
