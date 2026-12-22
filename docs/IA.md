@@ -10,6 +10,8 @@ Detén Raven con **Ctrl+C** y, dentro de su carpeta, ejecuta:
 npm run ia
 ```
 
+En el paso 3 del instalador automático también puedes elegir **5** para conservar tu IA actual (básica en una instalación nueva). Confirma con **1** para guardar o **2** para conservar lo anterior; **0** sale del asistente.
+
 También puedes usar la opción 8 de `INSTALAR.cmd` o `bash install.sh`, o la opción 7 de `npm run panel`.
 
 ## 2. Elige tu IA
@@ -27,7 +29,7 @@ También puedes usar la opción 8 de `INSTALAR.cmd` o `bash install.sh`, o la op
 2. Crea una API key en tu cuenta.
 3. Pégala en el asistente de Raven (la entrada no se muestra).
 4. Elige un modelo de la lista de tu cuenta.
-5. Espera la prueba y confirma con `s`.
+5. Espera la prueba y confirma con `s` en el instalador manual o con `1` en el automático.
 
 Funciona a través de internet, también desde Termux si el proveedor está disponible. La cuota depende de tu cuenta y modelo; no se promete uso gratuito o ilimitado. La prueba también consume cuota.
 

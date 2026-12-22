@@ -96,3 +96,10 @@ Esta es una Beta pública, no una certificación de seguridad ni una versión es
 
 - 57/57 pruebas sin dependencias externas; siete nuevas simulan la secuencia completa, omisión de IA/avanzadas, cancelación y fallos que impiden iniciar WhatsApp. 80/80 archivos JS/MJS con sintaxis correcta y scripts Bash comprobados.
 - No se descargó Node ni se instaló software del sistema durante estas pruebas. Sigue pendiente ejecutar los asistentes en Windows, Termux y Linux reales con acceso a los repositorios de paquetes.
+
+## Asistente interactivo numerado (Beta 9, revisión)
+
+- 64/64 pruebas sin dependencias externas; 81/81 archivos JS/MJS con sintaxis correcta; Bash validado.
+- 10/10 escenarios adicionales de terminal interactiva con datos sintéticos y archivos temporales: OWNER, corrección de opciones, IA básica, conservación, cancelación, URL inválida y Ctrl+C. No se consultaron proveedores de IA ni WhatsApp.
+- Auditoría de patrones: 115 archivos, 0 alertas. No equivale a una auditoría integral.
+- Pendiente instalar dependencias completas y ejecutar la instalación, vinculación y pruebas reales en Windows, Termux y Linux.

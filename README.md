@@ -24,7 +24,17 @@ Cada copia usa su propio WhatsApp, OWNER y configuración. No depende del equipo
 | Android / Termux | `bash instalar-automatico.sh` |
 | Linux / VPS | `bash instalar-automatico.sh` |
 
-El asistente detecta la plataforma, prepara Node.js si falta, instala y verifica herramientas compatibles, pregunta tu OWNER y ofrece configurar IA, modelos pesados e iniciar WhatsApp. Requiere conexión y confirmación de las instalaciones; no cambia una sesión ya vinculada. Si falla un requisito imprescindible, se detiene.
+El asistente detecta tu sistema y prepara Node.js si falta. Después pide **una decisión a la vez**:
+
+| Paso | Qué debes elegir |
+| --- | --- |
+| 1. Herramientas | **1** Instalar y verificar |
+| 2. OWNER | Tu número con código de país → **1** Confirmar |
+| 3. IA | **1** Básica · **2** Gemini · **3** LM Studio · **4** Ollama · **5** Conservar |
+| 4. Avanzadas | **1** Todas · **2** Whisper · **3** Rembg · **4** Demucs · **5** Omitir |
+| 5. Inicio | **1** Iniciar WhatsApp · **0** Terminar sin iniciar |
+
+Para comenzar, elige IA básica y omite las avanzadas. Termux omite automáticamente las herramientas pesadas no validadas. **0** permite salir en cada paso del asistente; las herramientas ya instaladas y los datos se conservan. Si una opción no es válida, se vuelve a preguntar. Ante un fallo obligatorio, no se inicia WhatsApp. [Guía paso a paso](docs/PLATAFORMAS.md#inicio-rápido-automático).
 
 #### Windows
 

@@ -4,6 +4,7 @@ import {mkdir,writeFile,rename,unlink} from 'node:fs/promises';
 import {join} from 'node:path';
 import {createInterface} from 'node:readline/promises';
 import {randomUUID} from 'node:crypto';
+import {elegir} from './preguntas.mjs';
 import {detectPlatform} from './plataforma.mjs';
 import {PERFILES,perfilAvanzado,planSistema,planNavegador,planNode} from './instalacion-plan.mjs';
 import {RAIZ,entornoPython,entornoHerramientas} from '../raven-core/herramientas.mjs';
@@ -18,6 +19,8 @@ function ok(cmd,args,timeout){return probe(cmd,args,timeout).status===0}
 function run(cmd,args,label){
   console.log('\n→ '+label);
   const r=spawnSync(cmd,args,{...flags,env,stdio:'inherit'});
+  if(r.signal==='SIGINT')process.exit(130);
+  if(r.signal==='SIGTERM')process.exit(143);
   if(r.status!==0)throw Error(label+' no completado. Revisa el mensaje del instalador.');
 }
 const npmRun=(args,label)=>run(process.execPath,[npm,...args],label);
@@ -115,6 +118,7 @@ async function confirmar(mensaje){
 async function main(){
  const accion=process.argv[2]||'completo', perfil=process.argv[3]||'todas';
  const estricto=process.argv.includes('--flujo-auto');
+ const confirmado=estricto&&process.argv.includes('--confirmado');
  if(!npm)throw Error('Ejecuta npm run instalar o abre el instalador de tu sistema.');
  if(Number(process.versions.node.split('.')[0])<24)throw Error('Se necesita Node.js 24+.');
  if(!['windows','linux','termux'].includes(platform))throw Error('Plataforma sin soporte en este instalador.');
@@ -123,16 +127,22 @@ async function main(){
  if(accion==='avanzadas'){
    if(!perfilAvanzado(platform,process.arch)){console.log('Herramientas Python pesadas no validadas en esta plataforma. No se fuerzan binarios incompatibles.');process.exitCode=2;return;}
    if(perfil!=='todas'&&!Object.hasOwn(PERFILES,perfil))throw Error('Elige whisper, rembg, demucs o todas.');
-   if(!await confirmar('Detén Raven. Los paquetes y modelos pueden consumir varios GB; elige continuar')){console.log('Cancelado.');if(estricto)process.exitCode=2;return;}
+   if(!confirmado&&!await confirmar('Detén Raven. Los paquetes y modelos pueden consumir varios GB; elige continuar')){console.log('Cancelado.');if(estricto)process.exitCode=2;return;}
    const fallos=[],listos=[];
    for(const nombre of perfil==='todas'?Object.keys(PERFILES):[perfil])try{avanzado(nombre);listos.push(nombre)}catch(e){console.error(e.message);fallos.push(nombre)}
-   if(listos.length&&await confirmar('¿Descargar y cargar ahora los modelos oficiales (puede tardar y consumir más espacio)?')){
+   let preparar=false;
+   if(listos.length&&estricto){
+     const rl=createInterface({input:process.stdin,output:process.stdout});
+     rl.on('SIGINT',()=>{rl.close();process.exit(130)});
+     try{const op=await elegir(t=>rl.question(t),'Modelos oficiales: pueden tardar y ocupar más espacio.',[['1','Descargar y comprobar ahora'],['2','Descargar al primer uso'],['0','Salir']]);if(op==='0'){process.exitCode=2;return;}preparar=op==='1';}finally{rl.close();}
+   }else if(listos.length)preparar=await confirmar('¿Descargar y cargar ahora los modelos oficiales (puede tardar y consumir más espacio)?');
+   if(preparar){
      for(const nombre of listos)try{const p=PERFILES[nombre];run(entornoPython(p.carpeta),['-c',p.modelo],'Preparar y cargar modelo '+nombre);console.log(nombre+': modelo cargado en CPU.')}catch(e){console.error(e.message);fallos.push(nombre+' (modelo)');}
    }else if(listos.length)console.log('Modelos pendientes del primer uso; librerías instaladas.');
    if(fallos.length){console.log('Pendiente: '+fallos.join(', '));process.exitCode=1;}
    return;
  }
- if(!await confirmar('Detén Raven. Se instalarán '+(accion==='completo'?'dependencias npm, herramientas de sistema faltantes, multimedia, OCR y navegador compatible':accion==='multimedia'?'herramientas multimedia y OCR':'Chromium y bibliotecas necesarias')+' desde fuentes oficiales; puede solicitar permisos')){console.log('Cancelado.');if(estricto)process.exitCode=2;return;}
+ if(!confirmado&&!await confirmar('Detén Raven. Se instalarán '+(accion==='completo'?'dependencias npm, herramientas de sistema faltantes, multimedia, OCR y navegador compatible':accion==='multimedia'?'herramientas multimedia y OCR':'Chromium y bibliotecas necesarias')+' desde fuentes oficiales; puede solicitar permisos')){console.log('Cancelado.');if(estricto)process.exitCode=2;return;}
  if(accion==='navegador'){if(!navegador())process.exitCode=2;return;}
  sistema();
  if(accion==='completo')dependenciasNode();

@@ -2,7 +2,7 @@
 
 ## ¿Qué necesito?
 
-Recomendado: abre `INSTALAR_AUTOMATICO.cmd` en Windows o ejecuta `bash instalar-automatico.sh` en Termux/Linux. El asistente realiza la instalación completa, configuración y ofrece iniciar WhatsApp. Si ya tienes Node, puedes usar `npm run instalar:auto`.
+Recomendado: abre `INSTALAR_AUTOMATICO.cmd` en Windows o ejecuta `bash instalar-automatico.sh` en Termux/Linux. El asistente te guía con una pregunta a la vez: herramientas → OWNER → IA → herramientas avanzadas opcionales → inicio. [Consulta las opciones numeradas](PLATAFORMAS.md#inicio-rápido-automático). Si ya tienes Node, puedes usar `npm run instalar:auto`.
 
 Raven se ejecuta en tu equipo, no en el del creador. Necesitas internet, una cuenta de prueba WhatsApp que puedas vincular y **Node.js 24+ con npm**. No necesitas una cuenta de GitHub para descargar un repositorio público.
 

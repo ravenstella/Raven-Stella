@@ -15,8 +15,15 @@ node_ok() {
 }
 confirmar() {
   local respuesta
-  read -r -p "$1 [s/N]: " respuesta || return 1
-  [[ "$respuesta" == s || "$respuesta" == S ]]
+  printf '%s\n' "$1" "[1] Continuar" "[0] Salir"
+  while read -r -p "Elige una opción: " respuesta; do
+    case "$respuesta" in
+      1) return 0 ;;
+      0) return 1 ;;
+      *) echo "Opción inválida. Elige 1 o 0." ;;
+    esac
+  done
+  return 1
 }
 platform=linux
 if [[ "${PREFIX:-}" == *com.termux* || -n "${TERMUX_VERSION:-}" ]]; then platform=termux

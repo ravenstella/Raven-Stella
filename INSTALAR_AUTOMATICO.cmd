@@ -10,7 +10,9 @@ call :node_ok
 if not errorlevel 1 goto :run
 echo Falta Node.js 24+ con npm.
 where winget >nul 2>&1 || goto :manual_node
-choice /c SN /n /m "Instalar Node.js con WinGet? [S/N] "
+echo [1] Instalar Node.js con WinGet
+echo [0] Salir
+choice /c 10 /n /m "Elige una opcion: "
 if errorlevel 2 goto :cancel
 winget install --id OpenJS.NodeJS.LTS --exact --source winget
 if errorlevel 1 goto :manual_node

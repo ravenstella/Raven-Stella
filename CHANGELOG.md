@@ -2,6 +2,8 @@
 
 ## 1.0.0-beta.9 — Candidata en pruebas
 
+- Asistente automático de cinco pasos con opciones numeradas, corrección de OWNER, una decisión a la vez, IA y avanzadas por perfil, reintentos y resumen antes de arrancar. Documentación alineada con la terminal.
+
 - Nuevo instalador automático guiado Windows/Termux/Linux, con preparación de Node cuando falta, instalación, OWNER, IA, herramientas avanzadas e inicio con confirmación. No reemplaza el menú manual.
 
 - Instalación completa por plataforma, incluida multimedia, OCR, descargadores y Chromium donde es compatible.

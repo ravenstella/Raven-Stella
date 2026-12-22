@@ -12,7 +12,15 @@ Dentro de la carpeta clonada o extraída:
 | Termux y Linux | `bash instalar-automatico.sh` |
 | Node instalado | `npm run instalar:auto` |
 
-El flujo pregunta antes de instalar, comprueba las herramientas, configura un OWNER propio (no sobrescribe uno válido), permite configurar IA y herramientas pesadas, y al final pregunta si debe iniciar Raven. Si la instalación estándar o el OWNER fallan, no conecta WhatsApp.
+### Sigue los cinco pasos de la terminal
+
+1. **Herramientas:** pulsa 1 y espera a que termine el diagnóstico. Pueden aparecer solicitudes de permisos del sistema.
+2. **OWNER:** introduce tu número internacional y confirma con 1, o usa 2 para corregirlo. Si ya existe un OWNER válido, se conserva.
+3. **IA:** 1 Básica (sin clave), 2 Gemini (clave propia), 3 LM Studio, 4 Ollama, 5 conservar. Si eliges un modelo externo, sigue las preguntas y espera la prueba. Guarda con 1, conserva la configuración anterior con 2. [Guía de IA](IA.md).
+4. **Avanzadas:** 1 Todas, 2 Whisper, 3 Rembg, 4 Demucs, 5 Omitir. Si instalas librerías, elige 1 para preparar los modelos ahora o 2 para descargarlos al primer uso. Se omite en plataformas sin soporte validado.
+5. **Inicio:** revisa el resumen y elige 1 para arrancar, o 0 para terminar sin abrir WhatsApp.
+
+El asistente acepta **0 para salir** en sus menús; no elimina lo que ya instaló ni modifica una sesión existente. Si falla un paso obligatorio, se detiene. Si falla IA o avanzadas, te pregunta si deseas reintentar o conservar lo disponible. Una opción inválida vuelve a pedir la misma selección.
 
 - **Windows:** si falta Node, WinGet ofrece instalarlo; puede ser necesario reabrir la terminal por los cambios de PATH. No se desactivan protecciones.
 - **Termux:** instala los paquetes nativos si falta Node. No intenta usar los binarios Linux o Windows ni Chromium de escritorio.
