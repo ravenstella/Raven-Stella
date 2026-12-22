@@ -1,9 +1,10 @@
+import {CAMPOS_IA,PROVEEDORES,modeloValido,urlLocal} from '../raven-core/ia-publica.mjs';
 import {readFile,writeFile,rename,unlink} from 'node:fs/promises';
 import {randomUUID} from 'node:crypto';
 import {parseEnv} from 'node:util';
 import {createInterface} from 'node:readline/promises';
 
-export const CAMPOS=['OWNER_NUMBER','RAVEN_GROUP_URL','RAVEN_GRUPO_JID','LM_STUDIO_URL','GEMINI_API_KEY','GOOGLE_API_KEY','TAVILY_API_KEY'];
+export const CAMPOS=['OWNER_NUMBER','RAVEN_GROUP_URL','RAVEN_GRUPO_JID','LM_STUDIO_URL','GEMINI_API_KEY','GOOGLE_API_KEY','TAVILY_API_KEY',...CAMPOS_IA.filter(k=>!['LM_STUDIO_URL','GEMINI_API_KEY','GOOGLE_API_KEY'].includes(k))];
 export const numeroValido=n=>/^\d{7,15}$/.test(String(n||'').trim());
 export function normalizarNumero(n){
   const s=String(n??'').trim();
@@ -19,12 +20,15 @@ export function validarConfig(env){
     try{const u=new URL(env.LM_STUDIO_URL);if(!['http:','https:'].includes(u.protocol)||u.username||u.password||u.search||u.hash)return 'LM_STUDIO_URL debe ser una URL HTTP/HTTPS sin credenciales ni parámetros.'}
     catch{return 'LM_STUDIO_URL no es una dirección válida.'}
   }
+  if(env.RAVEN_AI_PROVIDER&&!PROVEEDORES.includes(env.RAVEN_AI_PROVIDER))return 'RAVEN_AI_PROVIDER no válido. Ejecuta npm run ia.';
+  if(env.RAVEN_AI_MODEL&&!modeloValido(env.RAVEN_AI_MODEL))return 'RAVEN_AI_MODEL no válido.';
+  if(env.RAVEN_AI_URL){try{urlLocal(env.RAVEN_AI_URL)}catch{return 'RAVEN_AI_URL no válida.'}}
   return '';
 }
 export function plantilla(numero){
   if(!numeroValido(numero))throw new Error('Número inválido.');
   return '# Configuración privada de Raven Stella. Nunca publiques este archivo.\n'+
-    'OWNER_NUMBER='+numero+'\nRAVEN_GROUP_URL=\nRAVEN_GRUPO_JID=\nLM_STUDIO_URL=http://127.0.0.1:1234\nGEMINI_API_KEY=\nGOOGLE_API_KEY=\nTAVILY_API_KEY=\n';
+    'OWNER_NUMBER='+numero+'\nRAVEN_GROUP_URL=\nRAVEN_GRUPO_JID=\nRAVEN_AI_PROVIDER=basic\nRAVEN_AI_MODEL=\nRAVEN_AI_URL=\nLM_STUDIO_URL=http://127.0.0.1:1234\nGEMINI_API_KEY=\nGOOGLE_API_KEY=\nTAVILY_API_KEY=\n';
 }
 export async function cargarConfig({archivo='.env',ambiente=process.env}={}){
   let local;
@@ -36,6 +40,8 @@ export async function cargarConfig({archivo='.env',ambiente=process.env}={}){
   // Other settings retain environment precedence for provider/secret configuration.
   if(local!==null)env.OWNER_NUMBER=local.OWNER_NUMBER??'';
   for(const k of CAMPOS)if(k!=='OWNER_NUMBER'&&env[k]===undefined&&local&&Object.hasOwn(local,k))env[k]=local[k];
+  // Explicit local setup wins over inherited provider credentials. Legacy files retain precedence.
+  if(local&&Object.hasOwn(local,'RAVEN_AI_PROVIDER'))for(const k of CAMPOS_IA)env[k]=local[k]??'';
   return {env,existe:local!==null,fuenteOwner:local!==null?'archivo .env':env.OWNER_NUMBER?'variables de entorno':'sin configurar'};
 }
 export async function prepararConfig({archivo='.env',ambiente=process.env,interactivo=Boolean(process.stdin.isTTY),preguntar}={}){

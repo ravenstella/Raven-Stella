@@ -23,7 +23,7 @@ async function preguntar(texto){
   const rl=createInterface({input:process.stdin,output:process.stdout});
   try{return (await rl.question(texto)).trim().toLowerCase()}finally{rl.close()}
 }
-const menu=()=>console.log(`\n╭─ RAVEN STELLA MD · ${plataforma.toUpperCase()}\n│ [1] Requisitos del sistema\n│ [2] Instalar / reparar dependencias\n│ [3] Configurar o cambiar OWNER\n│ [4] Iniciar Raven\n│ [5] Diagnóstico\n│ [6] Actualizar (Git)\n│ [7] Multimedia e IA\n│ [0] Salir\n╰──────────────────────────────────`);
+const menu=()=>console.log(`\n╭─ RAVEN STELLA MD · ${plataforma.toUpperCase()}\n│ [1] Requisitos del sistema\n│ [2] Instalar / reparar dependencias\n│ [3] Configurar o cambiar OWNER\n│ [4] Iniciar Raven\n│ [5] Diagnóstico\n│ [6] Actualizar (Git)\n│ [7] Configurar IA\n│ [8] Multimedia\n│ [0] Salir\n╰──────────────────────────────────`);
 if(!npm||!process.stdin.isTTY){
   console.error('Abre una terminal en Raven y ejecuta npm run panel.');
   process.exitCode=1;
@@ -45,7 +45,8 @@ if(!npm||!process.stdin.isTTY){
       else ejecutar(['start']);
     }else if(op==='5')ejecutar(['run','doctor']);
     else if(op==='6')ejecutar(['run','update']);
-    else if(op==='7')console.log('Multimedia: docs/PLATAFORMAS.md\nIA: docs/CONFIGURACION.md\nEdita .env localmente. No compartas claves.');
+    else if(op==='7')ejecutar(['run','ia']);
+    else if(op==='8')console.log('Multimedia: docs/PLATAFORMAS.md');
     else console.log('Selecciona una opción del menú.');
   }
 }

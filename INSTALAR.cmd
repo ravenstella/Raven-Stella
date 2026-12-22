@@ -15,10 +15,12 @@ echo [4] Instalar Chromium opcional
 echo [5] Configurar OWNER y diagnosticar
 echo [6] Iniciar Raven
 echo [7] Como actualizar
+echo [8] Configurar IA
 echo [0] Salir
 echo.
-choice /c 12345670 /n /m "Elige una opcion: "
-if errorlevel 8 goto :exit
+choice /c 123456780 /n /m "Elige una opcion: "
+if errorlevel 9 goto :exit
+if errorlevel 8 goto :ia
 if errorlevel 7 goto :update
 if errorlevel 6 goto :start
 if errorlevel 5 goto :setup
@@ -119,6 +121,13 @@ goto :back
 
 :start
 call "%~dp0INICIAR.cmd"
+goto :back
+
+:ia
+call :node_version
+if errorlevel 1 goto :missing_node
+call npm.cmd run ia
+if errorlevel 1 goto :failed
 goto :back
 
 :update

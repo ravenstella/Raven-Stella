@@ -122,6 +122,7 @@ bash install.sh --instalar     Instalar dependencias npm
 bash install.sh --multimedia   Instalar herramientas Python en .venv
 bash install.sh --navegador    Instalar Chromium opcional (Linux)
 bash install.sh --configurar   Configurar OWNER
+bash install.sh --ia           Configurar IA
 bash install.sh --diagnostico  Revisar requisitos y configuracion
 bash iniciar.sh               Iniciar Raven
 TXT
@@ -132,6 +133,7 @@ case "${1:-}" in
   --multimedia) install_media; exit $? ;;
   --navegador) install_browser; exit $? ;;
   --configurar) configure; exit $? ;;
+  --ia) require_node && npm run ia; exit $? ;;
   --diagnostico) diagnose; exit $? ;;
   --iniciar) start_raven; exit $? ;;
   --ayuda|-h|--help) help_text; exit 0 ;;
@@ -149,6 +151,7 @@ while true; do
 [5] Configurar OWNER y diagnosticar
 [6] Iniciar Raven
 [7] Como actualizar
+[8] Configurar IA
 [0] Salir
 TXT
   read -r -p "Elige una opcion: " option || exit 0
@@ -160,6 +163,7 @@ TXT
     5) configure && diagnose || echo "Revisa los requisitos pendientes." ;;
     6) start_raven || echo "No se pudo iniciar o Raven se detuvo." ;;
     7) update_help ;;
+    8) require_node && npm run ia ;;
     0) exit 0 ;;
     *) echo "Opcion no valida." ;;
   esac

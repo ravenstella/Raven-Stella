@@ -101,6 +101,7 @@ El instalador guía los pasos. También puedes ejecutar cada uno por separado:
 ```bash
 bash install.sh --instalar
 bash install.sh --configurar
+bash install.sh --ia # opcional
 bash install.sh --multimedia
 bash install.sh --diagnostico
 bash iniciar.sh
@@ -110,7 +111,7 @@ El instalador Python necesita Python 3.11+; crea `.venv` y usa requirements-medi
 
 ## Termux
 
-**Experimental: aún no se ha probado el arranque completo en Android.** No instales pensando que todas las funciones están garantizadas. Usa la [distribución oficial de Termux](https://github.com/termux/termux-app#installation).
+**Experimental: arranque y varias funciones comprobados por el creador en una instalación Android anterior; instalador limpio pendiente.** No instales pensando que todas las funciones están garantizadas. Usa la [distribución oficial de Termux](https://github.com/termux/termux-app#installation).
 
 ```bash
 pkg update
@@ -123,9 +124,9 @@ cd Raven-Stella
 bash install.sh
 ```
 
-Node debe ser 24 o superior. Si falta una herramienta, comprueba los paquetes disponibles de Termux. Instala dentro de la carpeta privada de Termux, no en almacenamiento compartido. La opción 2 avisa que la instalación npm puede fallar por componentes nativos. Si falla, no fuerces binarios de otra plataforma ni omitas los errores: el soporte está pendiente.
+Node debe ser 24 o superior. Si falta una herramienta, comprueba los paquetes disponibles de Termux. Instala dentro de la carpeta privada de Termux, no en almacenamiento compartido. La opción 2 instala los requisitos, Sharp WASM e yt-dlp. Después elige 5 (OWNER), 8 (IA opcional) y 6 (inicio). Si falla, no fuerces binarios de otra plataforma ni omitas los errores: el soporte está pendiente.
 
-Sharp, SQLite y Playwright necesitan pruebas específicas de Android; la opción Chromium no se ofrece en Termux. Puedes elegir la vinculación por código (experimental) en una terminal interactiva; no necesita mostrar un QR en otra pantalla. La opción aún requiere prueba real en Android y WhatsApp. Android también puede detener procesos en segundo plano.
+Sharp WASM y SQLite se probaron en una instalación anterior; Playwright sigue pendiente en Android; la opción Chromium no se ofrece en Termux. Puedes elegir la vinculación por código (experimental) en una terminal interactiva; no necesita mostrar un QR en otra pantalla. La opción aún requiere prueba real en Android y WhatsApp. Android también puede detener procesos en segundo plano.
 
 ## Capacidades avanzadas (opcionales)
 
@@ -142,7 +143,7 @@ Para OCR, en Ubuntu/Debian: `sudo apt install tesseract-ocr tesseract-ocr-spa te
 
 En Windows, usa `.venv\Scripts\python.exe -m pip install faster-whisper`, `.venv\Scripts\python.exe -m pip install "rembg[cpu]"` o `.venv\Scripts\python.exe -m pip install demucs soundfile`. En Linux usa `.venv/bin/python -m pip install` con el paquete correspondiente. Estas instalaciones avanzadas no se han validado en todos los sistemas; consulta `.editoradmin diagnostico` y `.menueditor`.
 
-IA: necesitas LM Studio con un modelo cargado y una URL accesible, o credenciales propias de un proveedor compatible. [Configuración de IA](CONFIGURACION.md). No hay claves preconfiguradas.
+IA: modo básico sin modelo, Gemini, LM Studio u Ollama con configuración propia. [Guía de IA](IA.md). No hay claves preconfiguradas.
 
 ## Diagnóstico y actualización
 

@@ -129,7 +129,7 @@ export const privadoOwner={
  ia:cat('🧠','IA',`.iaadmin|Administrar IA
 .iainfo / .ravenestado|Información de IA
 .ia>priv on/off|IA privada automática
-.modoia auto/local/gemini|Modo de IA
+.modoia auto/local/gemini/basic|Modo de IA
 .modelos / .modelo|Modelos
 .reiniciaria / .reiniciarraven|Reiniciar IA`),
  universo:cat('🎮','Universo',`.universo on/off/estado|Control de juegos

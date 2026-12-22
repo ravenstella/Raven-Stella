@@ -1,5 +1,13 @@
 # Historial de cambios
 
+## 1.0.0-beta.9 — Candidata en pruebas
+
+- Asistente local de IA: selección de proveedor y modelo, prueba JSON y guardado privado.
+- Modo básico y respuesta alternativa cuando el modelo no responde; permisos centrales intactos.
+- Instaladores Windows, Termux y Linux con opción dedicada a IA.
+- README organizado por plataforma y guía de IA independiente.
+- Pruebas de proveedores simulados; pendiente WhatsApp real y prueba completa de dependencias.
+
 ## 1.0.0-beta.8 — En desarrollo
 
 - OWNER y controles habituales responden en el mismo chat; archivos, datos sensibles y resultados técnicos mantienen su ruta privada.
