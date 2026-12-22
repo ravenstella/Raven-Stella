@@ -1,3 +1,4 @@
+import {entornoHerramientas} from '../raven-core/herramientas.mjs';
 // Preflight and supervisor. Running this file connects to WhatsApp after validation.
 import {spawn} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
@@ -26,7 +27,7 @@ try{
     avisar:mensaje=>console.log('[SUPERVISOR] '+mensaje),
     iniciar:()=>new Promise((resolve,reject)=>{
       hijo=spawn(process.execPath,[fileURLToPath(new URL('../index.js',import.meta.url))],{
-        cwd:process.cwd(),env:{...configuracion.env,RAVEN_SUPERVISOR:'1'},stdio:'inherit'
+        cwd:process.cwd(),env:entornoHerramientas({...configuracion.env,RAVEN_SUPERVISOR:'1'}),stdio:'inherit'
       });
       hijo.once('error',reject);
       hijo.once('close',(code,signal)=>{hijo=null;resolve({code,signal})});

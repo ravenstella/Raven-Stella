@@ -2,6 +2,10 @@
 
 ## 1.0.0-beta.9 — Candidata en pruebas
 
+- Instalación completa por plataforma, incluida multimedia, OCR, descargadores y Chromium donde es compatible.
+- Herramientas avanzadas instalables juntas o por separado en entornos aislados; Termux no fuerza modelos ni navegador no validados.
+- Python del proyecto utilizado por el bot y el diagnóstico; prueba local de video e imagen sin conectar WhatsApp.
+
 - Asistente local de IA: selección de proveedor y modelo, prueba JSON y guardado privado.
 - Modo básico y respuesta alternativa cuando el modelo no responde; permisos centrales intactos.
 - Instaladores Windows, Termux y Linux con opción dedicada a IA.

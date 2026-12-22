@@ -1,0 +1,4 @@
+# Android: avoid forcing desktop native wheels. Node is the EJS runtime.
+yt-dlp
+yt-dlp-ejs
+gallery-dl

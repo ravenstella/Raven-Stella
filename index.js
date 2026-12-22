@@ -1,3 +1,4 @@
+import {pythonProyecto} from './raven-core/herramientas.mjs'
 import {opcionesIA,respuestaBasica,textoBasico} from './raven-core/ia-publica.mjs'
 import {comandoOwnerGlobal,destinoOwner,crearRutasOwner,respuestaOwnerEnOrigen} from './raven-core/owner-ruta.mjs'
 import makeWASocket,{
@@ -101,7 +102,7 @@ async function mundoIA(sock,msg,jid,usuario,pregunta,raw=pregunta){
 
 const execFileAsync=
   promisify(execFile)
-const PYTHON_BIN=process.platform==='win32'?'py':'python3'
+const PYTHON_BIN=pythonProyecto()
 
 
 const NOMBRE_BOT=
@@ -3237,7 +3238,7 @@ with open(salida,"w",encoding="utf-8") as f:
 `
 
   await fs.writeFile(script,codigoPython,'utf8')
-  await execFileAsync(PYTHON_BIN,[script,rutaEntrada,salida],{windowsHide:true,timeout:20*60*1000,maxBuffer:10*1024*1024})
+  await execFileAsync(pythonProyecto({perfil:'whisper'}),[script,rutaEntrada,salida],{windowsHide:true,timeout:20*60*1000,maxBuffer:10*1024*1024})
   return (await fs.readFile(salida,'utf8')).trim()
 }
 
@@ -10028,7 +10029,7 @@ async function manejarMensajeInterno(sock,msg){
       if(comando!=='.ravenestado'){
         const deps=await Promise.all([ejecutarVersion(PYTHON_BIN,['--version']),ejecutarVersion(PYTHON_BIN,['-m','gallery_dl','--version']),ejecutarVersion(PYTHON_BIN,['-m','yt_dlp','--version']),ejecutarVersion('ffmpeg',['-version'])])
         lineas.push(...['Python','Pinterest','yt-dlp','FFmpeg'].map((n,i)=>`${n}: ${deps[i].ok?deps[i].texto:'No disponible'}`),`Stickers: ${ravenStickerLib?'módulo cargado':'no disponible'}`,`Descargas activas: ${descargasActivas.size}`,`Cola: ${colaDescargas.length} · esperando recursos: ${esperaProteccionDescargas.length}`)
-        const extra=await Promise.all([ejecutarVersion('ffprobe',['-version']),ejecutarVersion('tesseract',['--version']),...['rembg','onnxruntime','demucs','faster_whisper'].map(mod=>ejecutarVersion(PYTHON_BIN,['-c',`import importlib.util; print('Disponible' if importlib.util.find_spec('${mod}') else 'No instalado')`]))]);
+        const extra=await Promise.all([ejecutarVersion('ffprobe',['-version']),ejecutarVersion('tesseract',['--version']),...['rembg','onnxruntime','demucs','faster_whisper'].map(mod=>ejecutarVersion(pythonProyecto({perfil:mod==='demucs'?'demucs':mod==='faster_whisper'?'whisper':'rembg'}),['-c',`import importlib.util; print('Disponible' if importlib.util.find_spec('${mod}') else 'No instalado')`]))]);
         lineas.push(...['FFprobe','Tesseract','Rembg','ONNX Runtime','Demucs','Faster Whisper'].map((n,i)=>`${n}: ${extra[i].ok?extra[i].texto:'No disponible'}`),'Los módulos Python detectados aún requieren sus modelos.');
       }
       return sock.sendMessage(jid,{text:'「 RAVEN STELLA 」\n\n'+lineas.join('\n')})
