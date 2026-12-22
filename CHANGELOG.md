@@ -2,6 +2,8 @@
 
 ## 1.0.0-beta.9 — Candidata en pruebas
 
+- Nuevo instalador automático guiado Windows/Termux/Linux, con preparación de Node cuando falta, instalación, OWNER, IA, herramientas avanzadas e inicio con confirmación. No reemplaza el menú manual.
+
 - Instalación completa por plataforma, incluida multimedia, OCR, descargadores y Chromium donde es compatible.
 - Herramientas avanzadas instalables juntas o por separado en entornos aislados; Termux no fuerza modelos ni navegador no validados.
 - Python del proyecto utilizado por el bot y el diagnóstico; prueba local de video e imagen sin conectar WhatsApp.

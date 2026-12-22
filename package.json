@@ -4,6 +4,7 @@
   "description": "Raven Stella MD: bot independiente de WhatsApp con IA, multimedia y administración.",
   "main": "index.js",
   "scripts": {
+    "instalar:auto": "node scripts/automatico.mjs",
     "instalar": "node scripts/instalar.mjs completo",
     "instalar:multimedia": "node scripts/instalar.mjs multimedia",
     "instalar:navegador": "node scripts/instalar.mjs navegador",

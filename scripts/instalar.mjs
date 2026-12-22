@@ -114,6 +114,7 @@ async function confirmar(mensaje){
 }
 async function main(){
  const accion=process.argv[2]||'completo', perfil=process.argv[3]||'todas';
+ const estricto=process.argv.includes('--flujo-auto');
  if(!npm)throw Error('Ejecuta npm run instalar o abre el instalador de tu sistema.');
  if(Number(process.versions.node.split('.')[0])<24)throw Error('Se necesita Node.js 24+.');
  if(!['windows','linux','termux'].includes(platform))throw Error('Plataforma sin soporte en este instalador.');
@@ -122,7 +123,7 @@ async function main(){
  if(accion==='avanzadas'){
    if(!perfilAvanzado(platform,process.arch)){console.log('Herramientas Python pesadas no validadas en esta plataforma. No se fuerzan binarios incompatibles.');process.exitCode=2;return;}
    if(perfil!=='todas'&&!Object.hasOwn(PERFILES,perfil))throw Error('Elige whisper, rembg, demucs o todas.');
-   if(!await confirmar('Detén Raven. Los paquetes y modelos pueden consumir varios GB; elige continuar')){console.log('Cancelado.');return;}
+   if(!await confirmar('Detén Raven. Los paquetes y modelos pueden consumir varios GB; elige continuar')){console.log('Cancelado.');if(estricto)process.exitCode=2;return;}
    const fallos=[],listos=[];
    for(const nombre of perfil==='todas'?Object.keys(PERFILES):[perfil])try{avanzado(nombre);listos.push(nombre)}catch(e){console.error(e.message);fallos.push(nombre)}
    if(listos.length&&await confirmar('¿Descargar y cargar ahora los modelos oficiales (puede tardar y consumir más espacio)?')){
@@ -131,7 +132,7 @@ async function main(){
    if(fallos.length){console.log('Pendiente: '+fallos.join(', '));process.exitCode=1;}
    return;
  }
- if(!await confirmar('Detén Raven. Se instalarán '+(accion==='completo'?'dependencias npm, herramientas de sistema faltantes, multimedia, OCR y navegador compatible':accion==='multimedia'?'herramientas multimedia y OCR':'Chromium y bibliotecas necesarias')+' desde fuentes oficiales; puede solicitar permisos')){console.log('Cancelado.');return;}
+ if(!await confirmar('Detén Raven. Se instalarán '+(accion==='completo'?'dependencias npm, herramientas de sistema faltantes, multimedia, OCR y navegador compatible':accion==='multimedia'?'herramientas multimedia y OCR':'Chromium y bibliotecas necesarias')+' desde fuentes oficiales; puede solicitar permisos')){console.log('Cancelado.');if(estricto)process.exitCode=2;return;}
  if(accion==='navegador'){if(!navegador())process.exitCode=2;return;}
  sistema();
  if(accion==='completo')dependenciasNode();

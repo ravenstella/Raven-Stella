@@ -2,6 +2,8 @@
 
 ## ¿Qué necesito?
 
+Recomendado: abre `INSTALAR_AUTOMATICO.cmd` en Windows o ejecuta `bash instalar-automatico.sh` en Termux/Linux. El asistente realiza la instalación completa, configuración y ofrece iniciar WhatsApp. Si ya tienes Node, puedes usar `npm run instalar:auto`.
+
 Raven se ejecuta en tu equipo, no en el del creador. Necesitas internet, una cuenta de prueba WhatsApp que puedas vincular y **Node.js 24+ con npm**. No necesitas una cuenta de GitHub para descargar un repositorio público.
 
 - **Windows:** extrae el [ZIP Beta 9](https://github.com/ravenstella/Raven-Stella/archive/refs/heads/beta9-ia-instalacion.zip) y ejecuta `npm run panel` en una terminal dentro de la carpeta. Elige 2 (instala las herramientas compatibles), 3, 7 (IA opcional) y 4. Opción 9 para herramientas pesadas. Para multimedia y navegador, consulta PLATAFORMAS.md.

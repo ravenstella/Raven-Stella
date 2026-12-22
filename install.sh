@@ -2,6 +2,8 @@
 # Instalador guiado. No usa sudo ni instala paquetes del sistema sin tu decision.
 set -u
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")" || exit 1
+# Node local instalado por el asistente automático de Linux.
+if [[ -x .raven-tools/node/bin/node && ! -L .raven-tools && ! -L .raven-tools/node && -z "${TERMUX_VERSION:-}" && "${PREFIX:-}" != *com.termux* ]]; then export PATH="$PWD/.raven-tools/node/bin:$PATH"; fi
 [[ -f package.json ]] || { echo "Extrae el ZIP o clona Raven antes de ejecutar este archivo."; exit 1; }
 platform=linux
 if [[ "${PREFIX:-}" == *com.termux* ]] || [[ -n "${TERMUX_VERSION:-}" ]]; then
@@ -87,6 +89,7 @@ TXT
 help_text() {
   cat <<'TXT'
 bash install.sh                Menu interactivo
+bash install.sh --automatico   Instalacion automatica guiada
 bash install.sh --requisitos   Mostrar comandos de paquetes del sistema
 bash install.sh --instalar     Instalacion completa compatible
 bash install.sh --multimedia   Instalar o reparar multimedia y OCR
@@ -99,6 +102,7 @@ bash iniciar.sh               Iniciar Raven
 TXT
 }
 case "${1:-}" in
+  --automatico) exec bash instalar-automatico.sh ;;
   --requisitos) requirements; exit $? ;;
   --instalar) install_raven; exit $? ;;
   --multimedia) install_media; exit $? ;;

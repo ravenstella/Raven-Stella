@@ -2,6 +2,24 @@
 
 Antes de empezar: conexión a internet, espacio libre, cuenta de WhatsApp propia y **Node.js 24+ con npm**. La IA no requiere claves del creador. No ejecutes Raven como administrador/root.
 
+## Inicio rápido (automático)
+
+Dentro de la carpeta clonada o extraída:
+
+| Plataforma | Archivo |
+| --- | --- |
+| Windows | `INSTALAR_AUTOMATICO.cmd` |
+| Termux y Linux | `bash instalar-automatico.sh` |
+| Node instalado | `npm run instalar:auto` |
+
+El flujo pregunta antes de instalar, comprueba las herramientas, configura un OWNER propio (no sobrescribe uno válido), permite configurar IA y herramientas pesadas, y al final pregunta si debe iniciar Raven. Si la instalación estándar o el OWNER fallan, no conecta WhatsApp.
+
+- **Windows:** si falta Node, WinGet ofrece instalarlo; puede ser necesario reabrir la terminal por los cambios de PATH. No se desactivan protecciones.
+- **Termux:** instala los paquetes nativos si falta Node. No intenta usar los binarios Linux o Windows ni Chromium de escritorio.
+- **Linux x64/arm64:** si falta Node 24+, descarga el binario oficial Node 24 y verifica su SHA-256 contra el manifiesto HTTPS oficial antes de extraerlo en `.raven-tools/node`. No instala Node global ni verifica firma GPG adicional. Para las herramientas de sistema usa apt-get en Debian/Ubuntu con confirmación. Para iniciar de nuevo usa `bash iniciar.sh` y para administrar usa `bash install.sh`. Si el Node es local y quieres ejecutar comandos npm manualmente, primero ejecuta `export PATH="$PWD/.raven-tools/node/bin:$PATH"` dentro de la carpeta Raven.
+
+En todos los sistemas mantén la carpeta y sesión privadas. Sin conexión, sin compatibilidad o con permisos faltantes, el asistente se detiene e indica la etapa; puedes reparar con las opciones manuales que aparecen abajo.
+
 ## Windows
 
 ### 1. Preparar la computadora
@@ -152,6 +170,7 @@ En PowerShell usa `npm.cmd` si npm.ps1 está bloqueado. Los comandos avanzados c
 
 | Comando | Acción |
 | --- | --- |
+| `npm run instalar:auto` | Instalar, configurar y ofrecer inicio |
 | `npm run instalar` | Instalar/reparar todo lo compatible |
 | `npm run instalar:multimedia` | Reparar descargadores, FFmpeg y OCR |
 | `npm run instalar:navegador` | Reparar Chromium (Windows/Linux) |

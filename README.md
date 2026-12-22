@@ -16,39 +16,35 @@ Cada copia usa su propio WhatsApp, OWNER y configuración. No depende del equipo
 
 > Esta es la rama de prueba Beta 9. Los enlaces de descarga siguientes instalan esta candidata; la rama main conserva Beta 8 hasta validar.
 
-### Windows
+### Instalación automática (recomendada)
 
-1. Instala [Node.js 24+](https://nodejs.org/en/download) y [Git](https://git-scm.com/download/win), o instala ambos desde CMD:
+| Sistema | Abrir desde la carpeta Raven |
+| --- | --- |
+| Windows | `INSTALAR_AUTOMATICO.cmd` (doble clic) |
+| Android / Termux | `bash instalar-automatico.sh` |
+| Linux / VPS | `bash instalar-automatico.sh` |
 
-```cmd
-winget install --id OpenJS.NodeJS.LTS -e
-winget install --id Git.Git -e
-```
+El asistente detecta la plataforma, prepara Node.js si falta, instala y verifica herramientas compatibles, pregunta tu OWNER y ofrece configurar IA, modelos pesados e iniciar WhatsApp. Requiere conexión y confirmación de las instalaciones; no cambia una sesión ya vinculada. Si falla un requisito imprescindible, se detiene.
 
-2. Cierra y abre CMD. Descarga [el ZIP de Beta 9](https://github.com/ravenstella/Raven-Stella/archive/refs/heads/beta9-ia-instalacion.zip) y extráelo, o clona:
+#### Windows
+
+1. [Descarga el ZIP de Beta 9](https://github.com/ravenstella/Raven-Stella/archive/refs/heads/beta9-ia-instalacion.zip) y extráelo.
+2. Abre `INSTALAR_AUTOMATICO.cmd`.
+3. Sigue las preguntas. WinGet instalará Node.js si falta, con tu confirmación.
+
+Si prefieres Git:
 
 ```cmd
 git clone -b beta9-ia-instalacion https://github.com/ravenstella/Raven-Stella.git
 cd Raven-Stella
+INSTALAR_AUTOMATICO.cmd
 ```
 
-3. Abre `INSTALAR.cmd`:
+Si Windows bloquea el archivo CMD, conserva las protecciones; instala [Node.js 24+](https://nodejs.org/en/download) y ejecuta `npm.cmd run instalar:auto`.
 
-| Opción | Acción |
-| --- | --- |
-| 1 | Requisitos si falta Node |
-| 2 | Instalación completa compatible |
-| 5 | Configurar OWNER y diagnóstico |
-| 8 | Configurar IA (opcional) |
-| 9 | Herramientas pesadas (opcional) |
-| 6 | Iniciar Raven |
+#### Android / Termux
 
-Alternativa: `npm.cmd run panel` (opciones **2 → 3 → 7 → 4**). No desactives las protecciones de Windows.
-
-### Android / Termux
-
-1. Instala [Termux oficial](https://github.com/termux/termux-app/releases/latest).
-2. Abre Termux:
+Instala [Termux oficial](https://github.com/termux/termux-app/releases/latest), abre Termux y ejecuta:
 
 ```bash
 pkg update
@@ -56,25 +52,32 @@ pkg install git -y
 cd ~
 git clone -b beta9-ia-instalacion https://github.com/ravenstella/Raven-Stella.git
 cd Raven-Stella
-bash install.sh
+bash instalar-automatico.sh
 ```
 
-3. Elige **2 → 5 → 8 → 6**. La opción 2 instala los requisitos, dependencias npm, Sharp WASM, descargadores, FFmpeg y OCR compatibles. No fuerza Chromium ni modelos pesados de escritorio.
+Usa HOME, no /sdcard. El asistente instala Node y los demás paquetes compatibles de Termux. Chromium y los modelos pesados no están validados en Android.
 
-Usa HOME de Termux, no /sdcard. Compatibilidad experimental; [ver límites](docs/VALIDACION_BETA.md).
+#### Linux / VPS
 
-### Linux / VPS
-
-1. Instala [Node.js 24+ y Git](docs/PLATAFORMAS.md#linux--vps).
-2. Clona y ejecuta como usuario normal:
+Instala Git o extrae el ZIP. En Debian/Ubuntu compatible, como usuario normal:
 
 ```bash
 git clone -b beta9-ia-instalacion https://github.com/ravenstella/Raven-Stella.git
 cd Raven-Stella
-bash install.sh
+bash instalar-automatico.sh
 ```
 
-3. Elige **2 → 5 → 8 → 6**; opción 9 para herramientas pesadas. En Debian/Ubuntu se automatizan los paquetes del sistema con tu autorización. No ejecutes Raven como root.
+Si Node.js 24+ falta, el asistente ofrece descargar un binario oficial local para x64/arm64 y comprueba SHA-256. Las herramientas de sistema pueden requerir sudo. Para iniciar más tarde usa `bash iniciar.sh`.
+
+### Instalación manual (alternativa)
+
+| Sistema | Instalador | Opciones |
+| --- | --- | --- |
+| Windows | `INSTALAR.cmd` | 2 → 5 → 8 → 6 |
+| Termux / Linux | `bash install.sh` | 2 → 5 → 8 → 6 |
+| Con Node instalado | `npm run panel` | 11 (automática) o 2 → 3 → 7 → 4 |
+
+Opción 9: herramientas avanzadas compatibles. [Requisitos y solución de problemas](docs/PLATAFORMAS.md).
 
 ## ¿Qué instala Raven?
 
@@ -143,6 +146,7 @@ Elige el proveedor, selecciona un modelo y espera la prueba. Guarda, reinicia y 
 | `npm run owner` | Cambiar OWNER sin borrar la sesión |
 | `npm run ia` | Configurar IA |
 | `npm run ia -- --estado` | Ver configuración de IA sin revelar claves |
+| `npm run instalar:auto` | Instalación automática guiada |
 | `npm run instalar` | Instalar / reparar todo lo compatible |
 | `npm run instalar:multimedia` | Reparar multimedia y OCR |
 | `npm run instalar:navegador` | Instalar Chromium compatible |
